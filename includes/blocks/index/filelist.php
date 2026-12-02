@@ -161,6 +161,7 @@ return [
 		if($is_mine){
 			theme_defer('index.mine_scripts', theme_tpl_render('blocks/index/mine_scripts', [
 				'guest_mine' => $guest_mine,
+				'upload_script_html' => filelist_upload_script($d['fd_cur'], $d['csrf_token']),
 				'version' => VERSION,
 				'csrf_html' => $d['csrf_token'],
 				'folder_script_html' => $d['fd_on'] ? folder_render_script($d['fd_cur'], $d['csrf_token'], $d['fd_searching'], '.guest-check') : '',

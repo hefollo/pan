@@ -52,7 +52,7 @@ try{
 	$DB=new lib\PdoHelper($config);
 	$conf=getAllSetting();
 	$conf=array_merge($conf,['storage'=>'local','filepath'=>ROOT.'file/','storage_multi'=>'1','storage_pool'=>'','api_open'=>'1','api_referer'=>'',
-		'forcelogin'=>'0','uploadfile_type'=>'0','green_check'=>'0','videoreview'=>'0','level_migrated'=>'1','level_upload_migrated'=>'1','upload_per_minute'=>'0']);
+		'folder_open'=>'1','forcelogin'=>'0','uploadfile_type'=>'0','green_check'=>'0','videoreview'=>'0','level_migrated'=>'1','level_upload_migrated'=>'1','upload_per_minute'=>'0']);
 	$clientip='127.0.0.1';$uid=1001;$islogin2=true;$siteurl='http://127.0.0.1/';
 	$_SERVER['REMOTE_ADDR']=$clientip;$_SESSION=[];
 	$DB->exec("INSERT INTO pre_user(uid,type,openid,nickname,enable,level_id,space,addtime,lasttime) VALUES(1001,'mail','upload-scope','Scope',1,3,-1,NOW(),NOW())");
@@ -141,6 +141,26 @@ try{
 	upload_check(!file_exists(ROOT.'two/'.$hash) && file_exists(ROOT.'one/'.$hash),'editor orphan cleanup deletes B old blob while preserving A same hash');
 	$result=upload_request('/ajax.php?act=saveFileContent',['id'=>$uploaded['id'],'content'=>$edited,'csrf_token'=>'upload-integration-csrf']);
 	upload_check($result['code']===0 && upload_row($uploaded['id'])['storage']===$two && !file_exists(ROOT.'file/'.$editedHash),'unchanged edit still preserves original instance without default orphan');
+
+    // The list uploader uses these unchanged folder/pre-upload endpoints.
+    $rootFolder=upload_request('/ajax.php?act=folderCreate',['parent_id'=>0,'name'=>'Directory','csrf_token'=>'upload-integration-csrf']);
+    upload_check($rootFolder['code']===0,'actual directory upload can create an owned root folder');
+    $childFolder=upload_request('/ajax.php?act=folderCreate',['parent_id'=>$rootFolder['id'],'name'=>'Nested','csrf_token'=>'upload-integration-csrf']);
+    upload_check($childFolder['code']===0,'actual directory upload preserves nested parent');
+    $tree=upload_request('/ajax.php?act=folderTree',['csrf_token'=>'upload-integration-csrf']);
+    upload_check($tree['code']===0 && count($tree['folders'])===2,'actual folderTree returns reusable owned directories');
+    $body='new directory upload bytes';$digest=md5($body);file_put_contents($directory.'/directory.txt',$body);
+    $directoryForm=['csrf_token'=>'upload-integration-csrf','name'=>'one.txt','hash'=>$digest,'size'=>strlen($body),'show'=>'0','ispwd'=>'0','pwd'=>'','storage'=>$two,'folder_id'=>$rootFolder['id']];
+    $pre=upload_request('/ajax.php?act=pre_upload',$directoryForm);
+    upload_check($pre['code']===0,'actual pre_upload accepts captured target folder');
+    $saved=upload_request('/ajax.php?act=upload_part',['hash'=>$digest,'chunk'=>1,'csrf_token'=>'upload-integration-csrf'],$directory.'/directory.txt');
+    upload_check($saved['code']===1 && (int)upload_row($saved['id'])['folder_id']===(int)$rootFolder['id'],'actual chunk completion preserves root directory target');
+    $fast=upload_request('/ajax.php?act=pre_upload',array_merge($directoryForm,['name'=>'two.txt','folder_id'=>$childFolder['id']]));
+    upload_check($fast['code']===1 && (int)upload_row($fast['id'])['folder_id']===(int)$childFolder['id'],'same bytes fast-upload can populate a different nested folder sequentially');
+    $bad=upload_request('/ajax.php?act=folderCreate',['parent_id'=>999999,'name'=>'bad','csrf_token'=>'upload-integration-csrf']);
+    upload_check($bad['code']===-1,'actual directory creation rejects unowned or missing parent');
+    $csrf=upload_request('/ajax.php?act=folderCreate',['parent_id'=>0,'name'=>'bad','csrf_token'=>'wrong']);
+    upload_check($csrf['code']===-1,'actual directory creation rejects invalid CSRF');
 	echo "PASS upload storage integration: $count assertions, actual SQL/files/ajax/API/editor\n";
 }finally{
 	if(is_resource($process)){proc_terminate($process);proc_close($process);}

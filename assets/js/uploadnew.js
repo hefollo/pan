@@ -1,4 +1,6 @@
-new Vue({
+// 同一上传流程供上传页与我的文件页复用；内嵌模式不接管原页面的挂载点/粘贴事件。
+window.createPanUploader = function (options) {
+var config = {
     el: '#app',
     data: {
         uploadTitle: '选择文件/Ctrl+V粘贴/拖拽到此上传',
@@ -25,6 +27,7 @@ new Vue({
         batchErrors: [],
         batchQueue: [],
         queueSeed: 0,
+        maxFileSize: typeof upload_max_filesize !== 'undefined' ? upload_max_filesize : '',
         uploadConcurrency: 3,
         chunkConcurrency: 3,
         uploadCountLimit: 0,
@@ -167,6 +170,7 @@ new Vue({
                     var result = await this.uploadSingle(allowedFiles[0], 1, 1);
                     this.batchResults.push({file: allowedFiles[0], result: result});
                 } catch (e) {
+                    this.updateQueueItem(allowedFiles[0], {status: 'error', msg: e.message || String(e)});
                     this.show_msg(this.escapeHtml(e.message || e || '上传失败'), 'danger');
                     return;
                 }
@@ -215,7 +219,7 @@ new Vue({
                 return {
                     id: this.queueSeed,
                     file: file,
-                    name: file.name,
+                    name: this.fileLabel ? this.fileLabel(file) : file.name,
                     sizeText: this.size_format(file.size),
                     status: 'waiting',
                     progress: 0,
@@ -297,15 +301,16 @@ new Vue({
                 name: file.name,
                 size: file.size,
                 loadedSize: 0,
-                chunkLoaded: {}
+                chunkLoaded: {},
+                folderId: this.folderForFile ? this.folderForFile(file) : (typeof upload_folder_id !== 'undefined' ? upload_folder_id : 0)
             };
-            if(upload_max_filesize != '' && parseInt(upload_max_filesize) > 0){
-                if(file.size > parseInt(upload_max_filesize) * 1024 * 1024){
+            if(this.maxFileSize != '' && parseInt(this.maxFileSize) > 0){
+                if(file.size > parseInt(this.maxFileSize) * 1024 * 1024){
                     this.updateQueueItem(file, {
                         status: 'error',
-                        msg: '超过上传大小限制' + upload_max_filesize + 'MB'
+                        msg: '超过上传大小限制' + this.maxFileSize + 'MB'
                     });
-                    throw new Error('超过上传大小限制' + upload_max_filesize + 'MB');
+                    throw new Error('超过上传大小限制' + this.maxFileSize + 'MB');
                 }
             }
 
@@ -538,7 +543,7 @@ new Vue({
                 //服务端会拿允许列表校验这个值，非法的一律回落到默认存储
                 storage: this.input.storage,
                 //从「我的文件」某个文件夹点「上传到这里」进来时才有值；服务端会再校验归属，不对就放根目录
-                folder_id: (typeof upload_folder_id !== 'undefined' ? upload_folder_id : 0),
+                folder_id: ctx ? ctx.folderId : (typeof upload_folder_id !== 'undefined' ? upload_folder_id : 0),
             };
             var that = this;
             var timing = this.startFrontendTiming('pre_upload', ctx ? ctx.file : this.currentFile);
@@ -832,4 +837,8 @@ new Vue({
             return size.toFixed(2)+units;
         }
     }
-})
+};
+if (options && options.embedded) { delete config.el; delete config.mounted; }
+return new Vue(Object.assign(config, options || {}));
+};
+if (!window.PAN_UPLOAD_EMBEDDED) window.createPanUploader();

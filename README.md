@@ -5,7 +5,9 @@
 - 本项目开源地址：<https://github.com/hefollo/pan>
 - 原开源项目地址：<https://github.com/netcccyun/pan>
 
-## 本轮更新：1642 / 数据库 1037
+## 本轮更新：1643 / 数据库 1037
+
+1643 支持在“我的文件”页面直接拖入文件或文件夹上传，无需跳转上传页。拖到文件列表空白处保存至当前目录，拖到列表中的文件夹行则直接上传进该文件夹；本地文件夹保留层级并复用同名虚拟目录。无需新增上传栏，拖入时高亮目标并显示提示，上传时显示逐文件进度与失败原因，完成后局部刷新。文件夹上传沿用文件夹权限、名称/层数/数量限制，文件上传沿用大小、配额、频率、内容检测及存储规则。原上传页和站内拖动移动继续可用。
 
 1642 优化批量文件操作界面，并保留 1641 逐项吸收的上游改进及原有主题、布局编辑器、会员、空间和流量体系：
 
@@ -1021,7 +1023,7 @@ WebDAV 上传下载都经过本站服务器中转，因此本站的带宽就是�
 - MySQL / MariaDB
 - 上传主题包需要 zip 扩展（`ZipArchive`）；不上传主题包用不到
 - 建议启用 GD 扩展：上传头像时服务端会重新裁剪编码一遍；没有 GD 也能上传头像
-- 当前程序版本 `VERSION` 为 `1642`，数据库版本 `DB_VERSION` 为 `1037`
+- 当前程序版本 `VERSION` 为 `1643`，数据库版本 `DB_VERSION` 为 `1037`
 - 视频检测还需要服务器上有 ffmpeg（自建检测服务的一键脚本会自动安装）
 
 ## 安装与升级
@@ -1058,6 +1060,8 @@ http(s)://你的域名/install/update.php
 
 从 1641 升到 1642 没有数据库变更（仍为 1037）。批量界面需同时更新新增的 `assets/css/file-batch.css`、`assets/js/file-batch.js`、账号/游客两类脚本卡片模板、文案定义 `includes/file_batch.php` 及 `includes/common.php`，避免仅更新 JS 而遗漏配套样式。
 
+从 1642 升到 1643 没有数据库变更（仍为 1037）。需同时更新 `assets/js/filelist-upload.js`、`assets/js/upload-tree.js`、`assets/css/filelist-upload.css`、既有上传器与列表刷新脚本、个人/游客文件列表卡片及脚本模板、`includes/folders.php` 和 `includes/common.php`。拖到列表空白处上传当前目录，拖到文件夹行上传进该文件夹；原上传按钮保留，无需新增上传区域。
+
 站长上传的主题包放在 `content/themes/`，同样是运行时数据：更新包里没有这个目录，覆盖上传和后台在线更新都不会动它，**搬家时要一起搬**（布局和主题设置在数据库里，跟着数据库走）。目录里自动放了一个禁止执行脚本的 `.htaccess`；nginx 站点建议给 `/content/` 加一条禁止执行 PHP 的规则。
 
 用户上传的头像放在 `assets/avatar/`，它是站点运行时产生的数据：更新包里没有这个目录，覆盖上传和后台在线更新都不会动它；**站点搬家时要连同这个目录一起搬**，否则头像会退回成图标。升到 1637（加入头像功能）没有改数据库，不需要跑升级。
@@ -1067,7 +1071,7 @@ http(s)://你的域名/install/update.php
 > 静态资源的缓存串分两种，改代码时要注意区别：
 >
 > - `assets/css/style.css`、`assets/css/admin.css`、`assets/js/buy.js` 用 `asset_ver()`，取的是**文件修改时间**（`style.css?v=1756...`）。改完传上去地址自动就变了，不用管。
-> - 其余 JS（`layout-studio.js`、`layout-mac.js`、`layout-workspace.js`、`uploadnew.js`、`usercenter.js`、`replace-upload.js`、`folders.js`、`filelist-live.js`、`file-batch.js`）、专用样式 `assets/css/file-batch.css` 和 `includes/ads.php` 用的是 `includes/common.php` 里的 **`VERSION` 常量**。改过这些文件就要把 `VERSION` 加一，否则浏览器和 CDN 会继续用旧文件。
+> - 其余 JS（`layout-studio.js`、`layout-mac.js`、`layout-workspace.js`、`uploadnew.js`、`usercenter.js`、`replace-upload.js`、`folders.js`、`filelist-live.js`、`filelist-upload.js`、`upload-tree.js`、`file-batch.js`）、专用样式 `assets/css/filelist-upload.css`、`assets/css/file-batch.css` 和 `includes/ads.php` 用的是 `includes/common.php` 里的 **`VERSION` 常量**。改过这些文件就要把 `VERSION` 加一，否则浏览器和 CDN 会继续用旧文件。
 >
 > 服务器开着 OPcache 的话（宝塔默认开），覆盖 PHP 文件后**要重启一次 PHP-FPM**，否则会继续执行缓存里的旧代码。
 >

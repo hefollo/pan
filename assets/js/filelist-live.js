@@ -130,6 +130,11 @@
 
   // 给其它脚本用：操作成功后调 PanList.refresh() 代替 location.reload()
   window.PanList = {
-    refresh: function () { return refresh(location.href, {}); }
+    refresh: function () { return refresh(location.href, {}); },
+    // 上传结束时若用户正在进出目录，先等导航完成，避免刷新把用户的导航请求取消。
+    refreshAfterUpload: function waitForNavigation() {
+      if (xhr && xhr.readyState !== 4) return xhr.then(waitForNavigation, waitForNavigation);
+      return refresh(location.href, {});
+    }
   };
 })(window.jQuery);

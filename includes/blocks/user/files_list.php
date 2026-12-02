@@ -69,6 +69,7 @@ return [
 		}
 		theme_defer('user.files_scripts', theme_tpl_render('blocks/user/files_scripts', [
 			'version' => VERSION,
+			'upload_script_html' => filelist_upload_script($s['fd_cur'], $ctx['data']['csrf_token']),
 			'folder_script_html' => folder_render_script($s['fd_cur'], $ctx['data']['csrf_token'], $s['fd_searching'], '.uc-check'),
 		], $ctx['theme_id']), 20);
 		return [

@@ -686,3 +686,18 @@ function folder_render_script($current, $csrf, $searching, $file_check){
 	return '<script>var PAN_FOLDER = '.json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).';</script>'
 		."\n".'<script src="./assets/js/folders.js?v='.VERSION.'"></script>';
 }
+
+// 我的文件页内嵌上传；不改变上传接口与目录归属规则。
+function filelist_upload_script($current, $csrf){
+    global $conf, $islogin2;
+    $cfg = [
+        'current'=>intval($current), 'csrf'=>(string)$csrf, 'version'=>VERSION,
+        'folders'=>can_use_folders(), 'maxSize'=>get_effective_upload_size_limit(),
+        'show'=>upload_show_default(), 'forbid'=>$conf['forcelogin']==1 && !$islogin2,
+        'depthMax'=>FOLDER_DEPTH_MAX, 'countMax'=>FOLDER_COUNT_MAX,
+    ];
+    return '<script>var PAN_LIST_UPLOAD = '.json_encode($cfg, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).';</script>'
+        .'<link rel="stylesheet" href="./assets/css/filelist-upload.css?v='.VERSION.'">'
+        .'<script src="./assets/js/upload-tree.js?v='.VERSION.'"></script>'
+        .'<script src="./assets/js/filelist-upload.js?v='.VERSION.'"></script>';
+}
