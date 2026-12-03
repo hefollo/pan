@@ -8,6 +8,14 @@
   var $zone = $list.closest('.table-responsive');
   if (!$zone.length) $zone = $list;
   var $hint = $('<div class="pan-upload-drop" aria-hidden="true"></div>').appendTo(document.body).hide();
+  if (window.FolioPageLife) {
+    window.FolioPageLife.guard(function () { return !busy; });
+    window.FolioPageLife.add(function () {
+      $(document).off('.panUpload'); $(window).off('.panUpload'); $hint.remove();
+      if (panel !== null && window.layer) layer.close(panel);
+      if (uploader) uploader.$destroy();
+    });
+  }
   function external(transfer) { return transfer && Array.from(transfer.types || []).indexOf('Files') !== -1; }
   function hideHint() {
     $hint.hide(); $zone.removeClass('pan-upload-list-over');

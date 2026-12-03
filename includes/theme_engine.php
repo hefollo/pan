@@ -1014,6 +1014,11 @@ function theme_render_layout($page, array $data = [], $scope = 'front', $id = nu
 		'depth' => 0,
 	];
 	$html = block_render_nodes(layout_load($page, $id, $preview), $ctx);
+	// 只给Folio可动态切换的页面标出正文边界，不增加包裹层，保留原主题CSS与列表DOM。
+	if(!$preview && $scope === 'front' && $id === 'folio' && (in_array($page, ['index','sponsor','violation'], true) || ($page === 'user' && isset($data['tab']) && $data['tab'] === 'files'))){
+		$GLOBALS['_folio_dynamic_page'] = true;
+		$html = '<!--folio-page:start-->'.$html.'<!--folio-page:end-->';
+	}
 	//预览时把这一页捕获到的后台面板（编号 => 名称）交给 layout-preview.js，编辑器拿它列「可添加的面板」
 	if($preview && $scope === 'admin' && ($panels = theme_panel_list())){
 		$html .= '<script type="application/json" class="pan-panels">'.json_encode($panels, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP).'</script>';
@@ -1044,6 +1049,7 @@ function theme_deferred_html(){
 	});
 	$html = '';
 	foreach($list as $item)$html .= $item[2];
+	if(!empty($GLOBALS['_folio_dynamic_page']))$html = '<div data-folio-page-scripts hidden>'.$html.'</div>';
 	return $html;
 }
 

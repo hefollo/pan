@@ -71,4 +71,5 @@
   }
   refreshSummary(); context.hidden = !list.children.length;
   if (window.jQuery && summarySelector) jQuery(document).on('pan:listrefresh.folioContextSidebar', refreshSummary);
+  if (window.FolioPageLife) window.FolioPageLife.add(function () { if (window.jQuery) jQuery(document).off('.folioContextSidebar'); });
 })();

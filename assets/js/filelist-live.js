@@ -94,7 +94,7 @@
   }
 
   // 列表页内的链接：进文件夹、面包屑、翻页、筛选标签、清除搜索。新窗口打开、带修饰键的点击照旧交给浏览器
-  $(document).on('click', 'a[href]', function (e) {
+  $(document).on('click.panListLive', 'a[href]', function (e) {
     if (e.isDefaultPrevented() || e.which > 1 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if ((this.target && this.target !== '_self') || this.hasAttribute('download') || this.hasAttribute('data-toggle')) return;
     // 下拉菜单之类的 href="#"、javascript: 链接解析出来也是本页，不能接管
@@ -107,7 +107,7 @@
   });
 
   // 搜索框（GET 表单）提交到本列表页的，也走局部切换
-  $(document).on('submit', 'form', function (e) {
+  $(document).on('submit.panListLive', 'form', function (e) {
     if (e.isDefaultPrevented() || String(this.getAttribute('method') || 'get').toLowerCase() !== 'get') return;
     // 先把表单参数拼进地址再判断：个人中心的 tab=files 是放在隐藏输入框里的，光看 action 认不出是文件页
     var u;
@@ -121,15 +121,24 @@
   // 浏览器前进/后退：地址已经变了，按新地址把列表换过来。只改了 # 后面的部分（锚点）也会触发 popstate，那种不管
   function noHash(href) { return String(href).split('#')[0]; }
   var shown = noHash(location.href);
-  $(document).on('pan:listrefresh', function () { shown = noHash(location.href); });
-  window.addEventListener('popstate', function () {
+  $(document).on('pan:listrefresh.panListLive', function () { shown = noHash(location.href); });
+  function onPopState() {
+    if (window.FolioNavigation && window.FolioNavigation.owns(location.href)) return;
     if (noHash(location.href) === shown) return;
     if (sameList(location.href)) refresh(location.href, {});
     else location.reload();
+  }
+  window.addEventListener('popstate', onPopState);
+  if (window.FolioPageLife) window.FolioPageLife.add(function () {
+    seq++; if (xhr) xhr.abort();
+    $(document).off('.panListLive');
+    window.removeEventListener('popstate', onPopState);
+    window.PanList = null;
   });
 
   // 给其它脚本用：操作成功后调 PanList.refresh() 代替 location.reload()
   window.PanList = {
+    owns: function (url) { return !!sameList(url); },
     refresh: function () { return refresh(location.href, {}); },
     // 上传结束时若用户正在进出目录，先等导航完成，避免刷新把用户的导航请求取消。
     refreshAfterUpload: function waitForNavigation() {

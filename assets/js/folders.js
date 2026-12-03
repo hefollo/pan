@@ -14,6 +14,7 @@
 
   var CLIP_KEY = 'pan_folder_clip';
   var $list = $(cfg.list);
+  if (window.FolioPageLife) window.FolioPageLife.add(function () { $(document).off('.panFoldersPage'); window.PanFolders = null; });
   var memClip = null; // sessionStorage 不可用（隐私模式等）时退回内存
 
   function post(act, data, done, retried) {
@@ -306,8 +307,8 @@
       });
     });
   }
-  $(document).on('click', '#fdShare', function () { shareDialog($(this).attr('data-folder-id')); });
-  $(document).on('click', '#fdShareManage', function () {
+  $(document).on('click.panFoldersPage', '#fdShare', function () { shareDialog($(this).attr('data-folder-id')); });
+  $(document).on('click.panFoldersPage', '#fdShareManage', function () {
     post('folderShareList', {}, function (res) {
       if (res.code !== 0) { layer.alert(res.msg); return; }
       // 先填内容再打开，layer 的 auto 高度只在打开时测量。
@@ -348,15 +349,15 @@
   /* ---------------- 工具条与文件夹行 ---------------- */
 
   // 工具条（.fd-bar）在局部刷新时会整块换掉，按钮事件挂在 document 上委托，换完照样能点
-  $(document).on('click', '#fdNew', function () {
+  $(document).on('click.panFoldersPage', '#fdNew', function () {
     askName('新建文件夹', '', function (name) {
       post('folderCreate', { parent_id: cfg.current, name: name }, reloadAfter);
     });
   });
-  $(document).on('click', '#fdPaste', paste);
-  $(document).on('click', '#fdCut', function () { toClip('cut'); });
-  $(document).on('click', '#fdCopy', function () { toClip('copy'); });
-  $(document).on('click', '#fdMoveTo', function () { var s = selected(); openPicker(s.files, s.folders); });
+  $(document).on('click.panFoldersPage', '#fdPaste', paste);
+  $(document).on('click.panFoldersPage', '#fdCut', function () { toClip('cut'); });
+  $(document).on('click.panFoldersPage', '#fdCopy', function () { toClip('copy'); });
+  $(document).on('click.panFoldersPage', '#fdMoveTo', function () { var s = selected(); openPicker(s.files, s.folders); });
 
   $list.on('click', '[data-fd]', function () {
     var $tr = $(this).closest('tr');
@@ -420,13 +421,13 @@
     if ($.inArray(id, dragging.folders) !== -1) return null;
     return id;
   }
-  $(document).on('dragover', '.fd-row, [data-fd-drop]', function (e) {
+  $(document).on('dragover.panFoldersPage', '.fd-row, [data-fd-drop]', function (e) {
     if (dropTarget(this) === null) return;
     e.preventDefault();
     $(this).addClass('fd-drop-over');
-  }).on('dragleave', '.fd-row, [data-fd-drop]', function () {
+  }).on('dragleave.panFoldersPage', '.fd-row, [data-fd-drop]', function () {
     $(this).removeClass('fd-drop-over');
-  }).on('drop', '.fd-row, [data-fd-drop]', function (e) {
+  }).on('drop.panFoldersPage', '.fd-row, [data-fd-drop]', function (e) {
     var id = dropTarget(this);
     $(this).removeClass('fd-drop-over');
     if (id === null) return;
@@ -439,7 +440,7 @@
   /* ---------------- 快捷键 ---------------- */
 
   // Ctrl/⌘ + X / C / V：焦点在输入框里、页面上有选中的文字、或者开着弹窗时不接管，免得抢了正常的复制粘贴
-  $(document).on('keydown', function (e) {
+  $(document).on('keydown.panFoldersPage', function (e) {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && t.type !== 'checkbox'))) return;
@@ -461,7 +462,7 @@
   refreshClip();
 
   // 列表局部刷新后：新换上的行要重新标可拖拽，剪切的淡化和粘贴按钮（工具条也换了）要重新套一遍
-  $(document).on('pan:listrefresh', function () {
+  $(document).on('pan:listrefresh.panFoldersPage', function () {
     dragging = null;
     markDraggable();
     refreshClip();

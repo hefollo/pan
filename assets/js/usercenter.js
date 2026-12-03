@@ -114,7 +114,8 @@
   });
   $list.on('change', '.uc-check, .fd-check', refreshBatchBar);
   // 列表局部刷新后勾选都没了，批量条跟着收起
-  $(document).on('pan:listrefresh', refreshBatchBar);
+  $(document).on('pan:listrefresh.panUserCenterPage', refreshBatchBar);
+  if (window.FolioPageLife) window.FolioPageLife.add(function () { $(document).off('.panUserCenterPage'); });
   $('#ucSelClear').on('click', function () {
     $list.find('tbody .uc-check, tbody .fd-check').prop('checked', false);
     $('#ucCheckAll').prop('checked', false);

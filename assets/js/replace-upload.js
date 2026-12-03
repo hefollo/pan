@@ -18,6 +18,7 @@
   var token = '';
   var $input = null;
   var targetId = 0;
+  if (window.FolioPageLife) window.FolioPageLife.add(function () { if ($input) $input.remove(); window.replaceUpload = null; });
 
   //页面自己带的那份 token 兜底：个人中心是 uc_csrf，首页/详情页是 replace_csrf_token
   function currentToken() {

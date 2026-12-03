@@ -1,0 +1,8 @@
+/* 切换期间保留正文和侧栏，不隐藏body、不淡出当前画面。 */
+body.theme-folio.folio-navigating{cursor:progress}
+body.theme-folio.folio-navigating::after{content:"";position:fixed;left:284px;right:0;top:75px;height:2px;background:var(--primary);z-index:1100;pointer-events:none}
+body.theme-folio .folio-navigation-status{position:fixed;bottom:22px;left:calc(50% + 142px);transform:translateX(-50%);z-index:1100;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 320px);padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);box-shadow:0 6px 24px #202b4514;font-size:13px;line-height:22px}
+body.theme-folio .folio-navigation-status.is-error{border-color:#e9c9be;color:#933b25}
+body.theme-folio .folio-navigation-status :is(button,a){display:inline-flex;align-items:center;flex:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface-soft);color:var(--primary)}
+@media(max-width:1023px){body.theme-folio.folio-navigating::after{left:0}body.theme-folio .folio-navigation-status{left:50%;max-width:calc(100vw - 32px);width:max-content}}
+@media(max-width:767px){body.theme-folio.folio-navigating::after{top:63px}body.theme-folio .folio-navigation-status{bottom:calc(76px + env(safe-area-inset-bottom));font-size:12px}}

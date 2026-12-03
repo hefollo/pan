@@ -34,7 +34,8 @@ $('#guestCheckAll').on('change', function(){
 });
 $('.guest-filelist').on('change', '.guest-check, .fd-check', guest_refresh_batchbar);
 //局部刷新换掉列表后勾选都没了，批量条跟着收起
-$(document).on('pan:listrefresh', guest_refresh_batchbar);
+$(document).on('pan:listrefresh.panGuestFiles', guest_refresh_batchbar);
+if(window.FolioPageLife) window.FolioPageLife.add(function(){ $(document).off('.panGuestFiles'); });
 $('#guestSelClear').on('click', function(){
   $('.guest-filelist tbody .guest-check, .guest-filelist tbody .fd-check').prop('checked', false);
   $('#guestCheckAll').prop('checked', false);

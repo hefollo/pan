@@ -22,6 +22,10 @@ Folio 2.23 的 `purchase-workspace.js/css` 配合 `blocks/buy/header` 与 `block
 
 Folio 2.24 的 `admin-appearance.js/css` 通过现有设置适配器组织外观页。三个页签互斥，主题设置按字段key分组，只移动原节点、不禁用隐藏字段；所有60项仍随原表单提交。`themeSettingsForm` 明确使用POST，使公共悬浮保存栏识别主题保存范围。公共保存模板使用15秒超时和非阻塞反馈，成功自动刷新；`theme_settings_save()` 成功后更新请求内设置缓存，404同步可读取新值。错误不会污染缓存，适用回归为 `php tools/regression/theme_settings.php`。
 
+Folio 2.25 的 `front-navigation.js/css` 用于 index/sponsor/violation 和 user 的 files 页签。主题引擎仅为这些Folio正文生成 `folio-page:start/end` 注释，不增加破坏直接子级CSS的包裹层；页面末尾组件放在 `data-folio-page-scripts` 容器。导航预取必要脚本/样式后，保留外壳/页脚和公共公告广告，只替换注释间内容并重放受控组件。不要把脚本移到无标记的正文中依赖自动执行。
+
+`FolioPageLife.add()` 登记本页持有的释放函数，`guard()` 返回是否允许离页。共享文件脚本只在该对象存在时登记清理，监听器使用自有命名空间；不能清空其它模块的document事件。原PanList保留列表内刷新，并通过owns把跨页历史交给Folio导航。页面HTML不做内存缓存，历史只保存滚动位置；非目标页、认证状态改变、预览和不支持的环境保留完整导航。
+
 ## 0. 三个概念
 
 | 概念 | 是什么 | 谁来改 |

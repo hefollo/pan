@@ -102,7 +102,7 @@
   var labels = { 'upload.php':'上传工作区', 'user.php':'我的网盘', 'buy.php':'购买套餐', 'api.php':'上传 API', 'sponsor.php':'赞助名单', 'violation.php':'违规公示', 'login.php':'账号登录', 'edit.php':'在线编辑' };
   var label = labels[path] || '文件广场';
   all('[data-folio-location]').forEach(function (el) { el.textContent = label; });
-  document.addEventListener('click', function (event) {
+  function onClick(event) {
     var target = event.target, viewButton = target.closest('[data-folio-view]');
     if (viewButton) { view(viewButton.dataset.folioView, true); return; }
     if (target.closest('[data-folio-close-details]')) { closeDetails(true); return; }
@@ -112,15 +112,15 @@
     if (row && row.classList.contains('fd-row') && !target.closest('[data-folio-info]') && matchMedia('(max-width:1279px)').matches) return;
     if (row && row.dataset.folioReady && (target.closest('[data-folio-info]') || !target.closest('a,button,input,summary,details'))) showDetails(row, target.closest('button') || null);
     all('.folio-more[open]').forEach(function (details) { if (!details.contains(target)) details.open = false; });
-  });
-  document.addEventListener('dblclick', function (event) {
+  }
+  function onDoubleClick(event) {
     if (event.defaultPrevented || event.target.closest('a,button,input,label,select,textarea,summary,details')) return;
     var row = event.target.closest('.folio-browser tbody tr.fd-row');
     if (!row || row.classList.contains('fd-dragging')) return;
     event.preventDefault();
     openFolder(row);
-  });
-  document.addEventListener('keydown', function (event) {
+  }
+  function onKeyDown(event) {
     if (event.key === 'Escape') { closeDetails(true); all('.folio-more[open]').forEach(function (d) { d.open = false; }); }
     if (event.key === 'Enter' && event.target.matches('.folio-browser tbody tr[data-folio-ready]')) {
       event.preventDefault();
@@ -134,7 +134,10 @@
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
-  });
+  }
+  document.addEventListener('click', onClick);
+  document.addEventListener('dblclick', onDoubleClick);
+  document.addEventListener('keydown', onKeyDown);
   function refreshed() {
     activeRow = null; returnFocus = null;
     var empty = document.querySelector('[data-folio-details-empty]'), content = document.querySelector('[data-folio-details-content]');
@@ -146,6 +149,11 @@
   if (table) body.classList.add('folio-has-files');
   if (table && personalFiles) closeDetails(false);
   else if (table && window.matchMedia('(min-width:1280px)').matches) openDetails(null);
-  if (table && window.MutationObserver) new MutationObserver(refreshed).observe(table, { childList:true });
+  var observer = table && window.MutationObserver ? new MutationObserver(refreshed) : null;
+  if (observer) observer.observe(table, { childList:true });
   if (window.jQuery) jQuery(document).on('pan:listrefresh.folio', refreshed);
+  if (window.FolioPageLife) window.FolioPageLife.add(function () {
+    document.removeEventListener('click', onClick); document.removeEventListener('dblclick', onDoubleClick); document.removeEventListener('keydown', onKeyDown);
+    if (observer) observer.disconnect(); if (window.jQuery) jQuery(document).off('pan:listrefresh.folio', refreshed);
+  });
 })();
