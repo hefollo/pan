@@ -133,6 +133,12 @@ body.theme-folio .uc-batchbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px;m
 body.theme-folio .filelist-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 0;padding:0}.filelist-summary{color:var(--muted);font-size:11px}
 body.theme-folio .pagination{margin:0}.pagination>li>a{border-color:var(--line);font-size:11px}.pagination>.active>a{background:var(--primary);border-color:var(--primary)}
 body.theme-folio .folio-file-visual{display:none}
+/* 密码状态在列表名前固定可见，网格中置于缩略图右上角。 */
+body.theme-folio .folio-password-badge{display:inline-flex;align-items:center;gap:5px;flex:none;vertical-align:middle;margin-right:8px;padding:3px 7px;border:1px solid #ead6a6;border-radius:5px;background:#fff7e5;color:#805719;font-size:12px;font-weight:500;line-height:18px;white-space:nowrap}
+body.theme-folio .folio-password-badge>.fa{font-size:12px}
+body.theme-folio .folio-password-ready .filelist-lock{display:none}
+body.theme-folio.folio-grid .folio-browser .folio-password-ready>.uc-col-name,body.theme-folio.folio-grid .folio-browser .folio-password-ready>.fl-name{position:relative!important}
+body.theme-folio.folio-grid .folio-password-badge{position:absolute;z-index:1;top:8px;right:8px;margin:0}
 /* The original row DOM remains the upload, selection and partial-refresh target. */
 body.theme-folio.folio-grid .folio-browser table,body.theme-folio.folio-grid .folio-browser tbody{display:block;width:100%}
 body.theme-folio.folio-grid .folio-browser thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

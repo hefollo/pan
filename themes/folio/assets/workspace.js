@@ -68,15 +68,23 @@
       if (row.dataset.folioReady) return;
       var nameCell = row.querySelector('.uc-col-name,.fl-name'); if (!nameCell) return;
       var name = text('.uc-name', row) || nameCell.textContent.trim(), folder = row.classList.contains('fd-row');
+      // 三种原列表使用不同状态字段；只读取保护状态，不读取或输出密码。
+      var protectedFile = !folder && (row.dataset.lock === '1' || row.dataset.haspwd === '1' || !!row.querySelector('.filelist-lock,.uc-col-state .fa-lock'));
       var ext = folder ? '' : name.split('.').pop().toLowerCase();
       var kind = folder ? 'folder' : /^(jpg|jpeg|png|gif|webp|svg|avif|heic)$/.test(ext) ? 'image' : /^(zip|rar|7z|tar|gz)$/.test(ext) ? 'archive' : /^(mp4|mkv|mov|avi|webm)$/.test(ext) ? 'video' : /^(mp3|wav|ogg|flac|m4a)$/.test(ext) ? 'audio' : ext === 'pdf' ? 'pdf' : 'document';
       var icons = { folder:'fa-folder', image:'fa-file-image-o', archive:'fa-file-archive-o', video:'fa-file-video-o', audio:'fa-file-audio-o', pdf:'fa-file-pdf-o', document:'fa-file-text-o' };
       row.dataset.folioReady = '1'; row.dataset.folioName = name; row.dataset.folioKind = kind; row.dataset.folioExtension = ext; row.dataset.folioIcon = icons[kind];
-      row.tabIndex = 0; row.setAttribute('aria-label', name + (folder ? '，双击或按回车打开文件夹' : '，按回车查看详情'));
+      row.tabIndex = 0; row.setAttribute('aria-label', name + (protectedFile ? '，需要访问密码' : '') + (folder ? '，双击或按回车打开文件夹' : '，按回车查看详情'));
       var visual = document.createElement('span'); visual.className = 'folio-file-visual'; visual.setAttribute('aria-hidden', 'true');
       var icon = document.createElement('i'); icon.className = 'fa ' + icons[kind]; visual.appendChild(icon);
       var badge = document.createElement('span'); badge.className = 'folio-file-extension'; badge.textContent = folder ? 'FOLDER' : ext.slice(0, 7).toUpperCase() || 'FILE'; visual.appendChild(badge);
       nameCell.insertBefore(visual, nameCell.firstChild);
+      if (protectedFile) {
+        var lock = document.createElement('span'); lock.className = 'folio-password-badge'; lock.title = '需要访问密码';
+        var lockIcon = document.createElement('i'); lockIcon.className = 'fa fa-lock'; lockIcon.setAttribute('aria-hidden', 'true');
+        lock.appendChild(lockIcon); lock.appendChild(document.createTextNode('需密码'));
+        nameCell.insertBefore(lock, visual); row.classList.add('folio-password-ready');
+      }
       var acts = row.querySelector('.uc-acts,.file-actions');
       if (acts) {
         var existing = all(':scope > a,:scope > button', acts), extra = existing.slice(2);
