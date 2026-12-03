@@ -37,6 +37,7 @@
   } else if (path === 'upload.php') {
     link('#fileInput', labels.upload, 'fa-cloud-upload');
     link('.folio-upload-settings', labels.options, 'fa-sliders');
+    link('.folio-transfer-feedback', labels.tasks, 'fa-list-ul');
     link('#app .panel-primary', labels.tips, 'fa-info-circle');
     var steps = document.querySelectorAll('.folio-transfer-steps>span'), box = context.querySelector('[data-folio-context-step-list]');
     Array.prototype.forEach.call(steps, function (source) { var row = document.createElement('p'); row.textContent = source.textContent.trim(); box.appendChild(row); });

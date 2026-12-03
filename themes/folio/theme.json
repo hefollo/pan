@@ -2,7 +2,7 @@
   "id": "folio",
   "name": "Folio · 序页",
   "description": "网盘式文件工作区：双层导航、文件夹与文件网格、网格/列表切换、文件详情侧栏和独立上传工作区。",
-  "version": "2.17.1",
+  "version": "2.21.0",
   "author": "pan",
   "engine": 1,
   "group": "layout",
@@ -16,7 +16,10 @@
     "assets/density.css",
     "assets/scrollbars.css",
     "assets/sidebar.css",
-    "assets/context-sidebar.css"
+    "assets/context-sidebar.css",
+    "assets/account-menu.css",
+    "assets/auth-page.css",
+    "assets/upload-console.css"
   ],
   "admin_styles": [
     "assets/admin.css",
@@ -69,6 +72,17 @@
       "unit": "px",
       "min": 0,
       "max": 24
+    },
+    {
+      "key": "file_view",
+      "type": "select",
+      "label": "默认文件视图",
+      "default": "grid",
+      "options": {
+        "grid": "网格视图",
+        "list": "列表视图"
+      },
+      "help": "浏览器没有有效视图记忆时使用；已有记忆优先。用户手动切换后记住自己的选择。"
     },
     {
       "key": "workspace_label",
@@ -261,6 +275,126 @@
       "type": "text",
       "label": "用户退出确认文字",
       "default": "是否确定退出登录？"
+    },
+    {
+      "key": "account_menu_label",
+      "type": "text",
+      "label": "账号菜单说明",
+      "default": "账号菜单"
+    },
+    {
+      "key": "account_settings_label",
+      "type": "text",
+      "label": "账号设置入口",
+      "default": "账号设置"
+    },
+    {
+      "key": "auth_subtitle",
+      "type": "text",
+      "label": "登录页表单说明",
+      "default": "登录后，继续管理与分享你的文件。"
+    },
+    {
+      "key": "auth_register_title",
+      "type": "text",
+      "label": "注册页标题",
+      "default": "创建你的账号"
+    },
+    {
+      "key": "auth_reset_title",
+      "type": "text",
+      "label": "找回页标题",
+      "default": "找回密码"
+    },
+    {
+      "key": "auth_email_label",
+      "type": "text",
+      "label": "邮箱字段标题",
+      "default": "邮箱地址"
+    },
+    {
+      "key": "auth_email_placeholder",
+      "type": "text",
+      "label": "邮箱输入提示",
+      "default": "name@example.com"
+    },
+    {
+      "key": "auth_password_label",
+      "type": "text",
+      "label": "密码字段标题",
+      "default": "密码"
+    },
+    {
+      "key": "auth_new_password_label",
+      "type": "text",
+      "label": "新密码字段标题",
+      "default": "新密码"
+    },
+    {
+      "key": "auth_confirm_password_label",
+      "type": "text",
+      "label": "确认密码字段标题",
+      "default": "确认新密码"
+    },
+    {
+      "key": "auth_password_hint",
+      "type": "text",
+      "label": "密码规则提示",
+      "default": "6–32 位，包含字母和数字。"
+    },
+    {
+      "key": "auth_nickname_label",
+      "type": "text",
+      "label": "昵称字段标题",
+      "default": "昵称（选填）"
+    },
+    {
+      "key": "auth_code_label",
+      "type": "text",
+      "label": "验证码字段标题",
+      "default": "邮箱验证码"
+    },
+    {
+      "key": "auth_captcha_label",
+      "type": "text",
+      "label": "验证题字段标题",
+      "default": "安全验证"
+    },
+    {
+      "key": "auth_refresh_captcha",
+      "type": "text",
+      "label": "刷新验证题说明",
+      "default": "换一道验证题"
+    },
+    {
+      "key": "auth_send_code",
+      "type": "text",
+      "label": "发送验证码按钮",
+      "default": "获取验证码"
+    },
+    {
+      "key": "auth_back_login",
+      "type": "text",
+      "label": "返回登录链接",
+      "default": "返回登录"
+    },
+    {
+      "key": "auth_show_password",
+      "type": "text",
+      "label": "显示密码按钮说明",
+      "default": "显示密码"
+    },
+    {
+      "key": "auth_hide_password",
+      "type": "text",
+      "label": "隐藏密码按钮说明",
+      "default": "隐藏密码"
+    },
+    {
+      "key": "sidebar_upload_tasks_label",
+      "type": "text",
+      "label": "上传页：传输任务入口",
+      "default": "传输任务"
     }
   ],
   "blocks": [
@@ -378,13 +512,13 @@
           "key": "title",
           "type": "text",
           "label": "标题",
-          "default": "上传到云端，即刻分享。"
+          "default": "文件上传"
         },
         {
           "key": "text",
           "type": "textarea",
           "label": "说明",
-          "default": "把文件放进工作区。上传进度、访问设置和分享结果，都在这里。"
+          "default": "添加文件、设置访问方式、获取分享链接。"
         },
         {
           "key": "steps_label",
@@ -2450,6 +2584,92 @@
           "default": "{n} 个套餐"
         }
       ]
+    },
+    {
+      "id": "auth_brand",
+      "name": "登录页品牌与返回",
+      "scope": "front",
+      "pages": [
+        "login"
+      ],
+      "schema": [
+        {
+          "key": "back_label",
+          "type": "text",
+          "label": "返回入口",
+          "default": "返回网盘"
+        }
+      ]
+    },
+    {
+      "id": "auth_welcome",
+      "name": "登录页产品介绍",
+      "scope": "front",
+      "pages": [
+        "login"
+      ],
+      "schema": [
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "label": "上方说明",
+          "default": "YOUR FILES, CONNECTED"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "主标题",
+          "default": "你的文件，随时取用。"
+        },
+        {
+          "key": "description",
+          "type": "text",
+          "label": "说明",
+          "default": "集中保存，轻松整理。让每一次上传与分享，都井然有序。"
+        },
+        {
+          "key": "files_title",
+          "type": "text",
+          "label": "文件说明标题",
+          "default": "文件有序归档"
+        },
+        {
+          "key": "files_text",
+          "type": "text",
+          "label": "文件说明",
+          "default": "图片、文档、音视频，在同一个空间管理。"
+        },
+        {
+          "key": "share_title",
+          "type": "text",
+          "label": "分享说明标题",
+          "default": "分享简单直接"
+        },
+        {
+          "key": "share_text",
+          "type": "text",
+          "label": "分享说明",
+          "default": "用一个链接，把需要的文件交到对方手中。"
+        }
+      ]
+    },
+    {
+      "id": "upload_support",
+      "name": "上传页附加内容",
+      "group": "上传页",
+      "scope": "front",
+      "pages": [
+        "upload"
+      ],
+      "container": true,
+      "schema": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "展开入口",
+          "default": "更多支持"
+        }
+      ]
     }
   ],
   "body_class": "folio-grid",
@@ -2457,7 +2677,9 @@
     "assets/workspace.js",
     "assets/mobile-nav.js",
     "assets/density.js",
-    "assets/context-sidebar.js"
+    "assets/context-sidebar.js",
+    "assets/account-menu.js",
+    "assets/auth-page.js"
   ],
   "admin_scripts": [
     "assets/admin-files.js",

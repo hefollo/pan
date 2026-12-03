@@ -1,0 +1,60 @@
+{
+  "nodes": [
+    {
+      "id": "container",
+      "block": "core.box",
+      "config": {
+        "class": "container folio-auth-container"
+      },
+      "children": [
+        {
+          "id": "brand",
+          "block": "theme.auth_brand"
+        },
+        {
+          "id": "workspace",
+          "block": "core.box",
+          "config": {
+            "class": "folio-auth",
+            "tag": "main"
+          },
+          "children": [
+            {
+              "id": "welcome",
+              "block": "theme.auth_welcome"
+            },
+            {
+              "id": "panel",
+              "block": "core.box",
+              "config": {
+                "class": "folio-auth-panel loginpanel"
+              },
+              "children": [
+                {
+                  "id": "empty",
+                  "block": "login.empty"
+                },
+                {
+                  "id": "title",
+                  "block": "login.title",
+                  "config": {
+                    "text_reg": "欢迎回来",
+                    "text_login": "欢迎回来"
+                  }
+                },
+                {
+                  "id": "mail",
+                  "block": "login.mail"
+                },
+                {
+                  "id": "oauth",
+                  "block": "login.oauth"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -35,4 +35,13 @@
   <![endif]-->
   <script type="text/javascript" src="https://s4.zstatic.net/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 </head>
-<body class="{{body_class}}">
+<body class="{{body_class}}" data-folio-default-view="{{theme.settings.file_view}}">
+<script>
+// 内容绘制前应用默认值/个人偏好，避免默认列表先闪出网格。
+(function () {
+  var body = document.body, mode = body.getAttribute('data-folio-default-view') === 'list' ? 'list' : 'grid';
+  try { var saved = localStorage.getItem('folio.fileView'); if (saved === 'grid' || saved === 'list') mode = saved; } catch (e) {}
+  body.classList.toggle('folio-grid', mode === 'grid');
+  body.classList.toggle('folio-list', mode === 'list');
+})();
+</script>

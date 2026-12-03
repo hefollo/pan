@@ -36,6 +36,6 @@ body.theme-folio .folio-mobile-nav{display:none}
 @media(max-width:359px){body.theme-folio .folio-mobile-nav{padding-right:6px;padding-left:6px}body.theme-folio .folio-mobile-sheet{padding-right:12px;padding-left:12px}body.theme-folio .folio-mobile-more-links>a{gap:7px;padding:10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){body.theme-folio .folio-mobile-icon{transition:none}}
 @media(max-width:767px){
- body.theme-folio .folio-mobile-more-links>a.folio-user-logout{grid-column:1/-1;justify-content:center;min-height:44px;padding:10px 12px;border:1px solid #f2d8d5;background:#fff8f7;color:#a52c22}
- body.theme-folio .folio-user-logout .folio-mobile-menu-icon{background:transparent;color:inherit}
+ body.theme-folio .folio-mobile-more-links>a.folio-user-logout{color:var(--muted)}
+ body.theme-folio .folio-user-logout .folio-mobile-menu-icon{background:var(--surface-soft);color:var(--muted)}
 }

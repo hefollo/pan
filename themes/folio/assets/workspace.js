@@ -9,11 +9,15 @@
     var link = row && row.querySelector('a.fd-link[href]');
     if (link) link.click();
   }
-  function storedView() { try { return localStorage.getItem('folio.fileView') === 'list' ? 'list' : 'grid'; } catch (e) { return 'grid'; } }
-  function view(mode) {
+  function storedView() {
+    var fallback = body.getAttribute('data-folio-default-view') === 'list' ? 'list' : 'grid';
+    try { var saved = localStorage.getItem('folio.fileView'); if (saved === 'grid' || saved === 'list') return saved; } catch (e) {}
+    return fallback;
+  }
+  function view(mode, remember) {
     body.classList.toggle('folio-grid', mode === 'grid'); body.classList.toggle('folio-list', mode === 'list');
     all('[data-folio-view]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.dataset.folioView === mode)); });
-    try { localStorage.setItem('folio.fileView', mode); } catch (e) {}
+    if (remember) { try { localStorage.setItem('folio.fileView', mode); } catch (e) {} }
   }
   function closeDetails(restore) {
     body.classList.remove('folio-inspector-open'); body.classList.add('folio-inspector-closed');
@@ -99,7 +103,7 @@
   all('[data-folio-location]').forEach(function (el) { el.textContent = label; });
   document.addEventListener('click', function (event) {
     var target = event.target, viewButton = target.closest('[data-folio-view]');
-    if (viewButton) { view(viewButton.dataset.folioView); return; }
+    if (viewButton) { view(viewButton.dataset.folioView, true); return; }
     if (target.closest('[data-folio-close-details]')) { closeDetails(true); return; }
     if (target.closest('[data-folio-toggle-details]')) { if (body.classList.contains('folio-inspector-open')) closeDetails(true); else openDetails(target.closest('button')); return; }
     var row = target.closest('.folio-browser tbody tr');

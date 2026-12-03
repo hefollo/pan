@@ -1,0 +1,40 @@
+<ul class="nav nav-tabs login-tabs folio-auth-tabs" role="tablist">
+  <li class="active"><a id="folio-login-tab" href="#tab-mail" data-toggle="tab" role="tab" aria-controls="tab-mail" aria-selected="true">{{cfg.tab_login}}</a></li>
+  {{#show_reg}}<li><a id="folio-register-tab" href="#tab-reg" data-toggle="tab" role="tab" aria-controls="tab-reg" aria-selected="false">{{cfg.tab_reg}}</a></li>{{/show_reg}}
+</ul>
+<div class="tab-content folio-auth-content">
+  <div class="tab-pane active" id="tab-mail" role="tabpanel" aria-labelledby="folio-login-tab">
+    <form class="loginform" onsubmit="return mailLogin()">
+      <div class="form-group"><label for="login_email">{{theme.settings.auth_email_label}}</label><input type="email" id="login_email" class="form-control" placeholder="{{theme.settings.auth_email_placeholder}}" autocomplete="username" required></div>
+      <div class="form-group"><label for="login_pwd">{{theme.settings.auth_password_label}}</label><div class="folio-auth-password"><input type="password" id="login_pwd" class="form-control" autocomplete="current-password" required><button type="button" data-auth-password="login_pwd" data-show="{{theme.settings.auth_show_password}}" data-hide="{{theme.settings.auth_hide_password}}" aria-label="{{theme.settings.auth_show_password}}" aria-pressed="false"><i class="fa fa-eye" aria-hidden="true"></i></button></div></div>
+      {{#show_forget}}<div class="folio-auth-form-links"><a href="#tab-forget" onclick="showTab('forget'); return false">{{cfg.forget_text}}</a></div>{{/show_forget}}
+      <button type="submit" class="btn btn-primary btn-block loginsubmit">{{cfg.btn_login}}<i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  {{#show_reg}}
+  <div class="tab-pane" id="tab-reg" role="tabpanel" aria-labelledby="folio-register-tab">
+    <form class="loginform" onsubmit="return doRegister()">
+      <div class="form-group"><label for="reg_email">{{theme.settings.auth_email_label}}</label><input type="email" id="reg_email" class="form-control" placeholder="{{theme.settings.auth_email_placeholder}}" autocomplete="username" required></div>
+      {{#captcha}}<div class="form-group"><label for="reg_captcha">{{theme.settings.auth_captcha_label}}</label><div class="folio-auth-code-row"><button type="button" class="folio-auth-challenge" onclick="refreshCaptcha()" title="{{theme.settings.auth_refresh_captcha}}"><span id="captchaQ">{{captcha}}</span><i class="fa fa-refresh" aria-hidden="true"></i></button><input type="text" id="reg_captcha" class="form-control" inputmode="numeric" maxlength="3" autocomplete="off"></div></div>{{/captcha}}
+      <div class="form-group"><label for="reg_code">{{theme.settings.auth_code_label}}</label><div class="folio-auth-code-row"><input type="text" id="reg_code" class="form-control" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required><button type="button" id="sendCodeBtn" onclick="sendCode()">{{theme.settings.auth_send_code}}</button></div></div>
+      <div class="form-group"><label for="reg_pwd">{{theme.settings.auth_password_label}}</label><div class="folio-auth-password"><input type="password" id="reg_pwd" class="form-control" autocomplete="new-password" required><button type="button" data-auth-password="reg_pwd" data-show="{{theme.settings.auth_show_password}}" data-hide="{{theme.settings.auth_hide_password}}" aria-label="{{theme.settings.auth_show_password}}" aria-pressed="false"><i class="fa fa-eye" aria-hidden="true"></i></button></div><p class="folio-auth-field-hint">{{theme.settings.auth_password_hint}}</p></div>
+      <div class="form-group"><label for="reg_nick">{{theme.settings.auth_nickname_label}}</label><input type="text" id="reg_nick" class="form-control" maxlength="20" autocomplete="off"></div>
+      <button type="submit" class="btn btn-primary btn-block loginsubmit">{{cfg.btn_reg}}<i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  {{/show_reg}}
+  {{#show_forget}}
+  <div class="tab-pane" id="tab-forget" role="tabpanel" aria-label="{{theme.settings.auth_reset_title}}">
+    <form class="loginform" onsubmit="return doReset()">
+      {{#cfg.forget_tip}}<p class="folio-auth-reset-hint">{{cfg.forget_tip}}</p>{{/cfg.forget_tip}}
+      <div class="form-group"><label for="forget_email">{{theme.settings.auth_email_label}}</label><input type="email" id="forget_email" class="form-control" placeholder="{{theme.settings.auth_email_placeholder}}" autocomplete="username" required></div>
+      {{#captcha}}<div class="form-group"><label for="forget_captcha">{{theme.settings.auth_captcha_label}}</label><div class="folio-auth-code-row"><button type="button" class="folio-auth-challenge" onclick="refreshCaptcha()" title="{{theme.settings.auth_refresh_captcha}}"><span id="captchaQ2">{{captcha}}</span><i class="fa fa-refresh" aria-hidden="true"></i></button><input type="text" id="forget_captcha" class="form-control" inputmode="numeric" maxlength="3" autocomplete="off"></div></div>{{/captcha}}
+      <div class="form-group"><label for="forget_code">{{theme.settings.auth_code_label}}</label><div class="folio-auth-code-row"><input type="text" id="forget_code" class="form-control" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required><button type="button" id="sendResetBtn" onclick="sendResetCode()">{{theme.settings.auth_send_code}}</button></div></div>
+      <div class="form-group"><label for="forget_pwd">{{theme.settings.auth_new_password_label}}</label><div class="folio-auth-password"><input type="password" id="forget_pwd" class="form-control" autocomplete="new-password" required><button type="button" data-auth-password="forget_pwd" data-show="{{theme.settings.auth_show_password}}" data-hide="{{theme.settings.auth_hide_password}}" aria-label="{{theme.settings.auth_show_password}}" aria-pressed="false"><i class="fa fa-eye" aria-hidden="true"></i></button></div><p class="folio-auth-field-hint">{{theme.settings.auth_password_hint}}</p></div>
+      <div class="form-group"><label for="forget_pwd2">{{theme.settings.auth_confirm_password_label}}</label><div class="folio-auth-password"><input type="password" id="forget_pwd2" class="form-control" autocomplete="new-password" required><button type="button" data-auth-password="forget_pwd2" data-show="{{theme.settings.auth_show_password}}" data-hide="{{theme.settings.auth_hide_password}}" aria-label="{{theme.settings.auth_show_password}}" aria-pressed="false"><i class="fa fa-eye" aria-hidden="true"></i></button></div></div>
+      <button type="submit" class="btn btn-primary btn-block loginsubmit">{{cfg.btn_reset}}</button>
+      <p class="folio-auth-back"><a href="#tab-mail" onclick="showTab('mail'); return false"><i class="fa fa-angle-left" aria-hidden="true"></i>{{theme.settings.auth_back_login}}</a></p>
+    </form>
+  </div>
+  {{/show_forget}}
+</div>

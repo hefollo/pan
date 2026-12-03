@@ -1,0 +1,6 @@
+<div class="login-other folio-auth-oauth">
+  {{#show_mail}}<div class="login-divider"><span>{{cfg.divider}}</span></div>{{/show_mail}}
+  {{^show_mail}}<p class="folio-auth-oauth-choice">{{cfg.choose}}</p>{{/show_mail}}
+  <p id="loginform">{{{qq_html}}}{{{wx_html}}}</p>
+  {{#cfg.tip}}<p class="login-tip">{{cfg.tip}}</p>{{/cfg.tip}}
+</div>

@@ -674,3 +674,34 @@ Folio 2.6.5 对齐维护：Bootstrap 的 `.row`、`.panel-body`、`.nav-tabs` �
 ### Folio 2.17.1 用户退出入口
 
 前台公共navbar覆盖模板补齐原 `./login.php?logout=1`，桌面顶栏与手机更多入口均受 `userlogin` 和 `logged_in` 双重条件限制；不绑定站点菜单配置，仍使用原退出确认。Folio新增 `logout_label` / `logout_confirm` 两个主题设置，后者在转义的 `data-confirm` 中输出，onclick只读取属性，避免引号进入JS字符串。桌面44px按钮、手机更多全宽44px退出行；不改变旧28主题模板和login.php的Cookie清理/回跳逻辑。
+
+
+### Folio 2.18 账号菜单与登录页
+
+`account-menu.css/js` 将顶栏账号改为原生 details/summary，设置与退出在同一浮层。JS提供外点、Escape、焦点离开和手机更多互斥，无JS仍可展开；退出继续读取转义后的 data-confirm 并调用原 confirm/登录路由。
+
+`layouts/login.json` 提供独立品牌栏、欢迎说明与表单双栏，手机隐藏辅助插画；新增 theme.auth_brand/auth_welcome 卡片和三个 login 覆盖模板。auth-page 资源仅在实际登录工作区增强标题/页签状态和密码显示，不接管认证或验证码请求。输入控件显式清除旧 margin，确保验证码输入和按钮同高同基线；公告只在独立登录画布内吸顶至0，完整导航隐藏，避免覆盖品牌栏。
+
+原 login.mail 字段ID、required/maxlength、自动填充、onsubmit、发码/刷新钩子及开关保持。QQ/微信按钮来自原配置，展示脚本以 textContent 补可见的原 title 标签。已发布登录布局优先；新双栏需备份后恢复登录默认布局，不覆盖用户配置。程序1645/数据库1037不变，独立主题资源无需重建基础CSS bundle。
+
+
+### Folio 2.19 上传控制台与登录公告
+
+`upload-console.css` 为上传页提供一个全宽工作台，保留 `#app/#fileInput/#file/#folder/#csrf_token/#uploadFile` 和原 Vue 字段/处理器。选项仍在拖放区下方，存储分支用三列、普通分支两列，手机单列；传输任务显示实际队列数量、空态、原进度与分享动作。覆盖基础bundle时匹配 `#app>.row:has(#fileInput)>div[class*=col-]` 的完整优先级，并清除原标题的 important 外边距，避免辅助区缩成内容宽度。仅独立主题CSS改变，不需重建基础bundle。
+
+上传提示沿原块数据提供大小、数量、到期、IP与审核信息，宽度随工作台；`theme.upload_support` 只是可折叠容器，子节点保留 `common.reward` 原开关/标题/图片，手机沿原隐藏规则。旧无效的 common.permission 默认节点移除，未新增权限计算。新布局不覆盖站长已发布配置；原结构也由作用域CSS扩展宽度。
+
+Folio 中存在 `.loginpanel` 的页面隐藏 `.theme-announcement-bar` 并将 scroll-padding-top 设为0，覆盖2.18登录公告置顶的旧做法；不改全站公告配置、动画或上传页的顶栏下吸顶行为。`context-sidebar.js` 增加真实任务区定位，标题从主题设置读取；移除重复步骤介绍后，原脚本自动不生成步骤摘要。
+
+
+### Folio 2.20 默认文件视图
+
+主题设置增加 `file_view` select（grid/list，默认grid），沿用原主题设置生成、保存和选项白名单；57个设置未超过60项限制，不新增数据库字段。后台位置为外观设置中的主题界面设置。
+
+Folio head以转义的 `data-folio-default-view` 传入有效默认值，内容绘制前读取合法的 `folio.fileView` 个人记忆并同步body视图类；workspace使用相同优先顺序并同步按钮aria-pressed。无有效记忆或localStorage不可用时回退站点默认；仅手动切换写入个人记忆，初始化不再写，避免未操作的访问固定为网格。已有有效记忆（包括旧版本写入的值）保持优先，清除后跟随站点默认。文件列表、我的文件和原局部刷新保持。
+
+### Folio 2.21 上传与任务工作区
+
+上传页改用 `.folio-transfer-composer` 和 `.folio-transfer-feedback` 两个工作区。桌面左侧为新建上传，访问选项紧接拖放区下方；右侧展示本批次任务、成功数量、文件状态与链接。1099px及以下合为单列，767px及以下使用任务卡片和44px操作按钮。长文件名允许换行，任务列表跟随整页滚动。
+
+继续保留原上传字段、Vue绑定、队列状态和链接复制处理器，不新增上传协议或后端逻辑。空态、忙碌态与完成提示均使用原上传器数据；未上传测试状态仅用于隔离页面的布局验证。样式集中于 `upload-console.css`，不需重建基础bundle；已发布的自定义布局仍优先，完整新结构需使用上传默认布局。

@@ -32,7 +32,7 @@
               "id": "main",
               "block": "core.box",
               "config": {
-                "class": "col-sm-8"
+                "class": "col-sm-12 folio-transfer-main"
               },
               "children": [
                 {
@@ -45,7 +45,7 @@
               "id": "side",
               "block": "core.box",
               "config": {
-                "class": "col-sm-4"
+                "class": "col-sm-12 folio-transfer-support"
               },
               "children": [
                 {
@@ -53,12 +53,14 @@
                   "block": "upload.tips"
                 },
                 {
-                  "id": "permission",
-                  "block": "common.permission"
-                },
-                {
-                  "id": "reward",
-                  "block": "common.reward"
+                  "id": "support-extra",
+                  "block": "theme.upload_support",
+                  "children": [
+                    {
+                      "id": "reward",
+                      "block": "common.reward"
+                    }
+                  ]
                 }
               ]
             }

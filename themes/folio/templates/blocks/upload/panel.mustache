@@ -1,10 +1,12 @@
 {{=<% %>=}}
 <section class="folio-upload-panel" aria-label="文件上传">
-  <%&slot_html%>
+  <%#slot_html%><div class="folio-composer-slot"><%&slot_html%></div><%/slot_html%>
+  <div class="folio-transfer-composer">
+  <header class="folio-composer-heading"><span class="folio-composer-heading-icon" aria-hidden="true"><i class="fa fa-plus"></i></span><div><h2>新建上传</h2><p>文件与文件夹，一次添加</p></div></header>
   <div class="well infobox" id="fileInput" :class="{'is-preparing': isPreparing, 'is-uploading': isBlock}">
     <div class="folio-drop-symbol" aria-hidden="true"><i class="fa fa-cloud-upload"></i></div>
-    <h2 id="uploadTitle">{{dragging ? '松开鼠标，上传到当前目录' : (foldersEnabled ? '将文件或文件夹拖到这里' : '将文件拖到这里')}}</h2>
-    <p class="folio-drop-hint">{{foldersEnabled ? '支持批量文件、文件夹层级和 Ctrl+V 粘贴上传' : '支持批量文件和 Ctrl+V 粘贴上传'}}</p>
+    <div class="folio-drop-copy"><h2 id="uploadTitle">{{dragging ? '松开即可上传' : (foldersEnabled ? '拖入文件或文件夹' : '拖入文件')}}</h2>
+    <p class="folio-drop-hint">{{foldersEnabled ? '支持批量上传、文件夹层级与 Ctrl+V 粘贴' : '支持批量上传与 Ctrl+V 粘贴'}}</p></div>
     <input type="hidden" id="csrf_token" name="csrf_token" value="<%csrf%>">
     <input type="file" id="file" name="myfile[]" @change="selectFile" style="display:none" multiple>
     <input v-if="foldersEnabled" type="file" id="folder" @change="selectFile" style="display:none" webkitdirectory multiple>
@@ -20,10 +22,10 @@
     </div>
     <p v-if="isPreparing" class="folio-transfer-status" role="status">正在读取文件与准备目录，请稍候…</p>
     <p v-else-if="isBlock" class="folio-transfer-status" role="status">正在上传，请保持页面打开</p>
-    <p v-else class="folio-drop-hint">上传前可在下方调整访问选项；选择文件后将立即上传</p>
+    <p v-else class="folio-drop-hint folio-drop-ready">选择或拖入文件后立即上传</p>
   </div>
-  <section class="folio-upload-settings" aria-label="上传选项">
-    <div class="folio-upload-settings-title"><i class="fa fa-sliders" aria-hidden="true"></i> 上传选项 <span>以下设置用于接下来上传的文件</span></div>
+  <section class="folio-upload-settings<%#has_storage%> has-storage<%/has_storage%>" aria-label="上传选项">
+    <div class="folio-upload-settings-title"><i class="fa fa-sliders" aria-hidden="true"></i> 上传选项 <span>可先调整，再添加文件</span></div>
 <%#has_storage%>
 <div class="form-group upload-storage">
 <label for="storage_select"><%&storage_html%></label>
@@ -34,6 +36,7 @@
 <%/storages%>
 </select>
 </div>
+<p class="help-block">文件将保存到所选存储。</p>
 </div>
 <%/has_storage%>
 <div class="form-group folio-visibility-field">
@@ -51,7 +54,13 @@
 <p class="help-block">留空表示无需密码；仅支持字母或数字。</p>
 </div>
   </section>
-        <div class="folio-transfer-feedback">
+  </div>
+        <section class="folio-transfer-feedback" aria-label="传输任务">
+            <header class="folio-task-heading"><div><h2>传输任务 <span>{{batchQueue.length}}</span></h2><p>查看当前批次的进度与分享链接</p></div><span class="folio-task-live" role="status" :class="{'is-busy':isBlock || isPreparing}"><i aria-hidden="true"></i>{{isPreparing ? '准备文件' : (isBlock ? '正在上传' : (batchQueue.length ? '本批次已结束' : '等待添加文件'))}}</span></header>
+            <div class="folio-task-toolbar"><span>本批次</span><span v-if="batchQueue.length">成功 {{successfulQueueItems().length}} / {{batchQueue.length}} 项</span><span v-else>选择文件后自动开始</span></div>
+            <div class="folio-queue-columns" aria-hidden="true"><span>文件名称 / 大小</span><span>状态</span><span>分享链接</span></div>
+            <div class="folio-task-empty" v-if="batchQueue.length===0 && showtype===0 && !isPreparing"><span class="folio-empty-file" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M13 7h15l8 8v26H13V7Z"/><path d="M28 7v9h8M19 25h11M19 31h8"/></svg></span><div><strong>准备好，开始上传吧</strong><p>添加文件后，可在这里查看上传进度与分享链接</p></div></div>
+            <div class="folio-task-body">
             <div id="progressBar" class="upload-main-progress" v-if="showtype==1">
                 <div class="progress"><div class="progress-bar" style="width: 0%" :style="{ width: totalProgress + '%' }">{{progress_tip}}</div></div><div class="row"><div class="col-xs-3" style="text-align:left;" id="percentage"><span v-if="totalProgress>0">{{totalProgress}}%</span></div><div class="col-xs-6 filename">{{filename}}</div><div class="col-xs-3" style="text-align:right;" id="uploadspeed">{{uploadspeed}}</div></div>
             </div>
@@ -60,14 +69,14 @@
                     <i class="fa" :class="alertIconClass"></i>
                 </div>
                 <div class="upload-message-body" v-html="alert.msg"></div>
-                <button type="button" class="upload-message-close" @click="showtype=0">×</button>
+                <button type="button" class="upload-message-close" @click="showtype=0" aria-label="关闭结果提示">×</button>
             </div>
             <div class="upload-result-actions" v-if="showtype==2 && successfulQueueItems().length>1">
                 <button type="button" class="upload-link-btn upload-link-btn-secondary" @click="copyAllViewLinks"><i class="fa fa-copy"></i> 全部查看链接</button>
                 <button type="button" class="upload-link-btn" @click="copyAllDownloadLinks"><i class="fa fa-copy"></i> 全部下载链接</button>
             </div>
-            <div class="upload-queue" v-if="batchQueue.length>0">
-                <div class="upload-queue-item" v-for="(item, index) in batchQueue" :key="item.id">
+            <div class="upload-queue" v-if="batchQueue.length>0" role="list" aria-label="本批次文件">
+                <div class="upload-queue-item" v-for="(item, index) in batchQueue" :key="item.id" role="listitem" :aria-label="item.name + '，' + queueStatusText(item.status)">
                     <div class="upload-queue-index">{{index + 1}}</div>
                     <div class="upload-queue-main">
                         <div class="upload-queue-name" :title="item.name">{{item.name}}</div>
@@ -85,6 +94,8 @@
                     </div>
                 </div>
             </div>
-        </div>
+            </div>
+            <p class="folio-task-footnote"><i class="fa fa-info-circle" aria-hidden="true"></i> 上传期间请保持页面打开；完成后可复制查看或下载链接。</p>
+        </section>
 
 </section>
