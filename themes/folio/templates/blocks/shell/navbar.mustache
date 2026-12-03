@@ -36,7 +36,7 @@
           <a class="folio-account-signout" href="./login.php?logout=1" data-confirm="{{theme.settings.logout_confirm}}" onclick="return confirm(this.getAttribute('data-confirm'))"><i class="fa fa-sign-out" aria-hidden="true"></i><span>{{theme.settings.logout_label}}</span></a>
         </nav>
       </details>
-      {{/logged_in}}{{^logged_in}}<a href="./login.php" class="folio-user-shortcut">登录账号 <i class="fa fa-arrow-right" aria-hidden="true"></i></a>{{/logged_in}}{{/userlogin}}
+      {{/logged_in}}{{^logged_in}}<a href="./login.php" class="folio-login-shortcut"><i class="fa fa-user-o" aria-hidden="true"></i><span>{{cfg.mobile_login_text}}</span></a>{{/logged_in}}{{/userlogin}}
     </div>
   </header>
   <div id="folio-navigation" class="navbar-collapse collapse navbar-responsive-collapse folio-sidebar">

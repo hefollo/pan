@@ -85,3 +85,44 @@ body.theme-folio .folio-auth .field-error{font-size:12px}
  body.theme-folio .folio-auth-back a{min-height:44px}
 }
 @media(prefers-reduced-motion:no-preference){body.theme-folio .folio-auth :is(input,button,a){transition:border-color .15s,background-color .15s,color .15s}}
+/* 认证画布收紧，选填信息按需展开；第三方图标不继承圆形按钮的绝对居中。 */
+body.theme-folio .folio-auth-brandbar{min-height:78px}
+body.theme-folio .folio-auth{grid-template-columns:minmax(0,1fr) minmax(0,480px);min-height:570px;margin-top:8px}
+body.theme-folio .folio-auth-welcome{padding:32px}
+body.theme-folio .folio-auth-welcome h2{font-size:28px}
+body.theme-folio .folio-auth-illustration{height:190px;margin:14px auto 18px}
+body.theme-folio .folio-auth-panel.loginpanel{padding:28px 32px}
+body.theme-folio .folio-auth-heading{margin-bottom:16px}
+body.theme-folio .folio-auth-title{font-size:23px;line-height:32px;margin-bottom:4px}
+body.theme-folio .folio-auth-tabs.nav-tabs{margin-bottom:16px}
+body.theme-folio .folio-auth .loginform .form-group{margin-bottom:12px}
+body.theme-folio .folio-auth .loginform label{margin-bottom:4px;line-height:18px}
+body.theme-folio .folio-auth .loginform .form-control{height:44px;padding:10px 12px;line-height:22px}
+body.theme-folio .folio-auth .folio-auth-password input{padding-right:46px}
+body.theme-folio .folio-auth-password button{width:42px;height:42px}
+body.theme-folio .folio-auth-code-row>button{min-height:44px;padding:10px}
+body.theme-folio .folio-auth .loginform .loginsubmit{min-height:44px;padding:10px 16px;margin-top:4px}
+body.theme-folio .folio-auth-form-links{margin-bottom:14px}
+body.theme-folio .folio-auth-field-hint{margin-top:4px;font-size:12px;line-height:18px}
+body.theme-folio .folio-auth-optional{margin:0 0 10px}
+body.theme-folio .folio-auth-optional>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:6px 0;list-style:none;font-size:12px;line-height:24px;color:var(--muted);cursor:pointer}
+body.theme-folio .folio-auth-optional>summary::-webkit-details-marker{display:none}
+body.theme-folio .folio-auth-optional[open]>summary>i{transform:rotate(180deg)}
+body.theme-folio .folio-auth-optional .form-group{margin-bottom:8px}
+body.theme-folio .folio-auth-oauth{margin-top:18px}
+body.theme-folio .folio-auth-oauth .login-divider{margin-bottom:12px}
+body.theme-folio .folio-auth-oauth #loginform>a{position:static;display:inline-flex;gap:9px;width:auto;height:44px;min-height:44px;border:1px solid var(--line);background:var(--surface)!important;color:var(--text)!important;box-shadow:none;line-height:22px}
+body.theme-folio .folio-auth-oauth #loginform>a>i,body.theme-folio .folio-auth-oauth #loginform>a>img{position:static!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;display:block;flex:0 0 20px;width:20px;height:20px;margin:0!important;padding:0!important;transform:none!important;font-size:18px;line-height:20px;text-align:center;object-fit:contain}
+body.theme-folio .folio-auth-oauth #loginform>a.btn-info>i{color:#3685d9}
+body.theme-folio .folio-auth-oauth #loginform>a.btn-success>i{color:#269d61}
+body.theme-folio .folio-auth-oauth #loginform>a:hover{border-color:var(--primary);background:var(--tint)!important}
+body.theme-folio .folio-auth-provider-label{display:block;font-size:12px;line-height:20px}
+body.theme-folio .folio-auth-oauth .login-tip{margin-top:10px}
+@media(max-width:900px){body.theme-folio .folio-auth{grid-template-columns:minmax(0,1fr) minmax(0,430px)}body.theme-folio .folio-auth-panel.loginpanel{padding:26px}body.theme-folio .folio-auth-welcome{padding:28px 24px}}
+@media(max-width:767px){
+ body.theme-folio .folio-auth-brandbar{min-height:68px}
+ body.theme-folio .folio-auth{min-height:0;margin-top:0}
+ body.theme-folio .folio-auth-panel.loginpanel{padding:22px 20px}
+ body.theme-folio .folio-auth .loginform .form-control{font-size:16px}
+ body.theme-folio .folio-auth-optional>summary{min-height:44px}
+}

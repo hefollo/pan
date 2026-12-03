@@ -1,0 +1,86 @@
+/* 个人文件标题/工具栏收紧；保留文件操作、分类与详情功能。 */
+body.theme-folio>.container:has(>.buypage){padding-top:16px;padding-bottom:24px}
+body.theme-folio .buypage.well{margin:0;padding:0!important;border:0;border-radius:0;background:transparent;box-shadow:none}
+body.theme-folio .folio-purchase-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px;padding:0;min-width:0}
+body.theme-folio .folio-purchase-heading>div{min-width:0}
+body.theme-folio .folio-purchase-heading h1{margin:0;font-size:22px;line-height:30px;font-weight:650}
+body.theme-folio .folio-purchase-heading .buy-sub{margin:3px 0 0;font-size:12px;line-height:20px}
+body.theme-folio .buypage .buy-notice{margin:0 0 12px;padding:8px 12px;border-radius:8px;font-size:12px;line-height:20px}
+body.theme-folio .buypage .buy-methods{flex:none;gap:8px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+body.theme-folio .buypage .buy-methods>span,body.theme-folio .buypage .buy-methods>b{font-size:12px}
+body.theme-folio .buypage .buy-method{min-height:44px;padding:8px 12px;border-radius:7px}
+body.theme-folio .buypage .buy-method:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:2px}
+body.theme-folio .folio-buy-account{margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+body.theme-folio .folio-buy-account>summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-height:44px;padding:10px 14px;list-style:none;font-size:12px;color:var(--muted);cursor:pointer}
+body.theme-folio .folio-buy-account>summary::-webkit-details-marker{display:none}
+body.theme-folio .folio-buy-account>summary>strong{color:var(--text);font-weight:600}
+body.theme-folio .folio-buy-account>summary>i{margin-left:auto}
+body.theme-folio .folio-buy-account[open]>summary>i{transform:rotate(180deg)}
+body.theme-folio .folio-buy-account .buy-current{margin:0;padding:12px 14px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;line-height:1.9}
+body.theme-folio .folio-buy-account .buy-current>strong{font-size:12px;font-weight:400}
+body.theme-folio .folio-buy-categories{position:sticky;top:76px;z-index:1020;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:10px 0;border-bottom:1px solid var(--line);background:var(--canvas,#f5f7fb)}
+body.theme-folio:has(.theme-announcement-bar) .folio-buy-categories{top:114px}
+body.theme-folio .folio-buy-filter{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:13px;line-height:20px;cursor:pointer;overflow-wrap:anywhere}
+body.theme-folio .folio-buy-filter.is-active{border-color:var(--primary);background:var(--primary);color:#fff}
+body.theme-folio .folio-buy-filter-count{flex:none;font-size:11px;font-variant-numeric:tabular-nums;opacity:.8}
+body.theme-folio .folio-buy-side-filter{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:var(--muted);text-align:left;font-size:12px;line-height:20px;overflow-wrap:anywhere;cursor:pointer}
+body.theme-folio .folio-buy-side-filter.is-active{background:var(--tint);color:var(--primary);font-weight:600}
+body.theme-folio .folio-buy-filter:focus-visible,body.theme-folio .folio-buy-side-filter:focus-visible,body.theme-folio .folio-plan-disclosure:focus-visible,body.theme-folio .folio-buy-account>summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+body.theme-folio .buypage .buy-group{scroll-margin-top:var(--folio-buy-scroll-gap,184px)}
+body.theme-folio .buypage .buy-group[hidden]{display:none!important}
+body.theme-folio .buypage .buy-group+.buy-group{margin-top:22px}
+body.theme-folio .buypage .buy-group-title{gap:10px;margin:0 0 12px;padding:0;border:0}
+body.theme-folio .buypage .buy-group-title>span{font-size:14px;font-weight:600}
+body.theme-folio .buypage .buy-plans{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+body.theme-folio .buypage .buy-plan{min-width:0;padding:18px;border-radius:10px;box-shadow:none;transform:none}
+body.theme-folio .buypage .buy-plan:hover{transform:none;box-shadow:none}
+body.theme-folio .buypage .buy-plan-name{font-size:15px;line-height:22px;font-weight:600;overflow-wrap:anywhere}
+body.theme-folio .buypage .buy-plan-price{margin:12px 0 14px;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.02em}
+body.theme-folio .buypage .buy-plan-price small{font-size:13px}
+body.theme-folio .buypage .buy-plan-list{flex:none;margin:0;padding:0}
+body.theme-folio .buypage .buy-plan-list li{gap:7px;padding:3px 0;font-size:12px;line-height:20px;overflow-wrap:anywhere}
+body.theme-folio .buypage.folio-buy-enhanced .buy-plan.has-feature-disclosure:not(.is-expanded) .buy-plan-list>li:nth-child(n+4):not(:nth-last-child(-n+2)){display:none}
+body.theme-folio .folio-plan-disclosure{align-self:flex-start;min-height:32px;margin:6px 0 0;padding:4px 0;border:0;background:none;color:var(--primary);font-size:12px;line-height:20px;cursor:pointer}
+body.theme-folio .buypage .buy-plan-btn{min-height:44px;margin-top:14px;padding:10px 12px;border-radius:7px;font-size:13px;line-height:22px;font-weight:600}
+body.theme-folio .buypage .buy-plan-warn{margin:10px 0 0;font-size:12px}
+body.theme-folio .buypage .buy-tip{margin:16px 0 0;font-size:12px}
+@media(max-width:1399px){body.theme-folio .buypage .buy-plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1199px){body.theme-folio .buypage .buy-plans{grid-template-columns:repeat(2,minmax(0,1fr))}body.theme-folio .folio-purchase-heading{flex-wrap:wrap}}
+@media(max-width:767px){
+ body.theme-folio>.container:has(>.buypage){padding-top:12px}
+ body.theme-folio .folio-purchase-heading{gap:10px}
+ body.theme-folio .folio-purchase-heading h1{font-size:20px;line-height:28px}
+ body.theme-folio .buypage .buy-methods{width:100%;min-height:44px}
+ body.theme-folio .folio-buy-categories{top:64px;gap:8px;padding:8px 0}
+ body.theme-folio:has(.theme-announcement-bar) .folio-buy-categories{top:102px}
+ body.theme-folio .folio-buy-filter{min-height:44px;padding:9px 12px;font-size:12px}
+ body.theme-folio .buypage .buy-plans{grid-template-columns:minmax(0,1fr);gap:12px}
+ body.theme-folio .buypage .buy-plan{padding:16px}
+ body.theme-folio .folio-plan-disclosure{min-height:44px}
+ body.theme-folio .buypage .buy-group{scroll-margin-top:var(--folio-buy-scroll-gap,220px)}
+}
+body.theme-folio>.container:has(>.usercenter .folio-browser){padding-top:12px;padding-bottom:20px}
+body.theme-folio:has(.usercenter .folio-browser) .folio-user-heading{gap:12px;margin-bottom:10px}
+body.theme-folio:has(.usercenter .folio-browser) .folio-user-heading h1{margin:0;font-size:20px;line-height:28px}
+body.theme-folio:has(.usercenter .folio-browser) .folio-user-heading>div:first-child{gap:2px 12px}
+body.theme-folio:has(.usercenter .folio-browser) .folio-command-bar{gap:8px;margin-bottom:12px}
+body.theme-folio:has(.usercenter .folio-browser) .folio-files-main{padding:16px}
+body.theme-folio:has(.usercenter .folio-browser) .folio-browser,body.theme-folio.folio-my-files .folio-browser{min-height:0}
+body.theme-folio:has(.usercenter .folio-browser) .folio-browser-toolbar{margin-bottom:10px}
+body.theme-folio:has(.usercenter .folio-browser) .folio-browser .uc-hint{padding-bottom:8px;line-height:1.7}
+body.theme-folio.folio-my-files>.container{padding-top:12px}
+body.theme-folio.folio-my-files .folio-library-heading{gap:12px;margin-bottom:12px}
+body.theme-folio.folio-my-files .folio-library-heading>div:first-child{flex:1;min-width:0}
+body.theme-folio.folio-my-files .folio-library-heading .folio-eyebrow,body.theme-folio.folio-my-files .folio-library-heading .folio-description{display:none}
+body.theme-folio.folio-my-files .folio-library-heading h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:0;font-size:20px;line-height:28px}
+body.theme-folio.folio-my-files .folio-library-heading h1 .text-muted{font-size:12px!important;line-height:20px;font-weight:400}
+body.theme-folio.folio-my-files .folio-library-heading .searchbox{flex:0 1 330px;margin:0}
+body.theme-folio.folio-my-files .folio-files-main{padding:16px}
+body.theme-folio.folio-my-files .folio-browser-toolbar{margin-bottom:10px}
+@media(max-width:767px){
+ body.theme-folio:has(.usercenter .folio-browser) .folio-user-heading{margin-bottom:10px}
+ body.theme-folio:has(.usercenter .folio-browser) .folio-files-main{padding:12px}
+ body.theme-folio:has(.usercenter .folio-browser) .folio-command-bar .folio-search-box{margin-bottom:0}
+ body.theme-folio.folio-my-files .folio-library-heading .searchbox{width:100%;margin:8px 0 0}
+ body.theme-folio.folio-my-files .folio-files-main{padding:12px}
+}

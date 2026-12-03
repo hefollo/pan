@@ -1,8 +1,9 @@
 ﻿/* 上传与结果各自成区；精确覆盖基础上传样式，原Vue行为保持。 */
-body.theme-folio .folio-transfer-heading{padding:22px 32px 18px}
+body.theme-folio .folio-transfer-heading{padding:10px 32px}
 body.theme-folio .folio-transfer-intro{display:block}
-body.theme-folio .folio-transfer-copy h1{margin:0 0 5px;font-size:25px;line-height:1.4}
-body.theme-folio .folio-transfer-copy>p{font-size:13px}
+body.theme-folio .folio-transfer-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px}
+body.theme-folio .folio-transfer-copy h1{flex:0 1 auto;max-width:100%;margin:0;font-size:20px;line-height:28px;overflow-wrap:anywhere}
+body.theme-folio .folio-transfer-copy>p{max-width:100%;margin:0;font-size:13px;line-height:20px;overflow-wrap:anywhere}
 body.theme-folio #app:has(.folio-upload-panel){max-width:1800px;padding:0 32px 28px}
 body.theme-folio #app>.row:has(#fileInput){display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:0!important}
 body.theme-folio #app>.row:has(#fileInput)::before,body.theme-folio #app>.row:has(#fileInput)::after{display:none;content:none}
@@ -148,8 +149,8 @@ body.theme-folio .folio-support-close:focus-visible{outline:2px solid var(--prim
  body.theme-folio #app .upload-queue-actions .upload-link-btn{min-height:44px;padding:10px 12px;font-size:12px}
 }
 @media(max-width:767px){
- body.theme-folio .folio-transfer-heading{padding:18px 16px 12px}
- body.theme-folio .folio-transfer-copy h1{font-size:22px}
+ body.theme-folio .folio-transfer-heading{padding:10px 16px 8px}
+ body.theme-folio .folio-transfer-copy{column-gap:10px}
  body.theme-folio #app:has(.folio-upload-panel){padding:0 16px 24px}
  body.theme-folio #app .folio-composer-heading{padding:15px 16px}
  body.theme-folio #app .folio-upload-panel #fileInput{min-height:238px;margin:14px;padding:22px 14px}

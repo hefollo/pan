@@ -6,6 +6,7 @@
   var title = root.querySelector('[data-auth-title]'), initialTitle = title && title.textContent, content = root.querySelector('.folio-auth-content');
   function sync() {
     var active = content && content.querySelector('.tab-pane.active'), key = active && active.id;
+    root.classList.toggle('folio-auth-registering', key === 'tab-reg');
     if (title) { var text = key === 'tab-reg' ? title.dataset.registerTitle : key === 'tab-forget' ? title.dataset.resetTitle : initialTitle; if (title.textContent !== text) title.textContent = text; }
     root.querySelectorAll('.login-tabs a').forEach(function (a) { var selected = a.hash === '#' + key; a.setAttribute('aria-selected', selected ? 'true' : 'false'); });
   }

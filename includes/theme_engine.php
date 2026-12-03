@@ -289,8 +289,9 @@ function theme_asset_url($id, $path, $base = './'){
  * 站长给某个主题保存的设置（pre_theme.settings），按 schema 补默认值、去掉不认识的键。
  * 表还不存在（没升级到 1034）时当成没设置过。
  */
-function theme_settings($id){
+function theme_settings($id, $refresh = false){
 	static $memo = [];
+	if($refresh)unset($memo[$id]);
 	if(isset($memo[$id]))return $memo[$id];
 	$m = theme_get($id);
 	$saved = [];
@@ -1206,7 +1207,10 @@ function theme_settings_save($id, $input){
 	if($json === false)return '设置内容无法保存（编码错误）';
 	$ok = $DB->exec("INSERT INTO pre_theme (id, source, version, settings, installed_at, updated_at) VALUES (:id, :src, :ver, :s, NOW(), NOW()) ON DUPLICATE KEY UPDATE settings=VALUES(settings), updated_at=NOW()",
 		[':id'=>$id, ':src'=>$m['_source'], ':ver'=>$m['version'], ':s'=>$json]);
-	return $ok === false ? '保存失败['.$DB->error().']' : true;
+	if($ok === false)return '保存失败['.$DB->error().']';
+	// 同请求内的404同步与后续渲染必须读取刚保存的值，不能沿用保存前的静态缓存。
+	theme_settings($id, true);
+	return true;
 }
 
 /*

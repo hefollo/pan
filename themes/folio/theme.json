@@ -2,7 +2,7 @@
   "id": "folio",
   "name": "Folio · 序页",
   "description": "网盘式文件工作区：双层导航、文件夹与文件网格、网格/列表切换、文件详情侧栏和独立上传工作区。",
-  "version": "2.22.1",
+  "version": "2.24.0",
   "author": "pan",
   "engine": 1,
   "group": "layout",
@@ -19,7 +19,8 @@
     "assets/context-sidebar.css",
     "assets/account-menu.css",
     "assets/auth-page.css",
-    "assets/upload-console.css"
+    "assets/upload-console.css",
+    "assets/purchase-workspace.css"
   ],
   "admin_styles": [
     "assets/admin.css",
@@ -40,7 +41,8 @@
     "assets/admin-home-sidebar.css",
     "assets/admin-shortcuts.css",
     "assets/admin-levels.css",
-    "assets/admin-plans.css"
+    "assets/admin-plans.css",
+    "assets/admin-appearance.css"
   ],
   "preview": "preview.svg",
   "sort": 25,
@@ -395,6 +397,24 @@
       "type": "text",
       "label": "上传页：传输任务入口",
       "default": "传输任务"
+    },
+    {
+      "key": "buy_all_label",
+      "type": "text",
+      "label": "购买页：全部分类",
+      "default": "全部套餐"
+    },
+    {
+      "key": "buy_features_more",
+      "type": "text",
+      "label": "购买页：展开权益",
+      "default": "查看全部权益"
+    },
+    {
+      "key": "buy_features_less",
+      "type": "text",
+      "label": "购买页：收起权益",
+      "default": "收起权益"
     }
   ],
   "blocks": [
@@ -2686,7 +2706,8 @@
     "assets/context-sidebar.js",
     "assets/account-menu.js",
     "assets/auth-page.js",
-    "assets/upload-support.js"
+    "assets/upload-support.js",
+    "assets/purchase-workspace.js"
   ],
   "admin_scripts": [
     "assets/admin-files.js",
@@ -2705,6 +2726,7 @@
     "assets/admin-home-sidebar.js",
     "assets/admin-shortcuts.js",
     "assets/admin-levels.js",
-    "assets/admin-plans.js"
+    "assets/admin-plans.js",
+    "assets/admin-appearance.js"
   ]
 }

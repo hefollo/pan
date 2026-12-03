@@ -1,3 +1,8 @@
+body.theme-folio .folio-login-shortcut{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:40px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:12px;line-height:20px;font-weight:500;text-decoration:none}
+body.theme-folio .folio-login-shortcut>i{display:block;width:16px;font-size:15px;line-height:20px;text-align:center;color:var(--muted)}
+body.theme-folio .folio-login-shortcut:hover{border-color:var(--primary);background:var(--tint);color:var(--primary)}
+body.theme-folio .folio-login-shortcut:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media(max-width:767px){body.theme-folio .folio-login-shortcut{min-height:44px;padding:10px 12px}}
 body.theme-folio .folio-account-menu{position:relative;flex:none;margin:0}
 body.theme-folio .folio-account-menu>summary{display:flex;align-items:center;gap:9px;max-width:232px;min-height:44px;padding:5px 8px;border:1px solid transparent;border-radius:9px;color:var(--text);font-size:12px;cursor:pointer;list-style:none}
 body.theme-folio .folio-account-menu>summary::-webkit-details-marker{display:none}

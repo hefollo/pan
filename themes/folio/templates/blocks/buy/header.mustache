@@ -1,0 +1,5 @@
+<header class="folio-purchase-heading" data-folio-buy-all="{{theme.settings.buy_all_label}}" data-folio-buy-more="{{theme.settings.buy_features_more}}" data-folio-buy-less="{{theme.settings.buy_features_less}}" data-folio-buy-nav-label="{{theme.settings.sidebar_page_label}}">
+  <div><h1>{{cfg.title}}</h1>{{#cfg.sub}}<p class="buy-sub">{{cfg.sub}}</p>{{/cfg.sub}}</div>
+</header>
+{{#paid_set}}<div class="buy-notice {{#paid_ok}}is-ok{{/paid_ok}}{{^paid_ok}}is-warn{{/paid_ok}}"><i class="fa fa-{{#paid_ok}}check-circle{{/paid_ok}}{{^paid_ok}}exclamation-circle{{/paid_ok}}" aria-hidden="true"></i>{{#paid_ok}}{{cfg.paid_ok}}{{/paid_ok}}{{^paid_ok}}{{cfg.paid_fail}}{{/paid_ok}}</div>{{/paid_set}}
+{{#notice}}<div class="buy-notice"><i class="fa fa-info-circle" aria-hidden="true"></i>{{notice}}</div>{{/notice}}

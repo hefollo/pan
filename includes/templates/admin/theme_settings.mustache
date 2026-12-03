@@ -1,10 +1,11 @@
 <div class="panel panel-primary theme-settings-panel">
 <div class="panel-heading"><h3 class="panel-title">主题设置：{{name}}</h3></div>
 <div class="panel-body">
-  <form id="themeSettingsForm" class="form-horizontal" role="form" onsubmit="return saveThemeSettings(this)">
+  <form id="themeSettingsForm" class="form-horizontal" method="post" role="form" onsubmit="return saveThemeSettings(this)">
     <input type="hidden" name="theme" value="{{id}}">
+    <p class="theme-settings-feedback" role="status" aria-live="polite" hidden></p>
 {{#fields}}
-    <div class="form-group">
+    <div class="form-group" data-theme-setting="{{key}}">
       <label class="col-sm-2 control-label">{{label}}</label>
       <div class="col-sm-10">
 {{#is_text}}<input type="text" class="form-control" name="s[{{key}}]" value="{{value}}">{{/is_text}}
@@ -30,21 +31,37 @@
 </div>
 <script>
 function saveThemeSettings(form){
-	var ii = layer.load(2, {shade:[0.1,'#fff']});
-	$.post('ajax.php?act=themeSettings', $(form).serialize(), function(res){
-		layer.close(ii);
-		if(res && res.code === 0)layer.alert('主题设置已保存', {icon:1, closeBtn:false}, function(){ window.location.reload(); });
-		else layer.alert((res && res.msg) || '保存失败', {icon:2});
-	}, 'json').fail(function(){ layer.close(ii); layer.alert('服务器错误', {icon:2}); });
+	if(form.getAttribute('aria-busy') === 'true')return false;
+	var buttons = $(form).find('button'), wasDisabled = [], status = form.querySelector('.theme-settings-feedback');
+	buttons.each(function(){ wasDisabled.push(this.disabled); this.disabled = true; });
+	form.setAttribute('aria-busy', 'true');
+	function feedback(text, error){
+		if(status){ status.hidden = false; status.textContent = text; status.classList.toggle('is-error', !!error); }
+		$(form).trigger('theme:settingsfeedback', {text:text, error:!!error});
+	}
+	feedback('正在保存主题设置…', false);
+	$.ajax({url:'ajax.php?act=themeSettings', type:'POST', data:$(form).serialize(), dataType:'json', timeout:15000})
+	.done(function(res){
+		if(res && res.code === 0){
+			feedback('主题设置已保存，正在应用…', false);
+			// 不再等待遮罩弹窗二次确认；刷新后所有主题文案和样式一并应用。
+			window.setTimeout(function(){ window.location.reload(); }, 200);
+		}else feedback((res && res.msg) || '保存失败，请重试', true);
+	}).fail(function(xhr, reason){ feedback(reason === 'timeout' ? '保存超时，请检查网络后重试' : '保存失败，请检查网络后重试', true); })
+	.always(function(){
+		form.removeAttribute('aria-busy');
+		buttons.each(function(index){ this.disabled = wasDisabled[index]; });
+	});
 	return false;
 }
 function resetThemeSettings(){
 	layer.confirm('把这个主题的设置恢复成主题包里的默认值？', {icon:3}, function(idx){
 		layer.close(idx);
-		$.post('ajax.php?act=themeSettings', {theme: $('#themeSettingsForm [name=theme]').val(), reset: 1}, function(res){
-			if(res && res.code === 0)window.location.reload();
-			else layer.alert((res && res.msg) || '操作失败', {icon:2});
-		}, 'json');
+		var form = document.getElementById('themeSettingsForm');
+		if(!form || form.getAttribute('aria-busy') === 'true')return;
+		// 复用同一保存路径的超时、失败反馈与禁用状态；reset不参与普通字段提交。
+		var reset = document.createElement('input'); reset.type = 'hidden'; reset.name = 'reset'; reset.value = '1';
+		form.appendChild(reset); saveThemeSettings(form); form.removeChild(reset);
 	});
 }
 </script>

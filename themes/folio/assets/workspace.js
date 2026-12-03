@@ -2,6 +2,7 @@
   'use strict';
   if (!document.body.classList.contains('theme-folio') || document.body.classList.contains('folio-share')) return;
   var body = document.body, activeRow = null, returnFocus = null;
+  var personalFiles = !!document.querySelector('.usercenter') || new URLSearchParams(location.search).get('m') === 'mine';
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function text(sel, row) { var el = row.querySelector(sel); return el ? el.textContent.trim() : ''; }
   function fill(key, value) { var el = document.querySelector('[data-folio-details-' + key + ']'); if (el) el.textContent = value || '未提供'; }
@@ -138,11 +139,13 @@
     activeRow = null; returnFocus = null;
     var empty = document.querySelector('[data-folio-details-empty]'), content = document.querySelector('[data-folio-details-content]');
     if (empty) empty.hidden = false; if (content) content.hidden = true;
+    if (personalFiles) closeDetails(false);
     decorate();
   }
   var table = document.querySelector('.folio-browser .uc-filelist,.folio-browser .filelist');
   if (table) body.classList.add('folio-has-files');
-  if (table && window.matchMedia('(min-width:1280px)').matches) openDetails(null);
+  if (table && personalFiles) closeDetails(false);
+  else if (table && window.matchMedia('(min-width:1280px)').matches) openDetails(null);
   if (table && window.MutationObserver) new MutationObserver(refreshed).observe(table, { childList:true });
   if (window.jQuery) jQuery(document).on('pan:listrefresh.folio', refreshed);
 })();

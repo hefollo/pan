@@ -18,6 +18,10 @@ Folio 2.3 提供独立的 `admin/file`、`admin/folders`、`admin/replace` 布�
 
 Folio 2.4 继续覆盖 `admin/user`、`admin/order`、`admin/mail_log`。用户表的两列 `openid` 有不同用途，展示增强应按真实列位置区分；发信页会用原 AJAX 替换统计、筛选、记录和分页四个容器，增强需在替换后重新应用并保持幂等。订单的关键词过滤仅针对当前页，不能标为全站查询，也不能绕开原支付和权限处理表单。
 
+Folio 2.23 的 `purchase-workspace.js/css` 配合 `blocks/buy/header` 与 `blocks/buy/plans` 模板提供分类筛选和权益展开。分类取实际 `.buy-group` 标题，主区与侧栏共用状态，隐藏组不影响原 `data-plan`、支付 radio 或登录链接；完整权益仍在 DOM 中。个人与游客我的文件默认收起空详情栏，保留原详情入口与局部刷新。新增三项购买标签使全局主题设置达到60项上限；后续添加设置须检查主题引擎上限。
+
+Folio 2.24 的 `admin-appearance.js/css` 通过现有设置适配器组织外观页。三个页签互斥，主题设置按字段key分组，只移动原节点、不禁用隐藏字段；所有60项仍随原表单提交。`themeSettingsForm` 明确使用POST，使公共悬浮保存栏识别主题保存范围。公共保存模板使用15秒超时和非阻塞反馈，成功自动刷新；`theme_settings_save()` 成功后更新请求内设置缓存，404同步可读取新值。错误不会污染缓存，适用回归为 `php tools/regression/theme_settings.php`。
+
 ## 0. 三个概念
 
 | 概念 | 是什么 | 谁来改 |

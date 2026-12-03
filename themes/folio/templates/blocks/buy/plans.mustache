@@ -1,0 +1,16 @@
+{{#groups}}
+<section class="buy-group" data-folio-buy-group="{{name}}">
+  <div class="buy-group-title"><span>{{name}}</span>{{#count_html}}<i>{{{count_html}}}</i>{{/count_html}}</div>
+  <div class="buy-plans">
+{{#plans}}
+    <article class="buy-plan">
+      <header class="folio-plan-heading"><div class="buy-plan-name">{{name}}</div><div class="buy-plan-price"><small>¥</small>{{price}}{{#origin}}<del style="margin-left:8px;color:var(--muted);font-size:13px;font-weight:400">¥{{origin}}</del>{{/origin}}</div></header>
+      <ul class="buy-plan-list">{{#features}}<li><i class="fa fa-check" aria-hidden="true"></i> {{.}}</li>{{/features}}</ul>
+      {{#warn}}<div class="buy-plan-warn">{{warn}}</div>{{/warn}}
+      {{#logged_in}}{{#can_buy}}<button type="button" class="buy-plan-btn" data-plan="{{id}}">{{btn}}</button>{{/can_buy}}{{/logged_in}}
+      {{^logged_in}}<a class="buy-plan-btn" href="./login.php">{{login_text}}</a>{{/logged_in}}
+    </article>
+{{/plans}}
+  </div>
+</section>
+{{/groups}}

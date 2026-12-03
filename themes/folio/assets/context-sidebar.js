@@ -2,10 +2,23 @@
   'use strict';
   var site = document.querySelector('[data-folio-site-section]');
   var context = document.querySelector('[data-folio-page-context]');
-  if (!site || !context || document.querySelector('.usercenter') || new URLSearchParams(location.search).get('m') === 'mine') return;
+  if (!site || !context) return;
+  if (document.querySelector('.usercenter')) {
+    if (!document.querySelector('.usercenter .uc-tabs a.uc-tab[href]')) site.hidden = !site.querySelector('a[href]');
+    return;
+  }
   var path = location.pathname.split('/').pop() || 'index.php';
-  if (['index.php', 'upload.php', 'sponsor.php', 'violation.php'].indexOf(path) === -1) return;
+  if (['index.php', 'upload.php', 'buy.php', 'sponsor.php', 'violation.php'].indexOf(path) === -1) return;
   site.hidden = !site.querySelector('a[href]');
+  if (path === 'buy.php') return; // 套餐分类由购买工作区同步，保留原站点入口。
+  if (new URLSearchParams(location.search).get('m') === 'mine') {
+    document.body.classList.add('folio-my-files');
+    Array.prototype.forEach.call(site.querySelectorAll('a[href]'), function (a) {
+      var active = new URL(a.href, location.href).searchParams.get('m') === 'mine';
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
   var list = context.querySelector('[data-folio-page-links]'), created = 0;
   function link(selector, label, icon, focusSelector) {
     var target = document.querySelector(selector);
