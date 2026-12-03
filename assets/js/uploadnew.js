@@ -10,6 +10,8 @@ var config = {
         dragging: false,
         showtype: 0,
         isBlock: false,
+        isPreparing: false,
+        foldersEnabled: typeof upload_folders !== 'undefined' && !!upload_folders.enabled,
         alert: {
             type: 'success',
             msg: ''
@@ -85,10 +87,10 @@ var config = {
             that.background = '#fff';
             that.dragging = false;
             fileInput.removeClass('is-dragover');
-            var fs = e.originalEvent.dataTransfer.files;
-            if(fs.length>0){
-                that.uploadFiles(fs);
-            }
+            var transfer = e.originalEvent.dataTransfer;
+            if(window.PanUploadTree && typeof upload_folders !== 'undefined')
+                that.uploadLocalBatch(function(){ return PanUploadTree.collectTransfer(transfer, upload_folders); });
+            else if(transfer.files.length>0) that.uploadFiles(transfer.files);
             return false;
         });
 
@@ -121,19 +123,67 @@ var config = {
             $("#file").val('');
         },
         clickUpload(){
-            if(this.isBlock) return;
+            if(this.isBlock || this.isPreparing) return;
             $("#file").trigger("click");
+        },
+        clickFolder(){
+            if(this.isBlock || this.isPreparing || !this.foldersEnabled) return;
+            $("#folder").trigger("click");
         },
         async selectFile(e){
             var total = e.target.files.length;
             if(total == 0) return;
-            await this.uploadFiles(e.target.files);
+            var files = Array.prototype.slice.call(e.target.files);
+            if(window.PanUploadTree && typeof upload_folders !== 'undefined')
+                await this.uploadLocalBatch(function(){ return PanUploadTree.collectSelection(files, upload_folders); });
+            else await this.uploadFiles(files);
+            e.target.value = '';
+        },
+        async uploadLocalBatch(collect){
+            if(this.isBlock || this.isPreparing) return;
+            if(typeof forbid !== 'undefined' && forbid){ this.show_msg('请先登录后上传文件', 'warning'); return; }
+            this.isPreparing = true;
+            var previousConcurrency = this.uploadConcurrency, that = this;
+            try {
+                // 在drop回调中同步提取句柄；读取完成前不创建目录或摊平文件。
+                var pending = collect();
+                var target = typeof upload_folder_id !== 'undefined' ? Number(upload_folder_id) : 0;
+                var batch = await pending;
+                if(!batch.files.length && !batch.directories.length) throw new Error('没有读取到文件，请重新选择');
+                var request = async function(act, data, retried){
+                    var result = await $.ajax({url:'./ajax.php?act='+act,type:'POST',dataType:'json',data:$.extend({},data,{csrf_token:that.input.csrf_token})});
+                    if(result && result.msg === 'CSRF TOKEN ERROR' && !retried){
+                        var token = await $.getJSON('./ajax.php?act=csrf_token');that.input.csrf_token=token.csrf_token;
+                        return request(act,data,true);
+                    }
+                    if(!result || Number(result.code)!==0) throw new Error(result && result.msg || '目录操作失败');
+                    return result;
+                };
+                var destinations = await PanUploadTree.prepareFolders(batch,target,this.foldersEnabled,request);
+                var folders = new Map(), labels = new Map();
+                batch.files.forEach(function(item){
+                    var split=item.path.lastIndexOf('/');
+                    folders.set(item.file,destinations.get(split<0?'':item.path.slice(0,split)));
+                    labels.set(item.file,item.path);
+                });
+                this.folderForFile=function(file){return folders.get(file);};
+                this.fileLabel=function(file){return labels.get(file);};
+                if(batch.directories.length) this.uploadConcurrency=1;
+                this.isPreparing=false;
+                if(batch.files.length) await this.uploadFiles(batch.files.map(function(item){return item.file;}));
+                else this.show_msg('空文件夹已保存，可在“我的文件”中查看', 'success');
+            } catch(err){
+                this.show_msg(this.escapeHtml(err.message || '读取或上传失败，请重试'), 'danger');
+            } finally {
+                this.isPreparing=false;this.uploadConcurrency=previousConcurrency;
+                this.folderForFile=null;this.fileLabel=null;
+            }
         },
         async uploadFile(file){
             return this.uploadFiles([file]);
         },
         async uploadFiles(fileList){
-            if(this.isBlock) return;
+            if(this.isBlock || this.isPreparing) return;
             if(typeof forbid!=='undefined' && forbid){
                 layer.alert('登录后才能上传文件！',{icon:0},function(){window.location.href='./login.php'});
                 return;

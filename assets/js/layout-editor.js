@@ -291,9 +291,9 @@ window.panLayoutEditor = function(){ (function($){
 		var $g = $('<div class="form-group"></div>');
 		var $in;
 		var change = function(val){ set(val); setDirty(); };
-		if(f.type === 'code' || f.type === 'menu'){
+		if(f.type === 'code' || f.type === 'menu' || f.type === 'links'){
 			$g.append($('<label></label>').text(f.label));
-			$g.append(f.type === 'code' ? codeField(f, n, v) : menuField(f, n, v));
+			$g.append(f.type === 'code' ? codeField(f, n, v) : (f.type === 'links' ? linksField(f, n, v) : menuField(f, n, v)));
 		}else if(f.type === 'switch'){
 			$in = $('<input type="checkbox">').prop('checked', !!(v && v !== '0'));
 			$g.append($('<label class="le-switch"></label>').append($in).append(document.createTextNode(' ' + f.label)));
@@ -567,6 +567,86 @@ window.panLayoutEditor = function(){ (function($){
 		return $box;
 	}
 
+	/* 快捷管理用结构化列表，不要求站长编写JSON或分隔文本。 */
+	function linksField(f, n, v){
+		var list = [];
+		try{ list = JSON.parse(v || '[]'); }catch(e){}
+		if(!$.isArray(list))list = [];
+		list = list.slice(0, 12);
+		var $box = $('<div class="le-links-editor"></div>').attr('data-links-field', f.key), $list = $('<div class="le-links-list"></div>').appendTo($box);
+		var $tools = $('<div class="le-links-tools"></div>').appendTo($box);
+		var $add = $('<button type="button" class="btn btn-default btn-sm">添加入口</button>').appendTo($tools);
+		$('<button type="button" class="btn btn-default btn-sm">恢复默认</button>').on('click', function(){
+			try{ list = JSON.parse(f.default || '[]'); }catch(e){ list = []; }
+			if(!$.isArray(list))list = []; commit(true);
+		}).appendTo($tools);
+		function commit(redraw, focusIndex){
+			n.config[f.key] = JSON.stringify(list); if(state.liveBusy)state.livePending = true; setDirty();
+			if(redraw){ draw(); if(focusIndex !== undefined)$list.children().eq(focusIndex).prop('open', true).find('input').first().focus(); }
+		}
+		function draw(){
+			$list.empty(); $add.prop('disabled', list.length >= 12);
+			if(!list.length)$list.append('<p class="text-muted le-links-empty">没有快捷入口，可添加或恢复默认。</p>');
+			$.each(list, function(i, item){
+				var $row = $('<details class="le-links-item"></details>').toggleClass('le-links-hidden', !!item.hidden);
+				var $head = $('<summary class="le-links-head"></summary>').appendTo($row);
+				var $title = $('<strong></strong>').text(item.label || '入口 ' + (i + 1)).appendTo($head);
+				var $ops = $('<div class="le-links-ops"></div>').appendTo($head);
+				function op(text, icon, disabled, fn){
+					$('<button type="button" class="btn btn-default btn-sm"></button>').attr({'aria-label':text + '入口 ' + (i + 1), title:text}).prop('disabled', disabled).append($('<i aria-hidden="true"></i>').addClass('fa ' + icon)).on('click', function(event){ event.preventDefault(); event.stopPropagation(); fn(); }).appendTo($ops);
+				}
+				op('上移', 'fa-chevron-up', i === 0, function(){ var old = list[i - 1]; list[i - 1] = item; list[i] = old; commit(true, i - 1); });
+				op('下移', 'fa-chevron-down', i === list.length - 1, function(){ var old = list[i + 1]; list[i + 1] = item; list[i] = old; commit(true, i + 1); });
+				op(item.hidden ? '显示' : '隐藏', item.hidden ? 'fa-eye-slash' : 'fa-eye', false, function(){ item.hidden = item.hidden ? 0 : 1; commit(true, i); });
+				op('删除', 'fa-trash-o', false, function(){ list.splice(i, 1); commit(true, Math.max(0, i - 1)); });
+				var $fields = $('<div class="le-links-fields"></div>').appendTo($row);
+				var controls = {};
+				function field(key, title, max, full, placeholder){
+					var $label = $('<label class="le-links-field"></label>').toggleClass('le-links-full', !!full).appendTo($fields);
+					$('<span></span>').text(title).appendTo($label);
+					var $input = $('<input type="text" class="form-control input-sm">').attr({maxlength:max, placeholder:placeholder || ''}).val(item[key] || '').appendTo($label);
+					controls[key] = $input;
+					$input.on('input', function(){ item[key] = $(this).val(); $title.text(item.label || '入口 ' + (i + 1)); validate(); commit(false); });
+				}
+				field('label', '入口名称', 64, false, '例如：文件管理');
+				field('icon', '图标', 33, false, 'fa-folder-open-o');
+				field('href', '跳转地址', 500, true, './file.php 或 https://…');
+				field('description', '说明（可选）', 160, true, '首页卡片中显示的简短说明');
+				var $blank = $('<label class="le-links-blank"><input type="checkbox"> 在新窗口打开</label>').appendTo($row);
+				$blank.find('input').prop('checked', !!item.blank).on('change', function(){ item.blank = this.checked ? 1 : 0; commit(false); });
+				var $error = $('<p class="le-links-error" role="status"></p>').appendTo($row);
+				function validate(){
+					var nameValid = !!$.trim(item.label || ''), hrefValid = validLinkHref(item.href || '');
+					controls.label.attr('aria-invalid', nameValid ? 'false' : 'true'); controls.href.attr('aria-invalid', hrefValid ? 'false' : 'true');
+					$error.text(!nameValid ? '请填写入口名称。' : (!hrefValid ? '请填写站内相对地址或 http(s) 链接。' : ''));
+				}
+				validate(); if(!item.label || !validLinkHref(item.href || ''))$row.prop('open', true); $list.append($row);
+			});
+		}
+		$add.on('click', function(){ if(list.length >= 12)return; list.push({label:'', href:'', icon:'fa-link', description:''}); commit(true, list.length - 1); });
+		draw(); return $box;
+	}
+	function validLinkHref(value){
+		value = $.trim(String(value));
+		return value.length > 0 && value.length <= 500 && !/[\x00-\x20\x7f\\]/.test(value) && !/^\/\//.test(value) && /^(https?:\/\/[^\s"'<>]+|(?![A-Za-z][A-Za-z0-9+.\-]*:)[^\s"'<>]+)$/.test(value);
+	}
+	function linkListsValid(notify){
+		var bad = null;
+		$.each(state.nodes, function(id, node){
+			var def = state.blocks[node.block]; if(!def)return;
+			$.each(def.schema || [], function(_, f){
+				if(f.type !== 'links' || bad)return;
+				var list; try{ list = JSON.parse(node.config[f.key] === undefined ? f.default : node.config[f.key]); }catch(e){ list = null; }
+				if(!$.isArray(list) || list.length > 12){ bad = {id:id, key:f.key, index:0}; return; }
+				$.each(list, function(i, item){ if(!item || !$.trim(item.label || '') || !validLinkHref(item.href || '')){ bad = {id:id, key:f.key, index:i}; return false; } });
+			});
+		});
+		if(!bad)return true;
+		$('#leStatus').text('快捷入口有未完成的名称或无效链接，尚未保存。').addClass('le-dirty');
+		if(notify){ select(bad.id); $root.find('.le-links-editor[data-links-field="' + bad.key + '"] .le-links-item').eq(bad.index).prop('open', true).find('[aria-invalid="true"]').first().focus(); msg('请先填写快捷入口名称和有效链接'); }
+		return false;
+	}
+
 	function select(id, fromPreview){
 		if(!state.nodes[id])return;
 		state.selected = id;
@@ -603,6 +683,7 @@ window.panLayoutEditor = function(){ (function($){
 		state.livePending = false;
 	}
 	function liveSave(){
+		if(!linkListsValid(false))return;
 		if(state.liveBusy){ state.livePending = true; return; }
 		state.liveBusy = true;
 		state.livePending = false;
@@ -671,6 +752,7 @@ window.panLayoutEditor = function(){ (function($){
 		});
 	}
 	function save(action, done){
+		if((action === 'draft' || action === 'publish') && !linkListsValid(true))return;
 		//等正在路上的自动保存回来，免得它在发布 / 丢弃之后才落库，又冒出一份草稿
 		if(state.liveBusy){ setTimeout(function(){ save(action, done); }, 100); return; }
 		var data = {theme:state.theme, page:state.page, 'do':action};

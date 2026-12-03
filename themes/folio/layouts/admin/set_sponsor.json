@@ -1,0 +1,81 @@
+{
+  "nodes": [
+    {
+      "id": "folio-settings-container",
+      "block": "core.box",
+      "config": {
+        "class": "container-fluid folio-settings-container"
+      },
+      "children": [
+        {
+          "id": "folio-settings-workspace",
+          "block": "core.box",
+          "config": {
+            "class": "admin-page-wide folio-settings-workspace folio-settings-sponsor",
+            "tag": "main"
+          },
+          "children": [
+            {
+              "id": "folio-settings-intro",
+              "block": "theme.admin_settings",
+              "config": {
+                "page_key": "sponsor",
+                "title": "赞助名单",
+                "description": "维护赞助记录与公示内容。"
+              }
+            },
+            {
+              "id": "folio-basic-labels",
+              "block": "theme.admin_settings_basic_labels"
+            },
+            {
+              "id": "folio-storage-labels",
+              "block": "theme.admin_settings_storage_labels"
+            },
+            {
+              "id": "folio-services-labels",
+              "block": "theme.admin_settings_services_labels"
+            },
+            {
+              "id": "folio-settings-body",
+              "block": "core.box",
+              "config": {
+                "class": "folio-settings-body"
+              },
+              "children": [
+                {
+                  "id": "modal",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "modal"
+                  }
+                },
+                {
+                  "id": "pay_img",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "pay_img"
+                  }
+                },
+                {
+                  "id": "toolbar",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "toolbar"
+                  }
+                },
+                {
+                  "id": "table",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "table"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

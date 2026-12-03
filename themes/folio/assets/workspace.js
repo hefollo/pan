@@ -1,0 +1,144 @@
+(function () {
+  'use strict';
+  if (!document.body.classList.contains('theme-folio') || document.body.classList.contains('folio-share')) return;
+  var body = document.body, activeRow = null, returnFocus = null;
+  function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function text(sel, row) { var el = row.querySelector(sel); return el ? el.textContent.trim() : ''; }
+  function fill(key, value) { var el = document.querySelector('[data-folio-details-' + key + ']'); if (el) el.textContent = value || '未提供'; }
+  function openFolder(row) {
+    var link = row && row.querySelector('a.fd-link[href]');
+    if (link) link.click();
+  }
+  function storedView() { try { return localStorage.getItem('folio.fileView') === 'list' ? 'list' : 'grid'; } catch (e) { return 'grid'; } }
+  function view(mode) {
+    body.classList.toggle('folio-grid', mode === 'grid'); body.classList.toggle('folio-list', mode === 'list');
+    all('[data-folio-view]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.dataset.folioView === mode)); });
+    try { localStorage.setItem('folio.fileView', mode); } catch (e) {}
+  }
+  function closeDetails(restore) {
+    body.classList.remove('folio-inspector-open'); body.classList.add('folio-inspector-closed');
+    var panel = document.querySelector('.folio-inspector'); if (panel) { panel.removeAttribute('role'); panel.removeAttribute('aria-modal'); }
+    all('[data-folio-toggle-details]').forEach(function (el) { el.setAttribute('aria-expanded', 'false'); });
+    if (restore && returnFocus && document.contains(returnFocus)) returnFocus.focus();
+  }
+  function openDetails(trigger) {
+    returnFocus = trigger || document.activeElement;
+    body.classList.remove('folio-inspector-closed'); body.classList.add('folio-inspector-open');
+    all('[data-folio-toggle-details]').forEach(function (el) { el.setAttribute('aria-expanded', 'true'); });
+    var panel = document.querySelector('.folio-inspector');
+    if (panel && window.matchMedia('(max-width:1279px)').matches) { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); if (trigger) panel.querySelector('[data-folio-close-details]').focus(); }
+  }
+  function showDetails(row, trigger) {
+    activeRow = row;
+    all('.folio-selected').forEach(function (el) { el.classList.remove('folio-selected'); el.removeAttribute('aria-selected'); });
+    row.classList.add('folio-selected'); row.setAttribute('aria-selected', 'true');
+    var name = row.dataset.folioName, folder = row.classList.contains('fd-row');
+    fill('name', name); fill('type', folder ? '文件夹' : (row.dataset.folioExtension || '文件').toUpperCase());
+    fill('size', text('.uc-col-size,.fl-size', row) || row.dataset.size);
+    fill('time', text('.uc-col-time,.fl-time', row) || row.dataset.time);
+    fill('state', folder ? '虚拟目录' : (text('.uc-col-state', row) || (row.dataset.lock === '1' ? '需要访问密码' : '公开文件')));
+    var icon = document.querySelector('[data-folio-details-icon]');
+    if (icon) { icon.textContent = ''; var i = document.createElement('i'); i.className = 'fa ' + row.dataset.folioIcon; icon.appendChild(i); icon.dataset.kind = row.dataset.folioKind; }
+    var actions = document.querySelector('[data-folio-details-actions]');
+    if (actions) {
+      actions.textContent = '';
+      all('.uc-acts a[href],.file-actions a[href]', row).slice(0, 2).forEach(function (link) {
+        var a = document.createElement('a'); a.href = link.href; a.textContent = link.title || (folder ? '打开文件夹' : '打开文件'); a.className = 'uc-btn';
+        if (link.target) { a.target = link.target; a.rel = 'noopener'; }
+        a.addEventListener('click', function (e) { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) { e.preventDefault(); link.click(); } });
+        actions.appendChild(a);
+      });
+    }
+    var empty = document.querySelector('[data-folio-details-empty]'), content = document.querySelector('[data-folio-details-content]');
+    if (empty) empty.hidden = true; if (content) content.hidden = false;
+    openDetails(trigger);
+    if (trigger && window.matchMedia('(max-width: 1279px)').matches) {
+      var close = document.querySelector('.folio-inspector [data-folio-close-details]'); if (close) close.focus();
+    }
+  }
+  function decorate() {
+    var table = document.querySelector('.folio-browser .uc-filelist,.folio-browser .filelist'); if (!table) return;
+    var rows = all('tbody>tr', table).filter(function (row) { return row.dataset.id || row.dataset.name || row.classList.contains('fd-row'); });
+    rows.forEach(function (row) {
+      if (row.dataset.folioReady) return;
+      var nameCell = row.querySelector('.uc-col-name,.fl-name'); if (!nameCell) return;
+      var name = text('.uc-name', row) || nameCell.textContent.trim(), folder = row.classList.contains('fd-row');
+      var ext = folder ? '' : name.split('.').pop().toLowerCase();
+      var kind = folder ? 'folder' : /^(jpg|jpeg|png|gif|webp|svg|avif|heic)$/.test(ext) ? 'image' : /^(zip|rar|7z|tar|gz)$/.test(ext) ? 'archive' : /^(mp4|mkv|mov|avi|webm)$/.test(ext) ? 'video' : /^(mp3|wav|ogg|flac|m4a)$/.test(ext) ? 'audio' : ext === 'pdf' ? 'pdf' : 'document';
+      var icons = { folder:'fa-folder', image:'fa-file-image-o', archive:'fa-file-archive-o', video:'fa-file-video-o', audio:'fa-file-audio-o', pdf:'fa-file-pdf-o', document:'fa-file-text-o' };
+      row.dataset.folioReady = '1'; row.dataset.folioName = name; row.dataset.folioKind = kind; row.dataset.folioExtension = ext; row.dataset.folioIcon = icons[kind];
+      row.tabIndex = 0; row.setAttribute('aria-label', name + (folder ? '，双击或按回车打开文件夹' : '，按回车查看详情'));
+      var visual = document.createElement('span'); visual.className = 'folio-file-visual'; visual.setAttribute('aria-hidden', 'true');
+      var icon = document.createElement('i'); icon.className = 'fa ' + icons[kind]; visual.appendChild(icon);
+      var badge = document.createElement('span'); badge.className = 'folio-file-extension'; badge.textContent = folder ? 'FOLDER' : ext.slice(0, 7).toUpperCase() || 'FILE'; visual.appendChild(badge);
+      nameCell.insertBefore(visual, nameCell.firstChild);
+      var acts = row.querySelector('.uc-acts,.file-actions');
+      if (acts) {
+        var existing = all(':scope > a,:scope > button', acts), extra = existing.slice(2);
+        if (extra.length) {
+          var details = document.createElement('details'); details.className = 'folio-more';
+          var summary = document.createElement('summary'); summary.setAttribute('aria-label', name + '的更多操作'); summary.title = '更多操作'; summary.innerHTML = '<i class="fa fa-ellipsis-h" aria-hidden="true"></i>';
+          var menu = document.createElement('div'); menu.className = 'folio-more-menu';
+          extra.forEach(function (action) { action.setAttribute('aria-label', action.title || '文件操作'); var label = document.createElement('span'); label.className = 'folio-action-label'; label.textContent = action.title || '操作'; action.appendChild(label); menu.appendChild(action); });
+          details.appendChild(summary); details.appendChild(menu); acts.appendChild(details);
+        }
+        var info = document.createElement('button'); info.type = 'button'; info.className = 'folio-file-info'; info.dataset.folioInfo = '1'; info.title = '文件详情'; info.setAttribute('aria-label', name + '的详情'); info.innerHTML = '<i class="fa fa-info-circle" aria-hidden="true"></i>'; acts.appendChild(info);
+      }
+    });
+    all('[data-folio-row-count]').forEach(function (el) { el.textContent = '本页 ' + rows.length + ' 项'; });
+    var types = document.querySelector('[data-folio-types]'), section = document.querySelector('[data-folio-type-section]');
+    if (types) { types.textContent = ''; all('.uc-filters a,.layout-filters a').forEach(function (a) { var clone = a.cloneNode(true); clone.className = 'folio-type-link' + (a.classList.contains('active') ? ' active' : ''); types.appendChild(clone); }); if (section) section.hidden = !types.children.length; }
+    var folders = document.querySelector('[data-folio-folders]'), folderSection = document.querySelector('[data-folio-folder-section]');
+    if (folders) { folders.textContent = ''; rows.filter(function (r) { return r.classList.contains('fd-row'); }).forEach(function (row) { var link = row.querySelector('.fd-link'); if (!link) return; var a = document.createElement('a'); a.href = link.href; a.className = 'folio-folder-link'; var i = document.createElement('i'); i.className = 'fa fa-folder-o'; i.setAttribute('aria-hidden','true'); a.appendChild(i); a.appendChild(document.createTextNode(row.dataset.folioName)); folders.appendChild(a); }); if (folderSection) folderSection.hidden = !folders.children.length; }
+    view(body.classList.contains('folio-list') ? 'list' : storedView());
+  }
+  body.classList.add('folio-enhanced'); view(storedView()); decorate();
+  var path = location.pathname.split('/').pop();
+  var labels = { 'upload.php':'上传工作区', 'user.php':'我的网盘', 'buy.php':'购买套餐', 'api.php':'上传 API', 'sponsor.php':'赞助名单', 'violation.php':'违规公示', 'login.php':'账号登录', 'edit.php':'在线编辑' };
+  var label = labels[path] || '文件广场';
+  all('[data-folio-location]').forEach(function (el) { el.textContent = label; });
+  document.addEventListener('click', function (event) {
+    var target = event.target, viewButton = target.closest('[data-folio-view]');
+    if (viewButton) { view(viewButton.dataset.folioView); return; }
+    if (target.closest('[data-folio-close-details]')) { closeDetails(true); return; }
+    if (target.closest('[data-folio-toggle-details]')) { if (body.classList.contains('folio-inspector-open')) closeDetails(true); else openDetails(target.closest('button')); return; }
+    var row = target.closest('.folio-browser tbody tr');
+    // 小屏上先弹详情会挡住文件夹的第二次点击；详情仍可用独立按钮打开。
+    if (row && row.classList.contains('fd-row') && !target.closest('[data-folio-info]') && matchMedia('(max-width:1279px)').matches) return;
+    if (row && row.dataset.folioReady && (target.closest('[data-folio-info]') || !target.closest('a,button,input,summary,details'))) showDetails(row, target.closest('button') || null);
+    all('.folio-more[open]').forEach(function (details) { if (!details.contains(target)) details.open = false; });
+  });
+  document.addEventListener('dblclick', function (event) {
+    if (event.defaultPrevented || event.target.closest('a,button,input,label,select,textarea,summary,details')) return;
+    var row = event.target.closest('.folio-browser tbody tr.fd-row');
+    if (!row || row.classList.contains('fd-dragging')) return;
+    event.preventDefault();
+    openFolder(row);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { closeDetails(true); all('.folio-more[open]').forEach(function (d) { d.open = false; }); }
+    if (event.key === 'Enter' && event.target.matches('.folio-browser tbody tr[data-folio-ready]')) {
+      event.preventDefault();
+      if (event.target.classList.contains('fd-row')) openFolder(event.target);
+      else showDetails(event.target, event.target);
+    }
+    if (event.key === 'Tab' && body.classList.contains('folio-inspector-open') && matchMedia('(max-width:1279px)').matches) {
+      var panel = document.querySelector('.folio-inspector'); if (!panel || !panel.contains(document.activeElement)) return;
+      var focusable = all('a[href],button:not([disabled])', panel).filter(function (e) { return e.getClientRects().length; });
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+  function refreshed() {
+    activeRow = null; returnFocus = null;
+    var empty = document.querySelector('[data-folio-details-empty]'), content = document.querySelector('[data-folio-details-content]');
+    if (empty) empty.hidden = false; if (content) content.hidden = true;
+    decorate();
+  }
+  var table = document.querySelector('.folio-browser .uc-filelist,.folio-browser .filelist');
+  if (table) body.classList.add('folio-has-files');
+  if (table && window.matchMedia('(min-width:1280px)').matches) openDetails(null);
+  if (table && window.MutationObserver) new MutationObserver(refreshed).observe(table, { childList:true });
+  if (window.jQuery) jQuery(document).on('pan:listrefresh.folio', refreshed);
+})();

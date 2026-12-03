@@ -143,6 +143,7 @@ function theme_admin_shell_open($id, $body_class, $doc_title_html){
 		'recolor_html' => theme_recolor_tag($id, 'admin', '../'),
 		'gradient_html' => theme_gradient_style($id, 'admin'),
 		'theme_styles' => theme_asset_list($id, 'admin_styles', '../'),
+		'theme_scripts' => theme_asset_list($id, 'admin_scripts', '../'),
 		'settings_css_html' => theme_settings_css($id).theme_settings_bridge_css($id, 'admin'),
 		'body_class' => $body_class,
 		'theme' => theme_vars($id),
@@ -190,7 +191,7 @@ function theme_admin_settings_html($id){
 	$fields = [];
 	foreach($m['settings'] as $f){
 		$v = $vals[$f['key']];
-		$item = ['key'=>$f['key'], 'label'=>$f['label'], 'help'=>$f['help'], 'value'=>(string)$v, 'is_'.(in_array($f['type'], ['html', 'lines'], true) ? 'textarea' : $f['type'])=>true];
+		$item = ['key'=>$f['key'], 'label'=>$f['label'], 'help'=>$f['help'], 'value'=>(string)$v, 'is_'.(in_array($f['type'], ['html', 'lines', 'links'], true) ? 'textarea' : $f['type'])=>true];
 		if($f['type'] === 'switch')$item['on'] = !empty($v);
 		if($f['type'] === 'number'){
 			$item['has_min'] = $f['min'] !== null; $item['min'] = $f['min'];

@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "id": "folio-settings-container",
+      "block": "core.box",
+      "config": {
+        "class": "container-fluid folio-settings-container"
+      },
+      "children": [
+        {
+          "id": "folio-settings-workspace",
+          "block": "core.box",
+          "config": {
+            "class": "admin-page-wide folio-settings-workspace folio-settings-update",
+            "tag": "main"
+          },
+          "children": [
+            {
+              "id": "folio-settings-intro",
+              "block": "theme.admin_settings",
+              "config": {
+                "page_key": "update",
+                "title": "程序更新",
+                "description": "检查版本与更新源，查看程序更新记录。"
+              }
+            },
+            {
+              "id": "folio-basic-labels",
+              "block": "theme.admin_settings_basic_labels"
+            },
+            {
+              "id": "folio-storage-labels",
+              "block": "theme.admin_settings_storage_labels"
+            },
+            {
+              "id": "folio-services-labels",
+              "block": "theme.admin_settings_services_labels"
+            },
+            {
+              "id": "folio-settings-body",
+              "block": "core.box",
+              "config": {
+                "class": "folio-settings-body"
+              },
+              "children": [
+                {
+                  "id": "check",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "check"
+                  }
+                },
+                {
+                  "id": "online",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "online"
+                  }
+                },
+                {
+                  "id": "log",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "log"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

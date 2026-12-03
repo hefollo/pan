@@ -1,0 +1,83 @@
+<nav class="folio-admin-rail" aria-label="管理工作空间">
+  <a class="folio-admin-logo" href="../" title="返回网盘" aria-label="返回网盘"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 4h11l5 5v15H6V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 4v6h5M10 15h8M10 19h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+  <a href="./" class="{{a_index}}" data-folio-admin-section="home" aria-label="后台首页"><i class="fa fa-th-large" aria-hidden="true"></i><span>总览</span></a>
+  <a href="./file.php" class="{{a_file}}" data-folio-admin-section="files" aria-label="文件管理"><i class="fa fa-folder-open-o" aria-hidden="true"></i><span>文件</span></a>
+  <a href="./user.php" class="{{a_user}}" data-folio-admin-section="users" aria-label="用户管理"><i class="fa fa-users" aria-hidden="true"></i><span>用户</span></a>
+  <a href="./set.php?mod=site" class="{{a_set}}" data-folio-admin-section="settings" aria-label="站点设置"><i class="fa fa-sliders" aria-hidden="true"></i><span>设置</span></a>
+  <a class="folio-admin-exit" href="./login.php?logout=1" onclick="return confirm('是否确定退出登录？')" aria-label="退出登录"><i class="fa fa-sign-out" aria-hidden="true"></i><span>退出</span></a>
+</nav>
+<header class="folio-admin-topbar"><div><button type="button" class="folio-admin-menu-toggle" data-toggle="collapse" data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="打开管理导航"><i class="fa fa-bars" aria-hidden="true"></i></button><span class="folio-admin-dot" aria-hidden="true"></span><span>管理工作区</span><span class="folio-admin-separator">/</span><strong data-folio-admin-title>后台首页</strong></div><a href="../">打开网盘 <i class="fa fa-external-link" aria-hidden="true"></i></a></header>
+<button type="button" class="folio-admin-backdrop" data-toggle="collapse" data-target="#navbar" aria-label="关闭管理导航"></button>
+  <nav class="navbar navbar-fixed-top navbar-default" aria-label="管理分组导航">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="./">{{{brand_html}}}</a>
+        <p class="folio-admin-sidebar-caption">管理你的云端文件空间</p>
+      </div><!-- /.navbar-header -->
+      <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+          <li class="{{a_index}}" data-folio-admin-group="home">
+            <span class="folio-admin-section-title">工作区总览</span>
+            <a href="./"><i class="fa fa-home"></i> 后台首页</a>
+            <span class="folio-home-sidebar-title" data-folio-home-shortcuts-title hidden>{{theme.settings.admin_home_shortcuts_label}}</span>
+            <button type="button" class="folio-shortcuts-customize folio-shortcuts-sidebar-edit" data-folio-shortcuts-customize hidden><i class="fa fa-sliders" aria-hidden="true"></i> 自定义</button>
+            <ul class="dropdown-menu folio-home-sidebar-links" data-folio-home-sidebar-links aria-label="{{theme.settings.admin_home_shortcuts_label}}" hidden></ul>
+            <span class="folio-home-sidebar-title" data-folio-home-sections-title hidden>{{theme.settings.admin_home_sections_label}}</span>
+            <ul class="dropdown-menu folio-home-section-links" data-folio-home-section-links aria-label="{{theme.settings.admin_home_sections_label}}" data-metrics-label="{{theme.settings.admin_home_metrics_label}}" hidden></ul>
+          </li>
+          <li class="dropdown {{a_file}}" data-folio-admin-group="files">
+            <span class="folio-admin-section-title">文件与目录</span>
+            <ul class="dropdown-menu">
+              <li class="{{s_file}}"><a href="./file.php"><i class="fa fa-folder-open fa-fw"></i> 文件管理</a></li>
+              <li class="{{s_folders}}"><a href="./folders.php"><i class="fa fa-folder fa-fw"></i> 用户文件夹</a></li>
+              <li class="{{s_replace}}"><a href="./replace.php"><i class="fa fa-refresh fa-fw"></i> 覆盖记录</a></li>
+{{#green_log_on}}
+              <li class="{{s_green_log}}"><a href="./green_log.php"><i class="fa fa-shield fa-fw"></i> 内容检测记录</a></li>
+{{/green_log_on}}
+            </ul>
+          </li>
+          <li class="dropdown {{a_user}}" data-folio-admin-group="users">
+            <span class="folio-admin-section-title">用户与记录</span>
+            <ul class="dropdown-menu">
+              <li class="{{s_user}}"><a href="./user.php"><i class="fa fa-users fa-fw"></i> 用户管理</a></li>
+              <li class="{{s_order}}"><a href="./order.php"><i class="fa fa-shopping-cart fa-fw"></i> 订单记录</a></li>
+              <li class="{{s_mail_log}}"><a href="./mail_log.php"><i class="fa fa-envelope-o fa-fw"></i> 发信记录</a></li>
+            </ul>
+          </li>
+          <li class="dropdown {{a_set}}" data-folio-admin-group="settings">
+            <span class="folio-admin-section-title">站点设置</span>
+            <ul class="dropdown-menu admin-settings-menu">
+              <li class="dropdown-header">站点</li>
+              <li class="{{s_site}}"><a href="./set.php?mod=site"><i class="fa fa-globe fa-fw"></i> 网站信息设置</a></li>
+              <li class="{{s_appearance}}"><a href="./set.php?mod=appearance"><i class="fa fa-paint-brush fa-fw"></i> 外观设置</a></li>
+              <li class="{{s_layout}}"><a href="./layout.php"><i class="fa fa-th-large fa-fw"></i> 页面布局</a></li>
+              <li class="{{s_script}}"><a href="./set_script.php"><i class="fa fa-bullhorn fa-fw"></i> 广告公告位设置</a></li>
+              <li class="divider"></li>
+              <li class="dropdown-header">上传与存储</li>
+              <li class="{{s_setfile}}"><a href="./set.php?mod=file"><i class="fa fa-upload fa-fw"></i> 文件上传设置</a></li>
+              <li class="{{s_stor}}"><a href="./set_stor.php"><i class="fa fa-database fa-fw"></i> 存储类型设置</a></li>
+              <li class="{{s_api}}"><a href="./set.php?mod=api"><i class="fa fa-code fa-fw"></i> 上传API设置</a></li>
+              <li class="divider"></li>
+              <li class="dropdown-header">用户与付费</li>
+              <li class="{{s_setuser}}"><a href="./set.php?mod=user"><i class="fa fa-user-circle fa-fw"></i> 用户登录设置</a></li>
+              <li class="{{s_mail}}"><a href="./set_mail.php"><i class="fa fa-envelope fa-fw"></i> 邮件发信设置</a></li>
+              <li class="{{s_level}}"><a href="./level.php"><i class="fa fa-id-badge fa-fw"></i> 会员等级设置</a></li>
+              <li class="{{s_pay}}"><a href="./set_pay.php"><i class="fa fa-credit-card fa-fw"></i> 购买套餐设置</a></li>
+              <li class="divider"></li>
+              <li class="dropdown-header">安全与合规</li>
+              <li class="{{s_green}}"><a href="./set.php?mod=green"><i class="fa fa-shield fa-fw"></i> 内容检测设置</a></li>
+              <li class="{{s_violation}}"><a href="./set_violation.php"><i class="fa fa-gavel fa-fw"></i> 违规公示管理</a></li>
+              <li class="{{s_iptype}}"><a href="./set.php?mod=iptype"><i class="fa fa-map-marker fa-fw"></i> 用户IP地址设置</a></li>
+              <li class="divider"></li>
+              <li class="dropdown-header">其它</li>
+{{#sponsor_on}}
+              <li class="{{s_sponsor}}"><a href="./set_sponsor.php"><i class="fa fa-money fa-fw"></i> 赞助名单管理</a></li>
+{{/sponsor_on}}
+              <li class="{{s_account}}"><a href="./set.php?mod=account"><i class="fa fa-key fa-fw"></i> 管理账号设置</a></li>
+              <li class="{{s_update}}"><a href="./update.php"><i class="fa fa-cloud-download fa-fw"></i> 程序更新日志</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div><!-- /.navbar-collapse -->
+    </div><!-- /.container -->
+  </nav><!-- /.navbar -->

@@ -1,0 +1,37 @@
+/* 手机使用独立底部导航，不再缩小桌面侧栏；桌面结构仍由原样式管理。 */
+body.theme-folio .folio-mobile-nav{display:none}
+@media(max-width:767px){
+ body.theme-folio{--folio-mobile-height:72px}
+ body.theme-folio:not(.folio-share){padding-bottom:calc(var(--folio-mobile-height) + 16px + env(safe-area-inset-bottom))}
+ body.theme-folio .folio-rail{display:none}
+ body.theme-folio .folio-mobile-nav{position:fixed;inset:auto 0 0;z-index:1055;display:grid;grid-template-columns:repeat(var(--folio-mobile-columns,4),minmax(0,1fr));height:calc(var(--folio-mobile-height) + env(safe-area-inset-bottom));padding:6px 12px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;box-shadow:0 -4px 18px #202b4507}
+ body.theme-folio .folio-mobile-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:60px;margin:0;padding:0 4px;border:0;border-radius:12px;background:none;color:var(--muted);cursor:pointer;text-decoration:none;list-style:none;-webkit-tap-highlight-color:transparent}
+ body.theme-folio .folio-mobile-icon{display:grid;place-items:center;flex:0 0 30px;width:46px;height:30px;border-radius:11px;transition:background-color .15s,color .15s}
+ body.theme-folio .folio-mobile-icon svg,body.theme-folio .folio-mobile-close svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ body.theme-folio .folio-mobile-label{display:block;max-width:100%;overflow:hidden;color:inherit;font-size:12px;font-weight:500;line-height:18px;white-space:nowrap;text-overflow:ellipsis}
+ body.theme-folio .folio-mobile-tab.is-active,body.theme-folio .folio-mobile-more.is-active>summary,body.theme-folio .folio-mobile-more[open]>summary{color:var(--primary)}
+ body.theme-folio .folio-mobile-tab.is-active .folio-mobile-icon,body.theme-folio .folio-mobile-more.is-active>summary .folio-mobile-icon,body.theme-folio .folio-mobile-more[open]>summary .folio-mobile-icon{background:var(--tint)}
+ body.theme-folio .folio-mobile-tab.is-active .folio-mobile-label{font-weight:650}
+ body.theme-folio .folio-mobile-tab:active .folio-mobile-icon{background:var(--line)}
+ body.theme-folio .folio-mobile-more{min-width:0}
+ body.theme-folio .folio-mobile-more>summary::-webkit-details-marker{display:none}
+ body.theme-folio .folio-mobile-more>summary::marker{content:''}
+ body.theme-folio .folio-mobile-backdrop{position:fixed;inset:0 0 calc(var(--folio-mobile-height) + env(safe-area-inset-bottom));z-index:1;width:100%;margin:0;padding:0;border:0;background:#18243e55;cursor:default}
+ body.theme-folio .folio-mobile-sheet{position:fixed;right:12px;bottom:calc(var(--folio-mobile-height) + 12px + env(safe-area-inset-bottom));left:12px;z-index:2;display:flex;flex-direction:column;max-height:calc(100dvh - 112px - env(safe-area-inset-bottom));padding:10px 16px 18px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 12px 45px #18243e26;outline-offset:-4px}
+ body.theme-folio .folio-mobile-sheet>header{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+ body.theme-folio .folio-mobile-sheet h2{margin:0;color:var(--text);font-size:17px;font-weight:650;line-height:1.5}
+ body.theme-folio .folio-mobile-close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:var(--surface-soft);color:var(--muted)}
+ body.theme-folio .folio-mobile-more-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:0;padding:3px;overflow:auto;overscroll-behavior:contain}
+ body.theme-folio .folio-mobile-more-links>a{display:flex;align-items:center;gap:10px;min-width:0;min-height:68px;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);font-size:13px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}
+ body.theme-folio .folio-mobile-more-links>a.active{border-color:#cbd5fa;background:var(--tint);color:var(--primary)}
+ body.theme-folio .folio-mobile-menu-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:34px;border-radius:8px;background:var(--surface-soft);color:var(--primary);font-size:17px}
+ body.theme-folio .folio-mobile-more-links>a>i{margin-left:auto;font-size:11px;color:var(--muted)}
+ body.theme-folio .folio-sidebar.navbar-collapse{bottom:calc(var(--folio-mobile-height) + env(safe-area-inset-bottom));height:calc(100dvh - 64px - var(--folio-mobile-height) - env(safe-area-inset-bottom))!important}
+ body.theme-folio .folio-inspector-backdrop{bottom:calc(var(--folio-mobile-height) + env(safe-area-inset-bottom))!important}
+ body.theme-folio.folio-inspector-open .folio-inspector{bottom:calc(var(--folio-mobile-height) + env(safe-area-inset-bottom))}
+ /* 草稿提示属于预览工具，放回文档流，避免悬浮黑条压住文件和底部导航。 */
+ body.theme-folio #panPreviewBar{position:static!important;display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:fit-content;max-width:calc(100% - 32px);margin:12px 16px!important;padding:8px 10px!important;border:1px solid var(--line);border-radius:8px!important;background:var(--surface-soft)!important;color:var(--muted)!important;box-shadow:none!important;font-size:11px!important;line-height:1.6}
+ body.theme-folio #panPreviewBar a{color:var(--primary)!important}
+}
+@media(max-width:359px){body.theme-folio .folio-mobile-nav{padding-right:6px;padding-left:6px}body.theme-folio .folio-mobile-sheet{padding-right:12px;padding-left:12px}body.theme-folio .folio-mobile-more-links>a{gap:7px;padding:10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){body.theme-folio .folio-mobile-icon{transition:none}}

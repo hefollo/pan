@@ -1,0 +1,90 @@
+{{=<% %>=}}
+<section class="folio-upload-panel" aria-label="文件上传">
+  <%&slot_html%>
+  <div class="well infobox" id="fileInput" :class="{'is-preparing': isPreparing, 'is-uploading': isBlock}">
+    <div class="folio-drop-symbol" aria-hidden="true"><i class="fa fa-cloud-upload"></i></div>
+    <h2 id="uploadTitle">{{dragging ? '松开鼠标，上传到当前目录' : (foldersEnabled ? '将文件或文件夹拖到这里' : '将文件拖到这里')}}</h2>
+    <p class="folio-drop-hint">{{foldersEnabled ? '支持批量文件、文件夹层级和 Ctrl+V 粘贴上传' : '支持批量文件和 Ctrl+V 粘贴上传'}}</p>
+    <input type="hidden" id="csrf_token" name="csrf_token" value="<%csrf%>">
+    <input type="file" id="file" name="myfile[]" @change="selectFile" style="display:none" multiple>
+    <input v-if="foldersEnabled" type="file" id="folder" @change="selectFile" style="display:none" webkitdirectory multiple>
+    <div id="upload_frame">
+<%#forbid%>
+      <a id="uploadFile" class="btn btn-primary" href="./login.php"><i class="fa fa-sign-in" aria-hidden="true"></i> <%&login_html%></a>
+      <script>var forbid = true;</script>
+<%/forbid%>
+<%^forbid%>
+      <button type="button" id="uploadFile" class="btn btn-primary" @click="clickUpload" :disabled="isBlock || isPreparing"><i class="fa fa-file-o" aria-hidden="true"></i> <%&pick_html%></button>
+      <button type="button" class="btn" v-if="foldersEnabled" @click="clickFolder" :disabled="isBlock || isPreparing"><i class="fa fa-folder-open-o" aria-hidden="true"></i> 选择文件夹</button>
+<%/forbid%>
+    </div>
+    <p v-if="isPreparing" class="folio-transfer-status" role="status">正在读取文件与准备目录，请稍候…</p>
+    <p v-else-if="isBlock" class="folio-transfer-status" role="status">正在上传，请保持页面打开</p>
+    <p v-else class="folio-drop-hint">上传前可在下方调整访问选项；选择文件后将立即上传</p>
+  </div>
+  <section class="folio-upload-settings" aria-label="上传选项">
+    <div class="folio-upload-settings-title"><i class="fa fa-sliders" aria-hidden="true"></i> 上传选项 <span>以下设置用于接下来上传的文件</span></div>
+<%#has_storage%>
+<div class="form-group upload-storage">
+<label for="storage_select"><%&storage_html%></label>
+<div class="upload-storage-select">
+<select class="form-control" id="storage_select" v-model="input.storage" :disabled="isBlock || isPreparing">
+<%#storages%>
+<option value="<%key%>"><%name%></option>
+<%/storages%>
+</select>
+</div>
+</div>
+<%/has_storage%>
+<div class="form-group folio-visibility-field">
+<span class="folio-setting-label">文件可见性</span>
+<div class="folio-check">
+<label class="folio-check-label">
+<input type="checkbox" id="show" v-model="input.show" :disabled="isBlock || isPreparing"> <%&show_html%>
+</label>
+</div>
+<p class="help-block">关闭后不在首页展示，已有外链仍可访问。</p>
+</div>
+<div class="form-group upload-pwd" id="pwd_frame">
+<label for="pwd">访问密码</label>
+<input type="text" class="form-control" id="pwd" placeholder="<%pwd_placeholder%>" autocomplete="off" maxlength="32" v-model="input.pwd" :disabled="isBlock || isPreparing">
+<p class="help-block">留空表示无需密码；仅支持字母或数字。</p>
+</div>
+  </section>
+        <div class="folio-transfer-feedback">
+            <div id="progressBar" class="upload-main-progress" v-if="showtype==1">
+                <div class="progress"><div class="progress-bar" style="width: 0%" :style="{ width: totalProgress + '%' }">{{progress_tip}}</div></div><div class="row"><div class="col-xs-3" style="text-align:left;" id="percentage"><span v-if="totalProgress>0">{{totalProgress}}%</span></div><div class="col-xs-6 filename">{{filename}}</div><div class="col-xs-3" style="text-align:right;" id="uploadspeed">{{uploadspeed}}</div></div>
+            </div>
+            <div class="upload-message" :class="'upload-message-'+alert.type" v-if="showtype==2">
+                <div class="upload-message-icon">
+                    <i class="fa" :class="alertIconClass"></i>
+                </div>
+                <div class="upload-message-body" v-html="alert.msg"></div>
+                <button type="button" class="upload-message-close" @click="showtype=0">×</button>
+            </div>
+            <div class="upload-result-actions" v-if="showtype==2 && successfulQueueItems().length>1">
+                <button type="button" class="upload-link-btn upload-link-btn-secondary" @click="copyAllViewLinks"><i class="fa fa-copy"></i> 全部查看链接</button>
+                <button type="button" class="upload-link-btn" @click="copyAllDownloadLinks"><i class="fa fa-copy"></i> 全部下载链接</button>
+            </div>
+            <div class="upload-queue" v-if="batchQueue.length>0">
+                <div class="upload-queue-item" v-for="(item, index) in batchQueue" :key="item.id">
+                    <div class="upload-queue-index">{{index + 1}}</div>
+                    <div class="upload-queue-main">
+                        <div class="upload-queue-name" :title="item.name">{{item.name}}</div>
+                        <div class="upload-queue-meta">{{item.sizeText}}<span v-if="item.msg"> · {{item.msg}}</span></div>
+                        <div class="upload-queue-progress" v-if="item.status==='reading' || item.status==='uploading' || item.status==='saving'">
+                            <span :style="{width: item.progress + '%'}"></span>
+                        </div>
+                    </div>
+                    <div class="upload-queue-actions" v-if="item.status==='success' && item.downloadUrl && item.viewUrl">
+                        <button type="button" class="upload-link-btn upload-link-btn-secondary" @click.stop="copyText(item.viewUrl)"><i class="fa fa-eye"></i> 查看链接</button>
+                        <button type="button" class="upload-link-btn" @click.stop="copyText(item.downloadUrl)"><i class="fa fa-download"></i> 下载链接</button>
+                    </div>
+                    <div class="upload-queue-status">
+                        <span class="label" :class="queueStatusClass(item.status)">{{queueStatusText(item.status)}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</section>

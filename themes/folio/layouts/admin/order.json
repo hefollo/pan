@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {
+      "id": "folio-orders-container",
+      "block": "core.box",
+      "config": { "class": "container folio-orders-container", "tag": "div" },
+      "children": [
+        {
+          "id": "folio-orders-workspace",
+          "block": "core.box",
+          "config": { "class": "admin-page-wide folio-admin-orders", "tag": "main" },
+          "children": [
+            { "id": "folio-orders-intro", "block": "theme.admin_orders" },
+            { "id": "msg", "block": "admin.panel", "config": { "panel": "msg" } },
+            {
+              "id": "folio-orders-source",
+              "block": "core.box",
+              "config": { "class": "folio-orders-source", "tag": "section" },
+              "children": [{ "id": "orders", "block": "admin.panel", "config": { "panel": "orders" } }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

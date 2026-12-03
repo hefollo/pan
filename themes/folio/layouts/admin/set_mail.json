@@ -1,0 +1,81 @@
+{
+  "nodes": [
+    {
+      "id": "folio-settings-container",
+      "block": "core.box",
+      "config": {
+        "class": "container-fluid folio-settings-container"
+      },
+      "children": [
+        {
+          "id": "folio-settings-workspace",
+          "block": "core.box",
+          "config": {
+            "class": "admin-page-wide folio-settings-workspace folio-settings-mail",
+            "tag": "main"
+          },
+          "children": [
+            {
+              "id": "folio-settings-intro",
+              "block": "theme.admin_settings",
+              "config": {
+                "page_key": "mail",
+                "title": "邮件与注册",
+                "description": "管理发件人、注册策略和发信通道。"
+              }
+            },
+            {
+              "id": "folio-basic-labels",
+              "block": "theme.admin_settings_basic_labels"
+            },
+            {
+              "id": "folio-storage-labels",
+              "block": "theme.admin_settings_storage_labels"
+            },
+            {
+              "id": "folio-services-labels",
+              "block": "theme.admin_settings_services_labels"
+            },
+            {
+              "id": "folio-settings-body",
+              "block": "core.box",
+              "config": {
+                "class": "folio-settings-body"
+              },
+              "children": [
+                {
+                  "id": "sender",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "sender"
+                  }
+                },
+                {
+                  "id": "registration",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "registration"
+                  }
+                },
+                {
+                  "id": "channels",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "channels"
+                  }
+                },
+                {
+                  "id": "test",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "test"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

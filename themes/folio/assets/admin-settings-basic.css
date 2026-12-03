@@ -1,0 +1,105 @@
+/* Task groups sit inside the original forms; visibility belongs to PHP/page JS. */
+body.admin-theme-folio .folio-settings-basic .folio-basic-form{min-width:0}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 20px;min-width:0;margin:0 0 12px;padding:12px 0;border-bottom:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section:last-of-type{border-bottom:0}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section>h2,body.admin-theme-folio .folio-settings-basic .folio-basic-section>h3,body.admin-theme-folio .folio-settings-basic .folio-basic-section>header{grid-column:1/-1;margin:0;color:var(--admin-text);font-size:15px;line-height:1.6;font-weight:650}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section>.form-group{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;margin:0!important;padding:0;border:0}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section>.form-group>.control-label{flex:0 0 auto;float:none;width:100%;margin:0;padding:0;text-align:left;font-size:12px;line-height:1.7}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section>.form-group>div[class*=col-sm-]{flex:0 0 auto;float:none;width:100%;min-width:0;margin:0;padding:0}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section>.folio-basic-wide{grid-column:1/-1}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section .form-control-static{min-height:0;padding:0;font-size:12px;line-height:1.8}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section .help-block,body.admin-theme-folio .folio-settings-basic .folio-basic-section font{display:block;margin:7px 0 0;color:var(--admin-muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-settings-basic .folio-basic-section .form-control{max-width:100%}
+body.admin-theme-folio .folio-settings-basic .site-icon-set{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+body.admin-theme-folio .folio-settings-basic .site-icon-set .btn{margin:0;min-height:44px}
+body.admin-theme-folio .folio-settings-basic .site-icon-preview{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--admin-line);border-radius:9px;background:var(--admin-soft)}
+body.admin-theme-folio .folio-settings-basic .site-icon-preview img{max-width:32px;max-height:32px;object-fit:contain}
+body.admin-theme-folio .folio-settings-basic .blackip-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+body.admin-theme-folio .folio-settings-basic .blackip-tools .blackip-search{flex:1 1 200px;min-width:0;width:auto;max-width:100%}
+body.admin-theme-folio .folio-settings-basic .blackip-tools .btn{margin:0;min-height:44px}
+body.admin-theme-folio .folio-settings-basic .blackip-scroll{max-width:100%;overflow:auto;border:1px solid var(--admin-line);border-radius:8px}
+body.admin-theme-folio .folio-settings-basic .blackip-table{min-width:580px;margin:0}
+body.admin-theme-folio .folio-settings-basic .footer-code-wrap{max-width:100%;margin:0 0 10px;border:1px solid var(--admin-line);border-radius:8px;overflow:auto}
+body.admin-theme-folio .folio-settings-basic .footer-code-table{min-width:620px;margin:0}
+body.admin-theme-folio .folio-settings-basic .footer-code-table textarea{font-family:Consolas,"SFMono-Regular",monospace;font-size:12px;line-height:1.7;resize:vertical}
+body.admin-theme-folio .folio-settings-basic .blackip-batch-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+body.admin-theme-folio .folio-settings-basic .blackip-batch-foot>.form-control{flex:1 1 180px;min-width:0;width:auto}
+body.admin-theme-folio .folio-settings-basic .login-btn-set{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:14px;min-width:0;margin:0 0 16px;padding:14px;border:1px solid var(--admin-line);border-radius:9px;background:var(--admin-soft)}
+body.admin-theme-folio .folio-settings-basic .login-btn-preview{width:44px;height:44px;min-width:0;margin:0;border-radius:9px}
+body.admin-theme-folio .folio-settings-basic .login-btn-fields{min-width:0}
+body.admin-theme-folio .folio-settings-basic .login-btn-fields>strong{display:block;margin:0 0 10px;font-size:12px}
+body.admin-theme-folio .folio-settings-basic .login-btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 10px}
+body.admin-theme-folio .folio-settings-basic .login-btn-row .input-group{min-width:0;width:100%}
+body.admin-theme-folio .folio-settings-basic .login-btn-pick input[type=color]{display:block;width:30px;height:30px;min-height:0;padding:0;border:0;background:transparent;cursor:pointer}
+body.admin-theme-folio .folio-settings-basic .api-config-form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+/* Bootstrap 的 clearfix 伪元素不能作为网格单元参与密钥字段排版。 */
+body.admin-theme-folio .folio-settings-basic .api-config-form .row:before,body.admin-theme-folio .folio-settings-basic .api-config-form .row:after{display:none}
+body.admin-theme-folio .folio-settings-basic .api-config-form{max-width:none}
+body.admin-theme-folio .folio-settings-basic .api-config-form .folio-basic-section{grid-template-columns:minmax(0,1fr)}
+body.admin-theme-folio .folio-settings-basic .api-config-form .row>[class*=col-sm-]{float:none;width:auto;padding:0;min-width:0}
+body.admin-theme-folio .folio-settings-basic .api-endpoint-value{min-width:0}
+body.admin-theme-folio .folio-settings-basic .api-endpoint-value code{min-width:0;white-space:normal;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-settings-basic .api-table-wrap{max-width:100%;overflow:auto}
+body.admin-theme-folio .folio-settings-basic .api-doc-section pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-settings-basic .folio-basic-green-section{margin:0 0 18px;padding:18px 0;border:0;border-bottom:1px solid var(--admin-line);border-radius:0;background:transparent}
+body.admin-theme-folio .folio-settings-basic .green-sec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;border:0;color:var(--admin-text);font-size:15px;font-weight:650}
+body.admin-theme-folio .folio-settings-basic .green-sec-h small{margin:0;color:var(--admin-muted);font-size:12px;font-weight:400;line-height:1.8}
+body.admin-theme-folio .folio-settings-basic .green-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;min-width:0}
+body.admin-theme-folio .folio-settings-basic .green-f{min-width:0}
+body.admin-theme-folio .folio-settings-basic .green-f>label{margin:0 0 7px;font-size:12px;font-weight:600;line-height:1.7}
+body.admin-theme-folio .folio-settings-basic .green-f>p{margin:7px 0 0;font-size:12px;line-height:1.8;color:var(--admin-muted);overflow-wrap:anywhere}
+body.admin-theme-folio .folio-settings-basic .green-f.g-wide{grid-column:1/-1}
+body.admin-theme-folio .folio-settings-basic .green-health{margin:12px 0 0;padding:12px 14px;border:1px solid var(--admin-line);border-radius:8px;background:var(--admin-soft);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-settings-basic .green-checks{padding:12px;border:1px solid var(--admin-line);background:var(--admin-soft)}
+body.admin-theme-folio .folio-settings-basic .green-checks label{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0 14px 0 0;font-size:12px;font-weight:400}
+body.admin-theme-folio .folio-settings-basic .green-checks input{margin:0}
+body.admin-theme-folio .folio-settings-basic .script-settings-panel{margin:0 0 18px!important;border:1px solid var(--admin-line)!important;border-radius:10px!important;overflow:visible;background:#fff;box-shadow:none}
+body.admin-theme-folio .folio-settings-basic .script-settings-panel>.panel-heading{padding:16px!important;background:#fff!important;color:var(--admin-text)!important;border-bottom:1px solid var(--admin-line)!important}
+body.admin-theme-folio .folio-settings-basic .script-settings-panel>.panel-heading .panel-title{font-size:15px;color:var(--admin-text)}
+body.admin-theme-folio .folio-settings-basic .script-settings-panel>.panel-body{padding:16px}
+body.admin-theme-folio .folio-settings-basic .script-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:0;border:0;background:transparent}
+body.admin-theme-folio .folio-settings-basic .script-toolbar strong{font-size:13px}
+body.admin-theme-folio .folio-settings-basic .script-toolbar .btn{min-height:44px;margin:0}
+body.admin-theme-folio .folio-settings-basic .script-ad-table-wrap{max-width:100%;margin:0;border:1px solid var(--admin-line);border-radius:8px;background:#fff;overflow:auto}
+body.admin-theme-folio .folio-settings-basic .script-ad-table{min-width:1060px;margin:0}
+body.admin-theme-folio .folio-settings-basic .script-ad-table>thead>tr>th{padding:12px 10px!important;border-right:0;font-size:12px}
+body.admin-theme-folio .folio-settings-basic .script-ad-table>tbody>tr>td{padding:10px!important;border-right:0;vertical-align:top}
+body.admin-theme-folio .folio-settings-basic .script-ad-table .form-control{min-height:44px;max-width:100%;font-size:12px}
+body.admin-theme-folio .folio-settings-basic .script-settings-panel .script-ad-table textarea.form-control.script-ad-cell{min-height:44px;height:44px;line-height:1.7;resize:vertical}
+body.admin-theme-folio .folio-settings-basic .script-ad-table input[type=color]{width:56px;height:44px;padding:4px}
+body.admin-theme-folio .folio-settings-basic .script-size-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+body.admin-theme-folio .folio-settings-basic .script-size-grid .script-size-item{grid-column:auto;min-width:0}
+body.admin-theme-folio .folio-settings-basic .script-size-grid .script-size-label{display:block;margin:0 0 8px;font-size:12px}
+body.admin-theme-folio .folio-settings-basic .script-size-range{width:100%;min-height:44px}
+body.admin-theme-folio .folio-settings-basic .script-help{margin:9px 0 0;color:var(--admin-muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-settings-basic .script-panel-reward .panel-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* 清浮动占位只服务旧浮动布局，在网格/弹性布局中会额外占一格或一个间距。 */
+body.admin-theme-folio .folio-settings-basic .script-panel-reward .panel-body:before,body.admin-theme-folio .folio-settings-basic .script-panel-reward .panel-body:after,body.admin-theme-folio .folio-settings-basic .script-action-bar:before,body.admin-theme-folio .folio-settings-basic .script-action-bar:after{display:none;content:none}
+body.admin-theme-folio .folio-settings-basic .script-panel-reward .form-group{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:0;padding:0;border:0;min-width:0}
+body.admin-theme-folio .folio-settings-basic .script-settings-panel.script-panel-reward .form-group>label.control-label,body.admin-theme-folio .folio-settings-basic .script-settings-panel.script-panel-reward .form-group>div[class*=col-sm-]{flex:0 0 auto;float:none;width:100%;min-width:0;margin:0;padding:0;text-align:left}
+body.admin-theme-folio .folio-settings-basic .script-panel-reward .form-group:has([name=file_reward_image]),body.admin-theme-folio .folio-settings-basic .script-panel-reward .script-help{grid-column:1/-1}
+body.admin-theme-folio .folio-settings-basic .script-action-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0!important}
+@media(max-width:767px){
+ body.admin-theme-folio .folio-settings-basic .folio-basic-section{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px;padding:16px 0}
+ body.admin-theme-folio .folio-settings-basic .green-grid,body.admin-theme-folio .folio-settings-basic .script-size-grid,body.admin-theme-folio .folio-settings-basic .api-config-form .row,body.admin-theme-folio .folio-settings-basic .script-panel-reward .panel-body{grid-template-columns:minmax(0,1fr)}
+ body.admin-theme-folio .folio-settings-basic .login-btn-set{grid-template-columns:36px minmax(0,1fr);gap:10px;padding:12px}
+ body.admin-theme-folio .folio-settings-basic .login-btn-preview{width:36px;height:36px}
+ body.admin-theme-folio .folio-settings-basic .login-btn-row{grid-template-columns:minmax(0,1fr)}
+ body.admin-theme-folio .folio-settings-basic .script-toolbar{align-items:center;flex-wrap:wrap}
+ body.admin-theme-folio .folio-settings-basic .script-toolbar .btn{width:auto}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table-wrap{border:0;overflow:visible;background:transparent}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table{display:block;min-width:0;border:0;background:transparent}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table thead{display:none}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-ad-row]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0;padding:14px;border:1px solid var(--admin-line);border-radius:9px;background:#fff}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-ad-row]>td{display:block;width:auto;min-width:0;max-width:none;padding:0!important;border:0!important;white-space:normal;text-align:left}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-ad-row]>td:before{content:attr(data-folio-ad-label);display:block;margin:0 0 6px;color:var(--admin-muted);font-size:12px;line-height:1.7}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-ad-row]>td:nth-child(3),body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-ad-row]>td:nth-child(4),body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-ad-row]>td:nth-child(5),body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-ad-row]>td:nth-child(7){grid-column:1/-1}
+ body.admin-theme-folio .folio-settings-basic .script-settings-panel .script-ad-table textarea.form-control.script-ad-cell{width:100%;min-width:0;max-width:100%;height:auto;min-height:44px;white-space:pre-wrap;resize:vertical}
+ body.admin-theme-folio .folio-settings-basic .script-settings-panel .script-ad-table tr[data-ad-row]>td:nth-child(2) .form-control{width:100%;min-width:0;max-width:100%}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-empty-row]{display:block;padding:20px 12px;border:1px dashed var(--admin-line);border-radius:8px}
+ body.admin-theme-folio .folio-settings-basic .script-ad-table tr[data-empty-row]>td{display:block;padding:0!important;border:0!important;white-space:normal}
+ body.admin-theme-folio .folio-settings-basic .script-action-bar .btn{width:auto;flex:1 1 auto;min-height:44px;margin:0}
+}
+
+body.admin-theme-folio .folio-settings-basic .folio-basic-section:first-of-type{padding-top:0}

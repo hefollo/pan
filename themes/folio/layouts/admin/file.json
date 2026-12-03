@@ -1,0 +1,69 @@
+{
+  "nodes": [
+    {
+      "id": "modal",
+      "block": "admin.panel",
+      "config": {
+        "panel": "modal"
+      }
+    },
+    {
+      "id": "folio-files-container",
+      "block": "core.box",
+      "config": {
+        "class": "container-fluid folio-files-container",
+        "tag": "div"
+      },
+      "children": [
+        {
+          "id": "folio-admin-files",
+          "block": "core.box",
+          "config": {
+            "class": "admin-page-wide folio-admin-files",
+            "tag": "main"
+          },
+          "children": [
+            {
+              "id": "folio-files-heading",
+              "block": "theme.admin_files"
+            },
+            {
+              "id": "folio-files-library",
+              "block": "core.box",
+              "config": {
+                "class": "folio-files-library",
+                "tag": "section"
+              },
+              "children": [
+                {
+                  "id": "folio-files-filters",
+                  "block": "core.box",
+                  "config": {
+                    "class": "folio-files-filter-panel",
+                    "tag": "section"
+                  },
+                  "children": [
+                    {
+                      "id": "toolbar",
+                      "block": "admin.panel",
+                      "config": {
+                        "panel": "toolbar"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "table",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "table"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

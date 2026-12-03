@@ -1,0 +1,97 @@
+/* Service settings: structure is theme owned; values and conditional visibility are not. */
+body.admin-theme-folio .folio-settings-services .folio-services-empty-row{display:none}
+body.admin-theme-folio .folio-settings-services .folio-services-form>.folio-settings-fieldset{padding:18px 20px;border:1px solid var(--admin-line);border-radius:10px;background:#fff}
+body.admin-theme-folio .folio-settings-services .folio-services-form>.folio-settings-fieldset>h3{grid-column:1/-1;margin-bottom:18px;font-size:13px;color:var(--admin-muted)}
+body.admin-theme-folio .folio-settings-services .folio-services-form .folio-settings-fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+body.admin-theme-folio .folio-settings-services .folio-services-form .folio-settings-fieldset>.form-group{float:none;flex-direction:column;align-items:stretch;gap:8px;min-width:0;width:auto;max-width:none;margin:0;padding:0}
+body.admin-theme-folio .folio-settings-services .folio-services-form .folio-settings-fieldset>.form-group>label{display:block;float:none;flex:none;width:auto;margin:0;padding:0;text-align:left;font-size:12px;line-height:1.7}
+body.admin-theme-folio .folio-settings-services .folio-services-form .folio-settings-fieldset>.form-group>div[class*='col-']{float:none;width:100%;max-width:none;margin:0;padding:0}
+body.admin-theme-folio .folio-settings-services .folio-services-form .folio-settings-fieldset>.form-group>.form-control{width:100%;max-width:none}
+body.admin-theme-folio .folio-settings-services .folio-services-form .form-control{min-height:44px;height:auto;box-sizing:border-box}
+body.admin-theme-folio .folio-settings-services .folio-services-form .hint{display:block;min-height:0;margin:7px 0 0;font-size:11px;line-height:1.9;color:var(--admin-muted);overflow-wrap:anywhere}
+body.admin-theme-folio .folio-settings-services .folio-services-form .folio-services-field-note{grid-column:1/-1;padding:12px 14px!important;border-left:2px solid var(--admin-line);border-radius:4px;background:var(--admin-soft)}
+body.admin-theme-folio .folio-settings-services .folio-services-field-note>label{display:none!important}
+body.admin-theme-folio .folio-settings-services .folio-services-field-note .hint{margin:0}
+body.admin-theme-folio .folio-settings-services .folio-services-form .level-flags{grid-column:1/-1}
+body.admin-theme-folio .folio-settings-services .folio-services-form .level-flags>div{display:flex;flex-wrap:wrap;gap:10px 18px}
+body.admin-theme-folio .folio-settings-services .folio-services-form .checkbox-inline{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:8px 10px;border:1px solid var(--admin-line);border-radius:7px;background:var(--admin-soft);font-size:12px;line-height:1.6}
+body.admin-theme-folio .folio-settings-services .folio-services-form .checkbox-inline input[type='checkbox']{position:static;margin:0;flex:none}
+body.admin-theme-folio .folio-settings-services .level-actions,body.admin-theme-folio .folio-settings-services .plan-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 0;padding:18px 0 0;border-top:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-settings-services .level-actions .btn,body.admin-theme-folio .folio-settings-services .plan-actions .btn{min-height:44px;margin:0}
+body.admin-theme-folio .folio-settings-services .level-editing,body.admin-theme-folio .folio-settings-services .plan-editing{margin:0;color:var(--admin-muted);font-size:12px}
+body.admin-theme-folio .folio-settings-services .mail-tabs,body.admin-theme-folio .folio-settings-services .pay-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px;padding:0 0 12px;border-bottom:1px solid var(--admin-line)}
+/* nav/row 的 clearfix 不应变成页签网格或测试发信行中的空白项。 */
+body.admin-theme-folio .folio-settings-services :is(.mail-tabs,.pay-tabs,.mail-test-row):before,body.admin-theme-folio .folio-settings-services :is(.mail-tabs,.pay-tabs,.mail-test-row):after{display:none;content:none}
+body.admin-theme-folio .folio-settings-services .mail-tabs>li,body.admin-theme-folio .folio-settings-services .pay-tabs>li{float:none;margin:0}
+body.admin-theme-folio .folio-settings-services .mail-tabs>li>a,body.admin-theme-folio .folio-settings-services .pay-tabs>li>a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin:0;padding:10px 14px;border:1px solid var(--admin-line);border-radius:8px;background:var(--admin-soft);color:var(--admin-muted)!important;font-size:12px;font-weight:500;line-height:22px}
+body.admin-theme-folio .folio-settings-services .mail-tabs>li.active>a,body.admin-theme-folio .folio-settings-services .mail-tabs>li.active>a:hover,body.admin-theme-folio .folio-settings-services .pay-tabs>li.active>a,body.admin-theme-folio .folio-settings-services .pay-tabs>li.active>a:hover{border-color:#dbe3ff;background:#edf1ff;color:var(--admin-primary-dark,#2743b3)!important}
+body.admin-theme-folio .folio-settings-services .mail-tabs .label,body.admin-theme-folio .folio-settings-services .pay-tabs .label{margin:0;font-size:10px;font-weight:500;line-height:1.6;white-space:normal}
+body.admin-theme-folio .folio-settings-services #mail-registration [id^='mailDomain']{min-width:0}
+body.admin-theme-folio .folio-settings-services #mail-registration .mail-field{gap:8px}
+body.admin-theme-folio .folio-settings-services #mail-registration .mail-field .form-control{max-width:none}
+body.admin-theme-folio .folio-settings-services #mail-registration .form-group:has(.row){grid-column:1/-1}
+body.admin-theme-folio .folio-settings-services #mail-registration .form-group:has(textarea){grid-column:1/-1}
+body.admin-theme-folio .folio-settings-services #mail-channels .form-group:has(textarea){grid-column:1/-1}
+body.admin-theme-folio .folio-settings-services #mail-channels .form-group:has(input[name$='_key']),body.admin-theme-folio .folio-settings-services #mail-channels .form-group:has(input[name$='_pass']){grid-column:1/-1}
+body.admin-theme-folio .folio-settings-services .folio-services-mail-test .mail-test-row{display:flex;gap:10px;margin:0}
+body.admin-theme-folio .folio-settings-services .folio-services-mail-test .mail-test-row>div{float:none;width:auto;min-width:0;margin:0;padding:0}
+body.admin-theme-folio .folio-settings-services .folio-services-mail-test .mail-test-row>div:first-child{flex:1}
+body.admin-theme-folio .folio-settings-services .folio-services-mail-test .mail-test-send{flex:0 0 auto}
+body.admin-theme-folio .folio-settings-services #testResult{margin-top:18px;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-settings-services #testResult pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;max-height:240px;overscroll-behavior:contain}
+body.admin-theme-folio .folio-settings-services[data-folio-services='payment'] .form-group:has(textarea){grid-column:1/-1}
+body.admin-theme-folio .folio-settings-services[data-folio-services='payment'] .form-group:has(.epay-channel){grid-column:1/-1}
+body.admin-theme-folio .folio-settings-services .folio-services-level-table{min-width:1400px}
+body.admin-theme-folio .folio-settings-services .folio-services-level-groups>th{padding:11px 12px!important;border-right:1px solid var(--admin-line);background:#f0f3fb!important;color:var(--admin-text)!important;font-size:11px;font-weight:550;line-height:1.6}
+body.admin-theme-folio .folio-settings-services .folio-services-level-table>tbody>tr>td{position:relative;padding:15px 12px;vertical-align:top;line-height:1.8}
+body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='0']{min-width:170px;color:var(--admin-text)}
+body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='14']{min-width:140px}
+body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='14'] form{display:flex!important;align-items:center;margin:0!important}
+body.admin-theme-folio .folio-settings-services .folio-services-permission-text{margin-left:4px;font-size:11px}
+body.admin-theme-folio .folio-settings-services .folio-services-plan-table{min-width:960px;table-layout:auto}
+body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='name']{min-width:155px;color:var(--admin-text);font-weight:550}
+body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='grant']{min-width:160px}
+body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='actions']{min-width:210px}
+body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='actions'] form{display:flex!important;align-items:center;margin:0!important}
+body.admin-theme-folio .folio-settings-services .folio-services-row-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+body.admin-theme-folio .folio-settings-services .folio-services-row-actions>.btn,body.admin-theme-folio .folio-settings-services .folio-services-row-actions>form>.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0!important}
+body.admin-theme-folio .folio-settings-services:not(.folio-services-all-fields) .folio-services-plan-table [data-services-plan-column='id'],body.admin-theme-folio .folio-settings-services:not(.folio-services-all-fields) .folio-services-plan-table [data-services-plan-column='sort']{display:none!important}
+body.admin-theme-folio .folio-settings-services .folio-services-field-toggle{flex-shrink:0;margin:0 0 0 auto;min-height:44px;padding:10px 12px;background:var(--admin-soft);color:var(--admin-muted)!important;border:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-settings-services .folio-services-field-toggle[aria-pressed='true']{background:#edf1ff;color:var(--admin-primary-dark,#2743b3)!important}
+body.admin-theme-folio .folio-settings-services .panel-heading:has(.folio-services-field-toggle){display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+body.admin-theme-folio .folio-settings-services .panel-heading:has(.folio-services-field-toggle)>.panel-title{flex:1;min-width:0;line-height:1.8}
+body.admin-theme-folio .folio-settings-services .panel-heading .pull-right{max-width:100%;white-space:normal}
+body.admin-theme-folio .folio-settings-services .panel-heading:has(.folio-services-heading-actions){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.admin-theme-folio .folio-settings-services .panel-heading:has(.folio-services-heading-actions)>.panel-title{flex:1;min-width:0;margin:0;line-height:1.8}
+body.admin-theme-folio .folio-settings-services .folio-services-heading-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+body.admin-theme-folio .folio-settings-services .panel-heading .folio-services-heading-actions>form{display:flex;align-items:center;float:none!important;margin:0!important}
+body.admin-theme-folio .folio-settings-services .folio-services-heading-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0!important;white-space:normal}
+body.admin-theme-folio .folio-settings-services .table .btn{min-height:44px;padding:10px 11px;font-size:11px;line-height:22px;white-space:nowrap}
+body.admin-theme-folio .folio-settings-services :where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--admin-primary)!important;outline-offset:3px}
+@media(max-width:1199px){body.admin-theme-folio .folio-settings-services .folio-services-form .folio-settings-fieldset{gap:18px}body.admin-theme-folio .folio-settings-services .folio-services-form>.folio-settings-fieldset{padding:16px}}
+@media(max-width:767px){
+ body.admin-theme-folio .folio-settings-services .folio-services-form .folio-settings-fieldset{grid-template-columns:minmax(0,1fr);gap:18px}
+ body.admin-theme-folio .folio-settings-services .folio-services-form>.folio-settings-fieldset{padding:16px 13px}
+ body.admin-theme-folio .folio-settings-services .folio-services-form .form-control{font-size:16px}
+ body.admin-theme-folio .folio-settings-services .mail-tabs,body.admin-theme-folio .folio-settings-services .pay-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.admin-theme-folio .folio-settings-services .mail-tabs>li>a,body.admin-theme-folio .folio-settings-services .pay-tabs>li>a{padding:10px 8px;font-size:11px;gap:5px;white-space:normal}
+ body.admin-theme-folio .folio-settings-services .folio-services-mail-test .mail-test-row{flex-direction:column}
+ body.admin-theme-folio .folio-settings-services .folio-services-mail-test .mail-test-row .btn{width:100%}
+ body.admin-theme-folio .folio-settings-services .level-actions .btn,body.admin-theme-folio .folio-settings-services .plan-actions .btn{flex:1}
+ body.admin-theme-folio .folio-settings-services .level-editing,body.admin-theme-folio .folio-settings-services .plan-editing{flex:1 0 100%}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table,body.admin-theme-folio .folio-settings-services .folio-services-plan-table{display:block;min-width:0;width:100%}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table>thead,body.admin-theme-folio .folio-settings-services .folio-services-plan-table>thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table>tbody,body.admin-theme-folio .folio-settings-services .folio-services-plan-table>tbody{display:flex;flex-direction:column;gap:12px;padding:12px}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table>tbody>.level-row,body.admin-theme-folio .folio-settings-services .folio-services-plan-table>tbody>.plan-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px;border:1px solid var(--admin-line);border-radius:10px;background:#fff}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table>tbody>.level-row-active,body.admin-theme-folio .folio-settings-services .folio-services-plan-table>tbody>.plan-row-active{border-color:var(--admin-primary);box-shadow:0 0 0 1px var(--admin-primary)}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table>tbody>.level-row>td,body.admin-theme-folio .folio-settings-services .folio-services-plan-table>tbody>.plan-row>td{display:block;min-width:0;width:auto;padding:0;border:0;background:transparent!important;font-size:12px;line-height:1.8;overflow-wrap:anywhere;white-space:normal}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table>tbody>.level-row>td:before,body.admin-theme-folio .folio-settings-services .folio-services-plan-table>tbody>.plan-row>td:before{display:block;margin-bottom:3px;content:attr(data-services-label);color:var(--admin-muted);font-size:11px;line-height:1.7}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='0'],body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='14'],body.admin-theme-folio .folio-settings-services .folio-services-level-table td[colspan],body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='name'],body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='grant'],body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='actions']{grid-column:1/-1;min-width:0}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='0']:before,body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='14']:before,body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='name']:before,body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='actions']:before{display:none}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='0'],body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='name']{padding-bottom:10px!important;border-bottom:1px solid var(--admin-line)!important;font-size:15px!important;font-weight:550}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='14'],body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='actions']{padding-top:10px!important;border-top:1px solid var(--admin-line)!important}
+ body.admin-theme-folio .folio-settings-services .folio-services-level-table [data-services-level-column='14'] form,body.admin-theme-folio .folio-settings-services .folio-services-plan-table [data-services-plan-column='actions'] form{margin:0!important}
+ body.admin-theme-folio .folio-settings-services .panel-heading .pull-right{display:block;float:none!important;margin:8px 0 0!important}
+ body.admin-theme-folio .folio-settings-services .folio-services-field-toggle{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){body.admin-theme-folio .folio-settings-services *{transition:none!important;animation:none!important}}

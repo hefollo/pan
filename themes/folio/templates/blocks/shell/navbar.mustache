@@ -1,0 +1,48 @@
+<nav class="navbar folio-nav" aria-label="网站导航">
+  <div class="folio-rail">
+    <a class="folio-logo" href="./" aria-label="返回首页"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M6 4h11l5 5v15H6V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 4v6h5M10 15h8M10 19h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+    <ul class="folio-rail-menu" aria-label="{{theme.settings.navigation_label}}">
+      {{#nav_left}}<li{{#has_class}} class="{{cls}}"{{/has_class}}><a class="folio-rail-link" href="{{href}}" title="{{label}}" aria-label="{{label}}"{{#blank}} target="_blank" rel="noopener"{{/blank}}><i class="fa {{icon}}" aria-hidden="true"></i><span class="folio-rail-label">{{label}}</span></a></li>{{/nav_left}}
+      {{#cfg.show_mine}}<li class="{{#logged_in}}{{mine_user_cls}}{{/logged_in}}{{^logged_in}}{{mine_guest_cls}}{{/logged_in}}"><a class="folio-rail-link" href="{{#logged_in}}./user.php?tab=files{{/logged_in}}{{^logged_in}}./?m=mine{{/logged_in}}" title="{{cfg.mine_text}}" aria-label="{{cfg.mine_text}}"><i class="fa fa-folder-open-o" aria-hidden="true"></i><span class="folio-rail-label">{{cfg.mine_text}}</span></a></li>{{/cfg.show_mine}}
+    </ul>
+    <div class="folio-rail-bottom">{{#userlogin}}<a href="{{#logged_in}}./user.php?tab=account{{/logged_in}}{{^logged_in}}./login.php{{/logged_in}}" class="folio-rail-link" title="账号" aria-label="账号"><i class="fa fa-user-circle-o" aria-hidden="true"></i></a>{{/userlogin}}<span aria-hidden="true">F.</span></div>
+  </div>
+  {{#mobile_visible}}
+  <div class="folio-mobile-nav" role="navigation" aria-label="{{cfg.mobile_nav_label}}" style="--folio-mobile-columns:{{mobile_columns}}">
+    {{#mobile_main}}<a class="folio-mobile-tab is-{{key}}{{#active}} is-active{{/active}}" href="{{href}}" aria-label="{{full_label}}"{{#active}} aria-current="page"{{/active}}{{#blank}} target="_blank" rel="noopener"{{/blank}}><span class="folio-mobile-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{{#is_files}}<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 11h18"/>{{/is_files}}{{#is_upload}}<path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>{{/is_upload}}{{#is_mine}}<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>{{/is_mine}}</svg></span><span class="folio-mobile-label">{{label}}</span></a>{{/mobile_main}}
+    {{#mobile_has_more}}<details class="folio-mobile-more{{#mobile_more_active}} is-active{{/mobile_more_active}}" data-folio-mobile-more>
+      <summary class="folio-mobile-tab"{{#mobile_more_active}} aria-current="page"{{/mobile_more_active}}><span class="folio-mobile-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span class="folio-mobile-label">{{cfg.mobile_more_text}}</span></summary>
+      <button class="folio-mobile-backdrop" type="button" data-folio-mobile-close aria-label="{{cfg.mobile_close_text}}" tabindex="-1"></button>
+      <section class="folio-mobile-sheet" aria-labelledby="folio-mobile-more-title" tabindex="-1">
+        <header><h2 id="folio-mobile-more-title">{{cfg.mobile_more_title}}</h2><button type="button" class="folio-mobile-close" data-folio-mobile-close aria-label="{{cfg.mobile_close_text}}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header>
+        <div class="folio-mobile-more-links">
+          {{#mobile_extra}}<a href="{{href}}"{{#has_class}} class="{{cls}}"{{/has_class}}{{#blank}} target="_blank" rel="noopener"{{/blank}}><span class="folio-mobile-menu-icon"><i class="fa {{icon}}" aria-hidden="true"></i></span><span>{{label}}</span>{{#blank}}<i class="fa fa-external-link" aria-hidden="true"></i>{{/blank}}</a>{{/mobile_extra}}
+          {{#cfg.show_mine}}<a href="{{#logged_in}}./user.php?tab=files{{/logged_in}}{{^logged_in}}./?m=mine{{/logged_in}}"><span class="folio-mobile-menu-icon"><i class="fa fa-folder-open-o" aria-hidden="true"></i></span><span>{{cfg.mine_text}}</span></a>{{/cfg.show_mine}}
+          {{#userlogin}}<a href="{{#logged_in}}./user.php?tab=account{{/logged_in}}{{^logged_in}}./login.php{{/logged_in}}"><span class="folio-mobile-menu-icon"><i class="fa fa-user-circle-o" aria-hidden="true"></i></span><span>{{#logged_in}}{{cfg.mobile_account_text}}{{/logged_in}}{{^logged_in}}{{cfg.mobile_login_text}}{{/logged_in}}</span></a>{{/userlogin}}
+        </div>
+      </section>
+    </details>{{/mobile_has_more}}
+  </div>
+  {{/mobile_visible}}
+  <header class="folio-topbar">
+    <div class="folio-topbar-location"><button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#folio-navigation" aria-controls="folio-navigation" aria-expanded="false" aria-label="打开文件导航"><i class="fa fa-bars" aria-hidden="true"></i></button><span class="folio-topbar-dot" aria-hidden="true"></span><span data-folio-location>云端文件</span><span class="folio-topbar-divider">/</span><span class="folio-topbar-caption">Folio Workspace</span></div>
+    <div class="folio-topbar-actions"><a href="./upload.php" class="folio-upload-shortcut"><i class="fa fa-plus" aria-hidden="true"></i> 上传文件</a>{{#userlogin}}{{#logged_in}}<a class="folio-user-shortcut" href="./user.php?tab=account" title="账号设置"><i class="fa fa-user-circle" aria-hidden="true"></i><span>{{{nickname_html}}}</span></a>{{/logged_in}}{{^logged_in}}<a href="./login.php" class="folio-user-shortcut">登录账号 <i class="fa fa-arrow-right" aria-hidden="true"></i></a>{{/logged_in}}{{/userlogin}}</div>
+  </header>
+  <div id="folio-navigation" class="navbar-collapse collapse navbar-responsive-collapse folio-sidebar">
+    <a class="folio-brand" href="./">{{{brand_html}}}</a><p class="folio-workspace-label">{{theme.settings.workspace_label}}</p>
+    <nav class="folio-site-navigation" data-folio-site-section aria-label="{{theme.settings.navigation_label}}" hidden>
+      <p class="folio-side-label">{{theme.settings.navigation_label}}</p>
+      {{#nav_left}}{{#href}}<a class="folio-site-link {{cls}}" href="{{href}}"{{#cls}} aria-current="page"{{/cls}}{{#blank}} target="_blank" rel="noopener"{{/blank}}><i class="fa {{icon}}" aria-hidden="true"></i><span>{{label}}</span></a>{{/href}}{{/nav_left}}
+      {{#cfg.show_mine}}<a class="folio-site-link" href="{{#logged_in}}./user.php?tab=files{{/logged_in}}{{^logged_in}}./?m=mine{{/logged_in}}"><i class="fa fa-folder-open-o" aria-hidden="true"></i><span>{{cfg.mine_text}}</span></a>{{/cfg.show_mine}}
+    </nav>
+    <nav class="folio-account-navigation" data-folio-account-section aria-label="{{theme.settings.account_label}}" hidden><p class="folio-side-label">{{theme.settings.account_label}}</p><div data-folio-account-links></div></nav>
+    <section class="folio-page-context" data-folio-page-context hidden data-browser="{{theme.settings.sidebar_browser_label}}" data-search="{{theme.settings.sidebar_search_label}}" data-upload="{{theme.settings.sidebar_add_files_label}}" data-options="{{theme.settings.sidebar_options_label}}" data-tips="{{theme.settings.sidebar_upload_tips_label}}" data-pay="{{theme.settings.sidebar_sponsor_pay_label}}" data-sponsors="{{theme.settings.sidebar_sponsor_list_label}}" data-violations="{{theme.settings.sidebar_violation_list_label}}">
+      <p class="folio-side-label">{{theme.settings.sidebar_page_label}}</p><div data-folio-page-links></div>
+      <div class="folio-context-summary" data-folio-context-summary hidden><span>{{theme.settings.sidebar_summary_label}}</span><p data-folio-context-summary-text></p></div>
+      <div class="folio-context-steps" data-folio-context-steps hidden><span>{{theme.settings.sidebar_steps_label}}</span><div data-folio-context-step-list></div></div>
+    </section>
+    <section class="folio-dynamic-nav" data-folio-type-section hidden><p class="folio-side-label">文件分类</p><div data-folio-types></div></section>
+    <section class="folio-dynamic-nav" data-folio-folder-section hidden><details class="folio-side-folder-group" open><summary><span>{{theme.settings.sidebar_folders_label}}</span><i class="fa fa-angle-down" aria-hidden="true"></i></summary><div data-folio-folders></div></details></section>
+    <div class="folio-side-details">{{{slot_html}}}</div>
+  </div>
+</nav>

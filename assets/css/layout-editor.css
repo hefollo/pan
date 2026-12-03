@@ -5,6 +5,27 @@
 .layout-editor .le-bar select{max-width:260px}
 .layout-editor .le-status{opacity:.7;font-size:12px}
 .layout-editor .le-status.le-dirty{color:#d97706;font-weight:bold}
+.layout-editor .le-links-list{display:flex;flex-direction:column;gap:8px}
+.layout-editor .le-links-item{min-width:0;padding:8px 10px;border:1px solid rgba(127,127,127,.25);border-radius:9px;background:rgba(127,127,127,.025)}
+.layout-editor .le-links-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;list-style:none;cursor:pointer}
+.layout-editor .le-links-head::-webkit-details-marker{display:none}
+.layout-editor .le-links-head::marker{content:''}
+.layout-editor .le-links-head>strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.layout-editor .le-links-ops{display:flex;flex:0 0 auto;gap:4px}
+.layout-editor .le-links-ops>.btn{display:grid;place-items:center;width:32px;min-width:32px;height:36px;min-height:36px;margin:0;padding:0}
+.layout-editor .le-links-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.layout-editor .le-links-field{display:block;min-width:0;margin:0;font-size:12px;font-weight:normal}
+.layout-editor .le-links-field>span{display:block;margin-bottom:4px}
+.layout-editor .le-links-field>.form-control{width:100%;min-height:40px;max-width:100%;margin:0}
+.layout-editor .le-links-full{grid-column:1/-1}
+.layout-editor .le-links-blank{display:flex;align-items:center;gap:6px;min-height:36px;margin:6px 0 0;font-size:12px;font-weight:normal}
+.layout-editor .le-links-error{margin:4px 0 0;color:#b14343;font-size:12px;line-height:1.6}
+.layout-editor .le-links-error:empty{display:none}
+.layout-editor .le-links-field [aria-invalid=true]{border-color:#b14343}
+.layout-editor .le-links-hidden>.le-links-head>strong{text-decoration:line-through;opacity:.65}
+.layout-editor .le-links-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.layout-editor .le-links-tools>.btn{min-height:40px;margin:0}
+@media(max-width:767px){.layout-editor .le-links-ops>.btn{width:40px;min-width:40px;height:44px;min-height:44px}.layout-editor .le-links-field>.form-control,.layout-editor .le-links-tools>.btn{min-height:44px}.layout-editor .le-links-blank{min-height:44px}}
 .layout-editor .le-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .layout-editor .le-palette{max-height:420px;overflow-y:auto}
 .layout-editor .le-tip{font-size:12px}

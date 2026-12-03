@@ -1,0 +1,14 @@
+<section class="folio-welcome">
+  <div class="folio-welcome-copy">
+    {{#cfg.eyebrow}}<p class="folio-eyebrow">{{cfg.eyebrow}}</p>{{/cfg.eyebrow}}
+    {{#cfg.title}}<h1>{{cfg.title}}</h1>{{/cfg.title}}
+    {{#cfg.text}}<p class="folio-description">{{cfg.text}}</p>{{/cfg.text}}
+    <div class="folio-welcome-actions">
+      {{#cfg.upload_label}}<a class="uc-btn uc-btn-primary" href="{{cfg.upload_link}}"><i class="fa fa-plus" aria-hidden="true"></i>{{cfg.upload_label}}</a>{{/cfg.upload_label}}
+      {{#cfg.library_label}}<a class="folio-text-link" href="{{cfg.library_link}}">{{cfg.library_label}}<i class="fa fa-arrow-right" aria-hidden="true"></i></a>{{/cfg.library_label}}
+    </div>
+  </div>
+  <div class="folio-welcome-art" aria-hidden="true">
+    <svg viewBox="0 0 260 186" fill="none"><rect x="37" y="25" width="124" height="137" rx="12" fill="var(--folio-accent-soft)" stroke="var(--folio-line)" transform="rotate(-10 37 25)"/><rect x="89" y="17" width="125" height="145" rx="12" fill="var(--surface)" stroke="var(--folio-line)" transform="rotate(8 89 17)"/><path d="M75 75h46l12 14h73a9 9 0 0 1 9 9v59a9 9 0 0 1-9 9H75a9 9 0 0 1-9-9V84a9 9 0 0 1 9-9Z" fill="var(--primary)"/><path d="M84 111h52M84 123h35" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="199" cy="146" r="22" fill="var(--folio-accent-soft)" stroke="var(--surface)" stroke-width="5"/><path d="m190 146 6 6 12-13" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>

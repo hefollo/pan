@@ -1,0 +1,268 @@
+/* Folio's file library preserves the original table and actions beneath this view. */
+body.admin-theme-folio .folio-files-container{padding:0;max-width:1680px;margin:0 auto}
+body.admin-theme-folio .folio-admin-files{display:flex;flex-direction:column;gap:20px;min-width:0}
+body.admin-theme-folio .folio-files-intro{min-width:0}
+body.admin-theme-folio .folio-files-page-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}
+body.admin-theme-folio .folio-files-eyebrow{margin:0 0 8px;color:var(--admin-muted);font-size:10px;font-weight:600;letter-spacing:.12em}
+body.admin-theme-folio .folio-files-page-heading h1{margin:0 0 10px;font-size:30px;font-weight:650;letter-spacing:-.04em;line-height:1.3;color:var(--admin-text)}
+body.admin-theme-folio .folio-files-description{margin:0;color:var(--admin-muted);font-size:13px;line-height:1.7}
+body.admin-theme-folio .folio-files-folder-link{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;min-height:44px;padding:10px 16px;border:1px solid var(--admin-line);border-radius:9px;background:#fff;color:var(--admin-text);font-size:13px;text-decoration:none}
+body.admin-theme-folio .folio-files-folder-link>i:first-child{color:var(--admin-primary)}
+body.admin-theme-folio .folio-files-folder-link>i:last-child{margin-left:12px;color:var(--admin-muted)}
+body.admin-theme-folio .folio-files-status-nav{display:flex;gap:6px;padding:5px;width:fit-content;max-width:100%;border:1px solid var(--admin-line);border-radius:11px;background:#edf0f6}
+body.admin-theme-folio .folio-files-status-nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 18px;border:0;border-radius:7px;background:transparent;color:var(--admin-muted);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+body.admin-theme-folio .folio-files-status-nav button.is-active{background:#fff;color:var(--admin-primary);box-shadow:0 1px 3px #18243e0d;font-weight:600}
+body.admin-theme-folio .folio-files-status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--admin-muted)}
+body.admin-theme-folio .folio-files-status-dot.is-normal{background:var(--admin-green)}
+body.admin-theme-folio .folio-files-status-dot.is-pending{background:var(--admin-yellow)}
+body.admin-theme-folio .folio-files-status-dot.is-blocked{background:var(--admin-red)}
+body.admin-theme-folio .folio-files-filter-panel{min-width:0;padding:20px 22px;border:1px solid var(--admin-line);border-radius:12px;background:var(--admin-surface)}
+body.admin-theme-folio .folio-admin-files #searchToolbar{display:grid;gap:18px;width:100%;margin:0!important;padding:0!important;float:none!important;border:0;border-radius:0;background:transparent;box-shadow:none}
+body.admin-theme-folio .folio-admin-files .folio-files-query-row{display:grid;grid-template-columns:150px minmax(180px,1fr) max-content;gap:14px;align-items:end}
+body.admin-theme-folio .folio-admin-files .folio-files-filter-row{display:grid;grid-template-columns:minmax(100px,160px) minmax(140px,190px) minmax(140px,190px);gap:14px;padding-top:17px;border-top:1px solid var(--admin-line);align-items:end}
+body.admin-theme-folio .folio-admin-files #searchToolbar .form-group{display:block;float:none;margin:0!important;width:auto;min-width:0}
+body.admin-theme-folio .folio-admin-files #searchToolbar label{display:block;width:auto;margin:0 0 7px;padding:0;color:var(--admin-muted);font-size:12px;font-weight:500;line-height:18px;text-align:left}
+body.admin-theme-folio .folio-admin-files #searchToolbar .form-control{display:block!important;width:100%!important;max-width:100%;height:44px!important;min-height:44px;margin:0!important;padding:10px 12px;border-color:#c4ccdc;border-radius:8px;background:#fff;font-size:13px;line-height:22px;box-sizing:border-box}
+body.admin-theme-folio .folio-admin-files .folio-files-search-actions{display:flex!important;gap:8px;align-items:center}
+body.admin-theme-folio .folio-admin-files #searchToolbar .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;height:44px;margin:0;padding:10px 16px;font-size:13px;white-space:nowrap}
+body.admin-theme-folio .folio-admin-files #searchToolbar .folio-files-original-batch{display:none!important}
+body.admin-theme-folio .folio-files-library{min-width:0;border:1px solid var(--admin-line);border-radius:12px;background:#fff}
+body.admin-theme-folio .folio-files-results-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 22px 18px}
+body.admin-theme-folio .folio-files-results-heading h2{margin:0 0 7px;color:var(--admin-text);font-size:16px;font-weight:650;line-height:1.4}
+body.admin-theme-folio .folio-files-results-heading p{margin:0;color:var(--admin-muted);font-size:12px;line-height:1.6;font-variant-numeric:tabular-nums}
+body.admin-theme-folio .folio-files-results-heading p strong{color:var(--admin-text);font-weight:600}
+body.admin-theme-folio .folio-files-view-controls{display:flex;align-items:center;gap:12px;flex-shrink:0}
+body.admin-theme-folio .folio-files-detail-toggle{min-height:44px;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--admin-muted);font-size:12px;cursor:pointer}
+body.admin-theme-folio .folio-files-detail-toggle[aria-pressed=true]{background:#edf1ff;color:var(--admin-primary)}
+body.admin-theme-folio .folio-files-view-switch{display:flex;padding:3px;border:1px solid var(--admin-line);border-radius:8px;background:#f8f9fc}
+body.admin-theme-folio .folio-files-view-switch button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;border:0;border-radius:5px;background:transparent;color:var(--admin-muted);cursor:pointer}
+body.admin-theme-folio .folio-files-view-switch button[aria-pressed=true]{background:#fff;color:var(--admin-primary);box-shadow:0 1px 4px #18243e12}
+body.admin-theme-folio .folio-files-bulk-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;border-top:1px solid var(--admin-line);border-bottom:1px solid var(--admin-line);background:#f8faff;color:var(--admin-muted);font-size:12px}
+body.admin-theme-folio .folio-files-selection{display:flex;align-items:center;gap:9px;white-space:nowrap}
+body.admin-theme-folio .folio-files-selection>i{color:var(--admin-primary);font-size:15px}
+body.admin-theme-folio .folio-files-bulk-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+body.admin-theme-folio .folio-files-bulk-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 10px;border:0;border-radius:6px;background:transparent;color:var(--admin-text);font-size:12px;cursor:pointer}
+body.admin-theme-folio .folio-files-bulk-actions button:not(:disabled):hover{background:#e9eefa;color:var(--admin-primary)}
+body.admin-theme-folio .folio-files-bulk-actions .is-danger{color:var(--admin-red)}
+body.admin-theme-folio .folio-files-bulk-actions button:disabled{opacity:.42;cursor:default}
+body.admin-theme-folio .folio-files-bulk-divider{height:14px;width:1px;margin:0 5px;background:var(--admin-line)}
+body.admin-theme-folio .folio-admin-files .bootstrap-table{margin:0;min-width:0}
+body.admin-theme-folio .folio-admin-files .fixed-table-toolbar{padding:0 18px}
+body.admin-theme-folio .folio-admin-files .fixed-table-toolbar .bs-bars:empty{display:none}
+body.admin-theme-folio .folio-admin-files .fixed-table-toolbar .columns{margin:8px 0 8px auto}
+body.admin-theme-folio .folio-admin-files .fixed-table-toolbar .columns .btn{min-height:44px;height:44px;padding:10px 12px;font-size:12px}
+body.admin-theme-folio .folio-admin-files .fixed-table-toolbar [name=toggle]{display:none}
+body.admin-theme-folio .folio-admin-files .fixed-table-container{border:0!important;border-radius:0}
+body.admin-theme-folio .folio-admin-files .fixed-table-body{min-height:120px;overflow-x:auto;overflow-y:visible}
+body.admin-theme-folio .folio-admin-files #listTable{width:100%;min-width:800px;border:0!important;background:#fff;table-layout:auto}
+body.admin-theme-folio .folio-admin-files #listTable th{border-top:0!important;border-right:0!important;border-left:0!important;background:#f8f9fc!important;color:var(--admin-muted);font-size:11px;font-weight:500}
+body.admin-theme-folio .folio-admin-files #listTable th .th-inner{padding:12px 14px;line-height:18px}
+body.admin-theme-folio .folio-admin-files #listTable td{padding:18px 14px!important;border-right:0!important;border-left:0!important;border-color:#edf0f6!important;background:#fff;font-size:12px;line-height:1.7;vertical-align:middle}
+body.admin-theme-folio .folio-admin-files #listTable tr.selected td{background:#f0f4ff!important}
+body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable [data-folio-field=id],body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable [data-folio-field=uid],body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable [data-folio-field=thumb],body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable [data-folio-field=size],body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable [data-folio-field=type]{display:none!important}
+body.admin-theme-folio .folio-admin-files #listTable [data-folio-field=name]{min-width:250px;width:40%;max-width:440px}
+body.admin-theme-folio .folio-admin-files #listTable [data-folio-field=addtime]{min-width:148px;white-space:nowrap;color:var(--admin-muted);font-variant-numeric:tabular-nums}
+body.admin-theme-folio .folio-admin-files #listTable [data-folio-field=ip]{min-width:122px;color:var(--admin-muted);font-variant-numeric:tabular-nums}
+body.admin-theme-folio .folio-admin-files #listTable [data-folio-field=block]{min-width:86px}
+body.admin-theme-folio .folio-admin-files #listTable [data-folio-field=status]{min-width:170px!important;width:170px!important}
+body.admin-theme-folio .folio-admin-files .folio-file-identity{display:flex;align-items:center;gap:14px;min-width:0}
+body.admin-theme-folio .folio-admin-files .folio-file-visual{display:grid;place-items:center;flex:0 0 46px;width:46px;height:52px;color:var(--admin-primary)}
+body.admin-theme-folio .folio-admin-files .folio-file-visual .admin-file-thumb{display:block;width:46px;height:46px;padding:0;border:1px solid var(--admin-line);border-radius:9px;background:#f5f7fb;overflow:hidden}
+body.admin-theme-folio .folio-admin-files .folio-file-visual .admin-file-thumb img{width:100%;height:100%;object-fit:cover}
+body.admin-theme-folio .folio-admin-files .folio-file-visual .admin-file-icon{display:grid;place-items:center;width:46px;height:52px;border:1px solid #e0e8fb;border-radius:9px;background:#f0f4ff;color:var(--admin-primary);font-size:23px}
+body.admin-theme-folio .folio-admin-files .folio-file-identity>.admin-file-info{min-width:0;flex:1}
+body.admin-theme-folio .folio-admin-files .admin-file-name{display:block;max-width:100%;margin:0 0 5px;overflow:visible;overflow-wrap:anywhere;white-space:normal;text-overflow:clip;color:var(--admin-text)!important;font-size:13px;font-weight:600;line-height:1.5;text-decoration:none}
+body.admin-theme-folio .folio-admin-files .admin-file-name:hover{color:var(--admin-primary)!important}
+body.admin-theme-folio .folio-admin-files .admin-file-sub{display:inline-block;margin:0 0 5px;font-size:11px}
+body.admin-theme-folio .folio-admin-files .folio-file-metadata{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;margin:2px 0 0;color:var(--admin-muted);font-size:11px;font-variant-numeric:tabular-nums;line-height:1.7}
+body.admin-theme-folio .folio-admin-files .folio-file-metadata a{color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-files .folio-file-metadata>span+span:before{content:"·";margin-right:8px;color:#9ba7bd}
+body.admin-theme-folio .folio-admin-files .folio-file-time{display:flex;flex-direction:column;gap:4px;line-height:1.6}
+body.admin-theme-folio .folio-admin-files .folio-file-time>span:first-child{color:var(--admin-text)}
+body.admin-theme-folio .folio-admin-files .folio-file-time small,body.admin-theme-folio .folio-admin-files .folio-file-activity small{font-size:10px;color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-files .folio-file-activity{display:flex;flex-direction:column;gap:4px}
+body.admin-theme-folio .folio-admin-files .admin-action-buttons{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:nowrap;width:auto;margin:0}
+body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;height:44px;margin:0;padding:10px 9px;border:1px solid var(--admin-line)!important;border-radius:6px;background:#fff!important;color:var(--admin-text)!important;font-size:11px;line-height:20px}
+body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn-info{background:#edf1ff!important;border-color:#dfe6fb!important;color:var(--admin-primary)!important}
+body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn-danger{color:var(--admin-red)!important}
+body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn:hover{border-color:var(--admin-primary)!important}
+body.admin-theme-folio .folio-admin-files .admin-block-pick .admin-block-cur{min-height:44px;padding:12px 9px;border-radius:7px;font-size:11px;line-height:18px;font-weight:500}
+body.admin-theme-folio .folio-admin-files .admin-block-pick .admin-block-cur.v0{background:#edf7f1;border-color:#cfe7d8;color:#2e6649}
+body.admin-theme-folio .folio-admin-files .admin-block-pick .admin-block-cur.v1{background:#fff0f0;border-color:#f0d5d5;color:#a13b3b}
+body.admin-theme-folio .folio-admin-files .admin-block-pick .admin-block-cur.v2{background:#fff7e8;border-color:#efdfb9;color:#805d19}
+body.admin-theme-folio .folio-admin-files #listTable input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--admin-primary);cursor:pointer}
+body.admin-theme-folio .folio-admin-files .fixed-table-pagination{margin:0;padding:12px 20px 14px;border-top:1px solid var(--admin-line);font-size:12px}
+body.admin-theme-folio .folio-admin-files .fixed-table-pagination .pagination-info{font-size:12px;color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-files .no-records-found td{height:210px!important;text-align:center!important}
+body.admin-theme-folio .folio-files-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 16px;text-align:center;color:var(--admin-muted)}
+body.admin-theme-folio .folio-files-empty>i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#f0f4ff;color:var(--admin-primary);font-size:24px}
+body.admin-theme-folio .folio-files-empty strong{font-size:14px;color:var(--admin-text)}
+body.admin-theme-folio .folio-files-empty p{margin:0;font-size:12px;line-height:1.7}
+body.admin-theme-folio .folio-admin-files.folio-files-show-all #listTable{min-width:1380px}
+body.admin-theme-folio .folio-admin-files.folio-files-show-all .folio-file-visual,body.admin-theme-folio .folio-admin-files.folio-files-show-all .folio-file-metadata{display:none}
+body.admin-theme-folio .folio-admin-files.folio-files-show-all #listTable [data-folio-field=name]{min-width:200px}
+@media(min-width:1200px){
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable{display:block;min-width:0;background:transparent}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable thead{display:none!important}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;padding:18px}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody tr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px 8px;min-width:0;padding:16px;border:1px solid var(--admin-line);border-radius:10px;background:#fff}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody td{display:block;width:auto;min-width:0;max-width:none;margin:0;padding:0!important;border:0!important;background:transparent!important;text-align:left!important}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody td.bs-checkbox{grid-column:1;grid-row:1}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody td[data-folio-field=name]{grid-column:2/4;grid-row:1}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody td[data-folio-field=addtime]{grid-column:2;grid-row:2}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody td[data-folio-field=ip]{grid-column:2;grid-row:3}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody td[data-folio-field=block]{grid-column:3;grid-row:2/4;align-self:start}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody td[data-folio-field=status]{grid-column:2/4;grid-row:4;min-width:0!important;width:auto!important;padding-top:12px!important;border-top:1px solid var(--admin-line)!important}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody tr.no-records-found{grid-column:1/-1;display:block;border:0}
+ body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody tr.selected{background:#f0f4ff}
+}
+@media(max-width:1199px){
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable{display:block;min-width:0;background:transparent}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable thead{display:none!important}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;padding:16px}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody tr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px 8px;min-width:0;padding:16px;border:1px solid var(--admin-line);border-radius:10px;background:#fff}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody td{display:block;width:auto;min-width:0;max-width:none;margin:0;padding:0!important;border:0!important;background:transparent!important;text-align:left!important}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody td.bs-checkbox{grid-column:1;grid-row:1}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody td[data-folio-field=name]{grid-column:2/4;grid-row:1}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody td[data-folio-field=addtime]{grid-column:2;grid-row:2}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody td[data-folio-field=ip]{grid-column:2;grid-row:3}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody td[data-folio-field=block]{grid-column:3;grid-row:2/4;align-self:start}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody td[data-folio-field=status]{grid-column:2/4;grid-row:4;min-width:0!important;width:auto!important;padding-top:12px!important;border-top:1px solid var(--admin-line)!important}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody tr.no-records-found{grid-column:1/-1;display:block;border:0}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody tr.selected{background:#f0f4ff}
+ body.admin-theme-folio .folio-files-view-switch{display:none}
+}
+@media(max-width:767px){
+ body.admin-theme-folio .folio-admin-files{gap:16px}
+ body.admin-theme-folio .folio-files-page-heading{align-items:flex-start;gap:16px;flex-direction:column;margin-bottom:20px}
+ body.admin-theme-folio .folio-files-page-heading h1{font-size:26px}
+ body.admin-theme-folio .folio-files-folder-link{padding:9px 12px;font-size:12px}
+ body.admin-theme-folio .folio-files-status-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:4px}
+ body.admin-theme-folio .folio-files-status-nav button{justify-content:flex-start;min-height:44px;padding:10px 12px;font-size:12px}
+ body.admin-theme-folio .folio-files-filter-panel{padding:16px}
+ body.admin-theme-folio .folio-admin-files .folio-files-query-row{grid-template-columns:110px minmax(0,1fr);gap:12px}
+ body.admin-theme-folio .folio-admin-files .folio-files-search-actions{grid-column:1/-1}
+ body.admin-theme-folio .folio-admin-files .folio-files-filter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:15px}
+ body.admin-theme-folio .folio-admin-files #searchToolbar .form-control{font-size:16px}
+ body.admin-theme-folio .folio-files-results-heading{padding:18px 16px;gap:8px}
+ body.admin-theme-folio .folio-files-detail-toggle{min-height:44px;padding:8px 4px;font-size:11px}
+ body.admin-theme-folio .folio-files-bulk-bar{align-items:flex-start;flex-direction:column;gap:6px;padding:12px 16px}
+ body.admin-theme-folio .folio-files-bulk-actions{margin-left:-7px;gap:0}
+ body.admin-theme-folio .folio-files-bulk-actions button{min-height:44px;padding:10px 7px;font-size:11px}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
+ body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn{min-height:44px;height:44px;flex:1;font-size:12px}
+ body.admin-theme-folio .folio-admin-files .admin-action-buttons{gap:8px}
+ body.admin-theme-folio .folio-admin-files .fixed-table-pagination{padding:12px 14px;font-size:11px}
+ body.admin-theme-folio .folio-admin-files .fixed-table-pagination .pagination-info{display:block;line-height:1.7;font-size:11px}
+ body.admin-theme-folio .folio-admin-files .fixed-table-pagination>.pagination-detail,body.admin-theme-folio .folio-admin-files .fixed-table-pagination>.pagination{float:none!important;max-width:100%}
+ body.admin-theme-folio .folio-admin-files .fixed-table-pagination .pagination{display:flex;flex-wrap:wrap;gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){body.admin-theme-folio .folio-admin-files button,body.admin-theme-folio .folio-admin-files a{transition:background-color .15s ease,color .15s ease,border-color .15s ease}}
+
+/* 2.15: one file workspace; original form, table and action nodes stay intact. */
+body.admin-theme-folio .folio-admin-files{gap:16px!important}
+body.admin-theme-folio .folio-admin-files .folio-files-page-heading{margin:0!important;min-height:40px;gap:10px 16px!important}
+body.admin-theme-folio .folio-admin-files .folio-files-page-heading>div:first-child{gap:4px 12px;align-items:center}
+body.admin-theme-folio .folio-admin-files .folio-files-total{flex:none;margin:0;padding:3px 9px;border:1px solid var(--admin-line);border-radius:6px;background:var(--admin-surface);color:var(--admin-muted);font-size:12px;line-height:20px;font-variant-numeric:tabular-nums}
+body.admin-theme-folio .folio-admin-files .folio-files-description{flex-basis:100%;font-size:12px!important;line-height:1.5!important}
+body.admin-theme-folio .folio-admin-files .folio-files-page-heading>div:first-child{flex:1 1 320px}
+body.admin-theme-folio .folio-admin-files .folio-files-library{border-radius:12px;box-shadow:0 2px 8px #172b4d03}
+body.admin-theme-folio .folio-admin-files .folio-files-results-heading{gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-admin-files .folio-files-list-context{flex:1;min-width:0}
+body.admin-theme-folio .folio-admin-files .folio-files-status-nav{padding:0;gap:4px;border:0;border-radius:0;background:transparent;flex-wrap:nowrap;width:auto;display:flex}
+body.admin-theme-folio .folio-admin-files .folio-files-status-nav button{min-height:36px;padding:8px 12px;border-radius:6px;font-size:12px;line-height:20px;gap:7px}
+body.admin-theme-folio .folio-admin-files .folio-files-status-nav button.is-active{background:#edf1ff;box-shadow:none;color:var(--admin-primary)}
+body.admin-theme-folio .folio-admin-files .folio-files-view-controls{gap:6px;flex-shrink:0;min-width:0}
+body.admin-theme-folio .folio-admin-files .folio-files-detail-toggle,body.admin-theme-folio .folio-admin-files .folio-files-select-page{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 9px;min-height:34px;border:0;border-radius:6px;background:transparent;color:var(--admin-muted);font:inherit;font-size:12px;line-height:20px;white-space:nowrap;cursor:pointer}
+body.admin-theme-folio .folio-admin-files .folio-files-detail-toggle:hover,body.admin-theme-folio .folio-admin-files .folio-files-select-page:hover{background:#f1f4fa;color:var(--admin-primary)}
+body.admin-theme-folio .folio-admin-files .folio-files-select-page:disabled{opacity:.4;cursor:default}
+body.admin-theme-folio .folio-admin-files .folio-files-view-switch{padding:2px;background:#f5f7fb;border:0;border-radius:6px}
+body.admin-theme-folio .folio-admin-files .folio-files-view-switch button{height:30px;min-height:30px;width:32px}
+body.admin-theme-folio .folio-admin-files .folio-files-refresh{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--admin-muted);font-size:13px;cursor:pointer}
+body.admin-theme-folio .folio-admin-files .folio-files-refresh:hover{background:#f1f4fa;color:var(--admin-primary)}
+body.admin-theme-folio .folio-admin-files .folio-files-view-controls>.fixed-table-toolbar{display:flex;align-items:center;flex:0 0 auto;height:34px;margin:0;padding:0;min-width:0}
+body.admin-theme-folio .folio-admin-files .folio-files-select-short{display:none}
+body.admin-theme-folio .folio-admin-files .fixed-table-toolbar .columns{float:none!important;display:flex;gap:0;margin:0!important}
+body.admin-theme-folio .folio-admin-files .fixed-table-toolbar .columns .btn{height:34px;min-height:34px;padding:7px 9px;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--admin-muted);box-shadow:none;font-size:12px;line-height:20px}
+body.admin-theme-folio .folio-admin-files .fixed-table-toolbar .bs-bars{display:none!important}
+body.admin-theme-folio .folio-admin-files .folio-files-filter-panel{padding:14px 16px;border:0;border-bottom:1px solid var(--admin-line);border-radius:0;background:#fff}
+body.admin-theme-folio .folio-admin-files #searchToolbar{gap:0}
+body.admin-theme-folio .folio-admin-files .folio-files-query-row{grid-template-columns:128px minmax(100px,1fr) auto;gap:10px;align-items:center}
+body.admin-theme-folio .folio-admin-files .folio-files-query-row>.form-group>label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+body.admin-theme-folio .folio-admin-files #searchToolbar .form-control{height:38px!important;min-height:38px;padding:8px 11px;border-color:var(--admin-line);border-radius:7px;font-size:13px;line-height:20px}
+body.admin-theme-folio .folio-admin-files .folio-files-query-row .form-group{position:relative}
+body.admin-theme-folio .folio-admin-files .folio-files-search-actions{gap:6px}
+body.admin-theme-folio .folio-admin-files #searchToolbar .btn{height:38px;min-height:38px;padding:8px 12px;border-radius:7px;font-size:12px;line-height:20px}
+body.admin-theme-folio .folio-admin-files #searchToolbar .btn-default{border-color:transparent;background:transparent;color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-files .folio-files-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 11px;border:1px solid var(--admin-line);border-radius:7px;background:var(--admin-surface);color:var(--admin-text);font:inherit;font-size:12px;line-height:20px;white-space:nowrap;cursor:pointer}
+body.admin-theme-folio .folio-admin-files .folio-files-filter-toggle[aria-expanded=true]{border-color:var(--admin-primary);color:var(--admin-primary);background:#f5f7ff}
+body.admin-theme-folio .folio-admin-files .folio-files-filter-count{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:4px;background:var(--admin-primary);color:white;font-size:10px;line-height:1}
+body.admin-theme-folio .folio-admin-files .folio-files-filter-count[hidden],body.admin-theme-folio .folio-admin-files .folio-files-filter-row[hidden]{display:none!important}
+body.admin-theme-folio .folio-admin-files .folio-files-filter-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;padding-top:14px}
+body.admin-theme-folio .folio-admin-files #searchToolbar .folio-files-filter-row label{font-size:12px;margin-bottom:6px}
+body.admin-theme-folio .folio-admin-files:not(.folio-files-has-selection) .folio-files-bulk-bar{display:none}
+body.admin-theme-folio .folio-admin-files .folio-files-bulk-bar{min-height:48px;padding:7px 16px;border-top:0;background:#f0f4ff}
+body.admin-theme-folio .folio-admin-files .folio-files-bulk-actions button{min-height:32px;padding:6px 9px;line-height:20px}
+body.admin-theme-folio .folio-admin-files #listTable th .th-inner{padding:10px 14px;line-height:20px}
+body.admin-theme-folio .folio-admin-files #listTable td{padding:11px 14px!important;font-size:12px;line-height:1.5}
+body.admin-theme-folio .folio-admin-files .folio-file-identity{gap:11px}
+body.admin-theme-folio .folio-admin-files .folio-file-visual{width:36px;height:40px;flex-basis:36px}
+body.admin-theme-folio .folio-admin-files .folio-file-visual .admin-file-icon{width:34px;height:40px;border-radius:6px;font-size:18px}
+body.admin-theme-folio .folio-admin-files .folio-file-visual .admin-file-thumb{width:36px;height:36px;border-radius:6px}
+body.admin-theme-folio .folio-admin-files .folio-file-visual[data-kind=image] .admin-file-icon{background:#f5f0ff;border-color:#e9defb;color:#8558c7}
+body.admin-theme-folio .folio-admin-files .folio-file-visual[data-kind=video] .admin-file-icon{background:#fff0f3;border-color:#f8dfe7;color:#bd5276}
+body.admin-theme-folio .folio-admin-files .folio-file-visual[data-kind=audio] .admin-file-icon{background:#eefaFA;border-color:#d8eeee;color:#318b93}
+body.admin-theme-folio .folio-admin-files .folio-file-visual[data-kind=archive] .admin-file-icon{background:#fff6e9;border-color:#f5e5c7;color:#b78325}
+body.admin-theme-folio .folio-admin-files .admin-file-name{font-size:13px;line-height:1.45;margin-bottom:3px}
+body.admin-theme-folio .folio-admin-files .folio-file-metadata{gap:3px 8px;line-height:1.5}
+body.admin-theme-folio .folio-admin-files .folio-file-time,body.admin-theme-folio .folio-admin-files .folio-file-activity{gap:3px}
+body.admin-theme-folio .folio-admin-files .folio-file-time small,body.admin-theme-folio .folio-admin-files .folio-file-activity small{font-size:11px}
+body.admin-theme-folio .folio-admin-files .admin-block-pick .admin-block-cur{min-height:30px;padding:6px 9px;font-size:11px;line-height:18px;border-radius:5px}
+body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn{height:32px;min-height:32px;padding:5px 9px;border-color:transparent!important;font-size:12px;line-height:20px}
+body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn-danger{background:transparent!important}
+body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn-default{background:transparent!important}
+body.admin-theme-folio .folio-admin-files #listTable [data-folio-field=status]{min-width:154px!important;width:154px!important}
+body.admin-theme-folio .folio-admin-files .fixed-table-pagination{padding:12px 16px;border-top:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-admin-files :is(button,a,input,select):focus-visible{outline:2px solid var(--admin-primary);outline-offset:3px}
+@media(min-width:1200px){body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody{gap:12px;padding:16px}body.admin-theme-folio .folio-admin-files.folio-files-card-view:not(.folio-files-show-all) #listTable tbody td{padding:0!important}}
+@media(max-width:1199px){body.admin-theme-folio .folio-admin-files .folio-files-results-heading{gap:8px}body.admin-theme-folio .folio-admin-files .folio-files-view-controls{margin-left:auto}body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody td{padding:0!important}}
+@media(max-width:767px){
+ body.admin-theme-folio .folio-admin-files{gap:12px!important}
+ body.admin-theme-folio .folio-admin-files .folio-files-page-heading{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;gap:8px!important}
+ body.admin-theme-folio .folio-admin-files .folio-files-page-heading>div:first-child{flex-basis:auto!important}
+ body.admin-theme-folio .folio-admin-files .folio-files-page-heading h1{font-size:20px!important}
+ body.admin-theme-folio .folio-admin-files .folio-files-page-heading>div:first-child{gap:4px 8px}
+ body.admin-theme-folio .folio-admin-files .folio-files-total{font-size:11px;padding:2px 6px;white-space:nowrap}
+ body.admin-theme-folio .folio-admin-files .folio-files-page-heading .folio-files-description{display:none}
+ body.admin-theme-folio .folio-admin-files .folio-files-folder-link{font-size:12px!important;min-height:44px!important;padding:10px!important}
+ body.admin-theme-folio .folio-admin-files .folio-files-folder-link>i:last-child{display:none}
+ body.admin-theme-folio .folio-admin-files .folio-files-results-heading{padding:10px 12px;gap:8px}
+ body.admin-theme-folio .folio-admin-files .folio-files-list-context{flex-basis:100%}
+ body.admin-theme-folio .folio-admin-files .folio-files-status-nav{justify-content:space-between;gap:2px;width:100%;display:flex}
+ body.admin-theme-folio .folio-admin-files .folio-files-status-nav button{padding:10px 8px;min-height:44px;font-size:12px;gap:5px}
+ body.admin-theme-folio .folio-admin-files .folio-files-view-controls{width:100%;justify-content:flex-end;gap:6px}
+ body.admin-theme-folio .folio-admin-files .folio-files-select-page{margin-right:auto}
+ body.admin-theme-folio .folio-admin-files :is(.folio-files-select-page,.folio-files-detail-toggle,.folio-files-refresh){min-height:44px}
+ body.admin-theme-folio .folio-admin-files .folio-files-view-controls>.fixed-table-toolbar{height:44px}
+ body.admin-theme-folio .folio-admin-files .fixed-table-toolbar .columns .btn{height:44px;min-height:44px;min-width:44px;padding:12px 10px}
+ body.admin-theme-folio .folio-admin-files .folio-files-refresh{flex:0 0 44px;width:44px}
+ body.admin-theme-folio .folio-admin-files .folio-files-filter-panel{padding:12px}
+ body.admin-theme-folio .folio-admin-files .folio-files-query-row{grid-template-columns:100px minmax(0,1fr);gap:8px}
+ body.admin-theme-folio .folio-admin-files #searchToolbar .form-control{min-height:44px;height:44px!important;font-size:16px;line-height:22px;padding:10px}
+ body.admin-theme-folio .folio-admin-files .folio-files-search-actions{grid-column:1/-1}
+ body.admin-theme-folio .folio-admin-files #searchToolbar .btn,body.admin-theme-folio .folio-admin-files .folio-files-filter-toggle{height:44px;min-height:44px}
+ body.admin-theme-folio .folio-admin-files .folio-files-filter-toggle{margin-left:auto}
+ body.admin-theme-folio .folio-admin-files .folio-files-filter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ body.admin-theme-folio .folio-admin-files .folio-files-bulk-bar{padding:8px 12px;gap:3px}
+ body.admin-theme-folio .folio-admin-files .folio-files-bulk-actions button{min-height:44px;padding:10px 9px}
+ body.admin-theme-folio .folio-admin-files .admin-action-buttons .btn{min-height:44px;height:44px;padding:11px 10px}
+ body.admin-theme-folio .folio-admin-files .admin-block-pick .admin-block-cur{min-height:44px;padding:12px 9px}
+ body.admin-theme-folio .folio-admin-files:not(.folio-files-show-all) #listTable tbody tr{padding:12px;gap:8px}
+}
+@media(max-width:420px){
+ body.admin-theme-folio .folio-admin-files .folio-files-view-controls{gap:4px}
+ body.admin-theme-folio .folio-admin-files .folio-files-select-long,body.admin-theme-folio .folio-admin-files .folio-files-detail-toggle>span{display:none}
+ body.admin-theme-folio .folio-admin-files .folio-files-select-short{display:inline}
+ body.admin-theme-folio .folio-admin-files .folio-files-select-page{padding:10px 8px;gap:4px}
+ body.admin-theme-folio .folio-admin-files .folio-files-detail-toggle{flex:0 0 44px;width:44px;padding:10px}
+}

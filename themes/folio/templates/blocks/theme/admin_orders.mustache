@@ -1,0 +1,30 @@
+<section class="folio-orders-intro" data-folio-orders-labels
+  data-order-head="{{cfg.order_head}}" data-user-head="{{cfg.user_head}}" data-amount-head="{{cfg.amount_head}}"
+  data-status-head="{{cfg.status_head}}" data-time-head="{{cfg.time_head}}" data-actions-head="{{cfg.actions_head}}"
+  data-grant-details="{{cfg.grant_details}}" data-channel-reference="{{cfg.channel_reference}}"
+  data-created-label="{{cfg.created_label}}" data-paid-label="{{cfg.paid_label}}"
+  data-page-count="{{cfg.page_count}}" data-empty-title="{{cfg.empty_title}}" data-empty-text="{{cfg.empty_text}}"
+  data-no-match-title="{{cfg.no_match_title}}" data-no-match-text="{{cfg.no_match_text}}">
+  <header class="folio-orders-heading">
+    <div>
+      {{#cfg.eyebrow}}<p class="folio-orders-eyebrow">{{cfg.eyebrow}}</p>{{/cfg.eyebrow}}
+      <h1>{{cfg.title}}</h1>
+      {{#cfg.text}}<p class="folio-orders-description">{{cfg.text}}</p>{{/cfg.text}}
+    </div>
+    <div class="folio-orders-clean" data-folio-orders-clean></div>
+  </header>
+  <div class="folio-orders-metrics" data-folio-orders-metrics hidden>
+    <div class="folio-orders-metric"><span class="folio-orders-metric-icon"><i class="fa fa-check-circle-o" aria-hidden="true"></i></span><div><span>{{cfg.paid_count}}</span><strong data-folio-orders-paid-count></strong></div></div>
+    <div class="folio-orders-metric"><span class="folio-orders-metric-icon"><i class="fa fa-credit-card" aria-hidden="true"></i></span><div><span>{{cfg.paid_amount}}</span><strong data-folio-orders-paid-amount></strong></div></div>
+    <p class="folio-orders-metrics-note">{{cfg.metrics_note}}</p>
+  </div>
+  <div class="folio-orders-tools">
+    <nav class="folio-orders-status" data-folio-orders-status aria-label="{{cfg.filter_label}}"></nav>
+    <div class="folio-orders-page-search" data-folio-orders-search hidden>
+      <label for="folio-orders-page-query">{{cfg.search_label}}</label>
+      <div class="folio-orders-search-control"><i class="fa fa-search" aria-hidden="true"></i><input type="search" id="folio-orders-page-query" placeholder="{{cfg.search_placeholder}}" aria-describedby="folio-orders-search-help" autocomplete="off"><button type="button" data-folio-orders-clear>{{cfg.clear_label}}</button></div>
+      <p id="folio-orders-search-help">{{cfg.search_help}}</p>
+    </div>
+  </div>
+  <div class="folio-orders-list-heading" data-folio-orders-list-heading hidden><h2>{{cfg.records_title}}</h2><span data-folio-orders-page-count role="status" aria-live="polite"></span></div>
+</section>

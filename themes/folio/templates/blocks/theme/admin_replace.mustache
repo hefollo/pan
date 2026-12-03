@@ -1,0 +1,29 @@
+<header class="folio-replace-intro" data-folio-replace-labels
+  data-label-title="{{cfg.title}}" data-label-text="{{cfg.text}}"
+  data-label-notice="{{cfg.notice}}" data-label-pending="{{cfg.pending}}"
+  data-label-all="{{cfg.all}}" data-label-unchecked="{{cfg.unchecked}}" data-label-checked="{{cfg.checked}}"
+  data-label-search="{{cfg.search}}" data-label-search-placeholder="{{cfg.search_placeholder}}"
+  data-label-state="{{cfg.state}}" data-label-source="{{cfg.source}}" data-label-bulk="{{cfg.bulk}}"
+  data-label-records="{{cfg.records}}" data-label-total-prefix="{{cfg.total_prefix}}" data-label-total-suffix="{{cfg.total_suffix}}"
+  data-label-record="{{cfg.record}}" data-label-before="{{cfg.before}}" data-label-after="{{cfg.after}}"
+  data-label-snapshot-note="{{cfg.snapshot_note}}" data-label-upload="{{cfg.upload}}" data-label-edit="{{cfg.edit}}"
+  data-label-current="{{cfg.current}}" data-label-deleted="{{cfg.deleted}}" data-label-normal="{{cfg.normal}}"
+  data-label-blocked="{{cfg.blocked}}" data-label-pending-file="{{cfg.pending_file}}" data-label-guest="{{cfg.guest}}"
+  data-label-view="{{cfg.view}}" data-label-preview="{{cfg.preview}}" data-label-check="{{cfg.check}}"
+  data-label-uncheck="{{cfg.uncheck}}" data-label-block="{{cfg.block}}" data-label-unblock="{{cfg.unblock}}"
+  data-label-delete-file="{{cfg.delete_file}}" data-label-delete-log="{{cfg.delete_log}}" data-label-more="{{cfg.more}}"
+  data-label-unknown="{{cfg.unknown}}" data-label-empty-title="{{cfg.empty_title}}" data-label-empty-text="{{cfg.empty_text}}">
+  <div class="folio-replace-intro-copy">
+    <h1>{{cfg.title}}</h1>
+    {{#cfg.text}}<p>{{cfg.text}}</p>{{/cfg.text}}
+  </div>
+  <div class="folio-replace-intro-actions">
+    <span class="folio-replace-pending" data-folio-replace-pending hidden><span>{{cfg.pending}}</span><strong data-folio-replace-pending-count></strong></span>
+    <div data-folio-replace-bulk></div>
+  </div>
+</header>
+<nav class="folio-replace-tabs" aria-label="{{cfg.state}}">
+  <button type="button" data-folio-replace-filter="0" aria-pressed="false"><i class="fa fa-clock-o" aria-hidden="true"></i><span>{{cfg.unchecked}}</span></button>
+  <button type="button" data-folio-replace-filter="-1" aria-pressed="false"><i class="fa fa-list-ul" aria-hidden="true"></i><span>{{cfg.all}}</span></button>
+  <button type="button" data-folio-replace-filter="1" aria-pressed="false"><i class="fa fa-check-circle-o" aria-hidden="true"></i><span>{{cfg.checked}}</span></button>
+</nav>

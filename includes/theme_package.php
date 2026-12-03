@@ -101,7 +101,7 @@ function theme_package_check(array $files){
 	if(is_dir(theme_builtin_dir().$id))return '主题 id「'.$id.'」和内置外观重名，请换一个';
 	$m = theme_manifest_normalize($data, $id, 'upload', theme_upload_dir().$id);
 	if(!is_array($m))return $m;
-	foreach(array_merge($m['styles'], $m['scripts'], $m['admin_styles'], $m['preview'] !== '' ? [$m['preview']] : []) as $p){
+	foreach(array_merge($m['styles'], $m['scripts'], $m['admin_styles'], $m['admin_scripts'], $m['preview'] !== '' ? [$m['preview']] : []) as $p){
 		if(!isset($files[$p]))return 'theme.json 里引用的文件不存在：'.$p;
 	}
 	if($m['extends'] !== '' && !theme_get($m['extends']))return '要继承的主题「'.$m['extends'].'」不存在';

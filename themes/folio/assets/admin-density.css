@@ -1,0 +1,34 @@
+/* 后台标题是操作条，不再使用宣传页式大标题；保留原节点、筛选与事件。 */
+body.admin-theme-folio.admin-body{padding-top:92px!important}
+body.admin-theme-folio :is(.folio-files-page-heading,.folio-folder-intro,.folio-replace-intro,.folio-mail-intro,.folio-orders-heading,.folio-overview-intro,.folio-users-page-heading,.folio-settings-intro){display:flex!important;align-items:center!important;justify-content:space-between;flex-wrap:wrap;gap:8px 16px!important;min-height:36px;margin:0!important;padding:0!important}
+body.admin-theme-folio :is(.folio-files-page-heading>div:first-child,.folio-folder-intro-copy,.folio-replace-intro-copy,.folio-mail-intro-copy,.folio-orders-heading>div:first-child,.folio-overview-intro>div:first-child,.folio-settings-intro>div:first-child){display:flex;align-items:baseline;flex:1 1 320px;flex-wrap:wrap;gap:4px 14px;min-width:0}
+body.admin-theme-folio :is(.folio-files-page-heading,.folio-folder-intro,.folio-replace-intro,.folio-mail-intro,.folio-orders-heading,.folio-overview-intro,.folio-users-page-heading,.folio-settings-intro) h1{flex:0 0 auto;max-width:100%;margin:0!important;font-size:22px!important;font-weight:650;line-height:1.35!important;letter-spacing:-.025em;overflow-wrap:anywhere}
+body.admin-theme-folio :is(.folio-files-eyebrow,.folio-folder-eyebrow,.folio-replace-eyebrow,.folio-mail-eyebrow,.folio-orders-eyebrow,.folio-overview-eyebrow){display:none}
+body.admin-theme-folio :is(.folio-files-description,.folio-folder-description,.folio-replace-intro-copy>p,.folio-mail-intro-copy>p,.folio-orders-description,.folio-overview-description,.folio-settings-description){flex:1 1 240px;min-width:0;max-width:none!important;margin:0!important;font-size:12px!important;line-height:1.7!important;color:var(--admin-muted)}
+body.admin-theme-folio :is(.folio-folder-intro-tools,.folio-replace-intro-actions,.folio-mail-intro-actions,.folio-overview-intro-actions,.folio-users-header-actions){display:flex;align-items:center;flex-wrap:wrap;gap:8px!important;margin:0!important}
+body.admin-theme-folio :is(.folio-files-folder-link,.folio-folder-intro-tools button,.folio-replace-intro-actions .btn,.folio-replace-tabs button,.folio-mail-intro-actions .btn,.folio-overview-intro-actions .btn,.folio-users-level-link){min-height:36px!important;margin:0!important;padding:7px 12px!important;font-size:12px!important;line-height:20px!important}
+body.admin-theme-folio .folio-folder-views{padding:2px}
+body.admin-theme-folio .folio-folder-readonly{padding:5px 8px}
+body.admin-theme-folio :is(.folio-admin-files,.folio-admin-orders,.folio-admin-replace,.folio-admin-mail,.folio-overview){gap:14px!important}
+body.admin-theme-folio .folio-admin-folders .folio-folder-intro{margin-bottom:14px!important}
+body.admin-theme-folio .folio-admin-orders .folio-orders-intro{gap:12px!important}
+body.admin-theme-folio .folio-settings-intro{flex-wrap:nowrap!important}
+body.admin-theme-folio .folio-settings-intro>div:first-child{flex:1 1 0!important}
+body.admin-theme-folio .folio-orders-clean .btn{min-height:36px!important;padding:7px 12px!important;line-height:20px!important}
+body.admin-theme-folio .folio-density-preview-host>#panPreviewBar{position:static!important;flex:0 1 auto;width:auto;max-width:280px;margin:0!important;padding:5px 8px!important;border-radius:7px!important;font-size:11px!important;line-height:1.5!important;box-shadow:none!important}
+body.admin-theme-folio .panel-heading.folio-density-preview-host{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
+body.admin-theme-folio .panel-heading.folio-density-preview-host>.panel-title{flex:1 1 auto;min-width:0}
+body.admin-theme-folio .folio-files-page-heading{margin-bottom:8px!important}
+body.admin-theme-folio .folio-files-status-nav{flex-wrap:wrap;gap:4px;padding:3px;border-radius:9px}
+body.admin-theme-folio .folio-files-status-nav button{min-height:36px;padding:7px 13px;gap:7px;font-size:12px;line-height:20px}
+@media(max-width:767px){
+ body.admin-theme-folio.admin-body,body.admin-theme-folio.admin-body:has(.folio-settings-workspace){padding-top:80px!important}
+ body.admin-theme-folio :is(.folio-files-page-heading,.folio-folder-intro,.folio-replace-intro,.folio-mail-intro,.folio-orders-heading,.folio-overview-intro,.folio-users-page-heading,.folio-settings-intro){gap:8px 12px!important}
+ body.admin-theme-folio :is(.folio-files-page-heading>div:first-child,.folio-folder-intro-copy,.folio-replace-intro-copy,.folio-mail-intro-copy,.folio-orders-heading>div:first-child,.folio-overview-intro>div:first-child,.folio-settings-intro>div:first-child){flex-basis:100%;gap:3px 10px}
+ body.admin-theme-folio :is(.folio-files-folder-link,.folio-folder-intro-tools button,.folio-replace-intro-actions .btn,.folio-replace-tabs button,.folio-mail-intro-actions .btn,.folio-overview-intro-actions .btn,.folio-users-level-link){min-height:44px!important;padding:11px 12px!important}
+ body.admin-theme-folio .folio-files-status-nav button{min-height:44px;padding:11px 10px}
+ body.admin-theme-folio .folio-orders-clean .btn{min-height:44px!important;padding:11px 12px!important}
+ body.admin-theme-folio .folio-density-preview-host>#panPreviewBar{max-width:100%}
+ body.admin-theme-folio .folio-settings-intro.folio-density-preview-host>#panPreviewBar{max-width:45%}
+}
+@media(max-width:459px){body.admin-theme-folio .folio-files-status-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}}

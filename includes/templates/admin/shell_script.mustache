@@ -108,6 +108,10 @@ jQuery(function($){
 	function findAdminNavLink(url){
 		var found = null;
 		$('.navbar-nav>li>a:not(.dropdown-toggle),.navbar-nav>li>.dropdown-menu>li>a').each(function(){
+			// 快捷入口只是跳转代理，当前分组/标题必须取目标页的正式菜单。
+			if(this.hasAttribute('data-admin-nav-shortcut'))return;
+			// 本页分区锚点会随当前地址解析，不能用于匹配前进/后退的页面。
+			if((this.getAttribute('href') || '').trim().charAt(0) === '#')return;
 			if(this.href.indexOf('logout=1') !== -1)return;
 			var linkUrl;
 			try{ linkUrl = new URL(this.href, window.location.href); }catch(e){ return; }
@@ -178,7 +182,8 @@ jQuery(function($){
 			$panel.attr('id', id).addClass('admin-settings-section');
 			$('<li></li>').attr('data-admin-section', id).append($('<a></a>').attr('href', '#' + id).text(title)).appendTo($submenu);
 		});
-		if(!count)return;
+		// 只有多个面板才需要章节导航，单面板再列一遍会和父菜单重复。
+		if(count <= 1)return;
 		$parent.addClass('admin-section-menu');
 		if(!$parent.children('a').find('.admin-section-caret').length){
 			$parent.children('a').append(' <i class="fa fa-angle-down admin-section-caret" aria-hidden="true"></i>');
@@ -246,6 +251,11 @@ jQuery(function($){
 			}catch(e){}
 			$(document).off('.adminDynamicPage');
 			$(window).off('.adminDynamicPage');
+			// 先让 Bootstrap 恢复滚动与遮罩状态，再卸载当前页的弹窗节点。
+			var $oldPage = $('#admin-dynamic-content-start').nextAll();
+			$oldPage.find('.modal.in').add($oldPage.filter('.modal.in')).each(function(){
+				if($.fn.modal)$(this).removeClass('fade').modal('hide');
+			});
 			$('#admin-dynamic-content-start').nextAll().remove();
 			$('#admin-dynamic-content-start').after(page.nodes);
 			//页面脚本里立刻执行的初始化要读得到 select 的真实值，回填得排在它们前面

@@ -1,0 +1,7 @@
+body.admin-theme-folio .navbar :is([data-folio-home-shortcuts-title],[data-folio-home-sections-title],[data-folio-home-sidebar-links],[data-folio-home-section-links])[hidden]{display:none!important}
+body.admin-theme-folio .folio-home-sidebar-title{display:block;margin:16px 10px 6px;padding-top:14px;border-top:1px solid var(--admin-line);color:var(--admin-muted);font-size:11px;font-weight:600;line-height:1.6}
+body.admin-theme-folio .navbar .folio-home-sidebar-links>li>a,body.admin-theme-folio .navbar .folio-home-section-links>li>a{gap:10px;min-height:40px;margin:2px 0;padding:8px 12px;font-size:12px}
+body.admin-theme-folio .folio-home-sidebar-links i,body.admin-theme-folio .folio-home-section-links i{flex:0 0 17px;width:17px;color:var(--admin-muted);text-align:center}
+body.admin-theme-folio .navbar .folio-home-section-links>li>a[aria-current=location]{color:var(--admin-primary);background:#f3f5ff;box-shadow:inset 2px 0 var(--admin-primary)}
+body.admin-theme-folio .folio-home-section-links a[aria-current=location]>i{color:var(--admin-primary)}
+@media(max-width:767px){body.admin-theme-folio .navbar .folio-home-sidebar-links>li>a,body.admin-theme-folio .navbar .folio-home-section-links>li>a{min-height:44px;padding:10px 12px}}

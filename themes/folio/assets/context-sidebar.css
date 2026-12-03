@@ -1,0 +1,18 @@
+body.theme-folio .folio-site-navigation[hidden],body.theme-folio .folio-page-context[hidden],body.theme-folio .folio-context-summary[hidden],body.theme-folio .folio-context-steps[hidden]{display:none}
+body.theme-folio .folio-site-navigation .folio-side-label{margin:8px 10px 6px}
+body.theme-folio .folio-site-link{display:flex;align-items:center;gap:10px;min-height:42px;margin:2px 0;padding:9px 12px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:500;overflow-wrap:anywhere}
+body.theme-folio .folio-site-link>i{flex:0 0 18px;width:18px;text-align:center;font-size:15px}
+body.theme-folio .folio-site-link.active{background:var(--tint);color:var(--primary);font-weight:650}
+body.theme-folio .folio-site-link:hover,body.theme-folio .folio-context-link:hover{background:var(--surface-soft);color:var(--primary)}
+body.theme-folio .folio-page-context{margin-top:12px;padding-top:4px;border-top:1px solid var(--line)}
+body.theme-folio .folio-page-context>.folio-side-label{margin:8px 10px 6px}
+body.theme-folio .folio-context-link{display:flex;align-items:center;gap:9px;min-height:36px;padding:7px 10px;border-radius:7px;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+body.theme-folio .folio-context-link>i{flex:0 0 16px;width:16px;text-align:center;color:var(--primary)}
+body.theme-folio .folio-context-summary,body.theme-folio .folio-context-steps{margin:10px 4px 0;padding:11px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-soft)}
+body.theme-folio .folio-context-summary>span,body.theme-folio .folio-context-steps>span{display:block;color:var(--muted);font-size:10px;line-height:1.6}
+body.theme-folio .folio-context-summary p{margin:5px 0 0;color:var(--text);font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+body.theme-folio .folio-context-steps p{margin:7px 0 0;color:var(--text);font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+body.theme-folio .folio-page-context.is-public-list .folio-context-summary{margin:4px 10px 0;padding:0;border:0;border-radius:0;background:none}
+body.theme-folio .folio-page-context.is-public-list .folio-context-summary>span{display:none}
+body.theme-folio .folio-page-context.is-public-list .folio-context-summary p{margin:0;font-size:10px;line-height:1.7;color:var(--muted)}
+@media(max-width:767px){body.theme-folio .folio-site-link,body.theme-folio .folio-context-link{min-height:44px}}

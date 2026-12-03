@@ -1,0 +1,48 @@
+/* 全主题共用原生滚动机制，只绘制轨道与滑块，不增加遮挡层或接管滚轮。 */
+html:has(>body:is(.theme-folio,.admin-theme-folio)),
+body:is(.theme-folio,.admin-theme-folio){
+ --folio-scroll-thumb:#8493ad;
+ --folio-scroll-hover:#60769b;
+ --folio-scroll-active:var(--theme-primary,#3456d6);
+ --folio-scroll-track:transparent;
+}
+body.theme-folio .folio-rail,body.admin-theme-folio .folio-admin-rail{
+ --folio-scroll-thumb:#697e9e;
+ --folio-scroll-hover:#b1c0d8;
+ --folio-scroll-active:#d2dcf0;
+}
+html:has(>body:is(.theme-folio,.admin-theme-folio))::-webkit-scrollbar,
+body:is(.theme-folio,.admin-theme-folio)::-webkit-scrollbar,
+body:is(.theme-folio,.admin-theme-folio) *::-webkit-scrollbar{width:10px;height:10px}
+html:has(>body:is(.theme-folio,.admin-theme-folio))::-webkit-scrollbar-track,
+body:is(.theme-folio,.admin-theme-folio)::-webkit-scrollbar-track,
+body:is(.theme-folio,.admin-theme-folio) *::-webkit-scrollbar-track{background:var(--folio-scroll-track)}
+html:has(>body:is(.theme-folio,.admin-theme-folio))::-webkit-scrollbar-thumb,
+body:is(.theme-folio,.admin-theme-folio)::-webkit-scrollbar-thumb,
+body:is(.theme-folio,.admin-theme-folio) *::-webkit-scrollbar-thumb{
+ min-height:32px;min-width:32px;border:2px solid transparent;border-radius:999px;
+ background:var(--folio-scroll-thumb);background-clip:padding-box;
+}
+html:has(>body:is(.theme-folio,.admin-theme-folio))::-webkit-scrollbar-thumb:hover,
+body:is(.theme-folio,.admin-theme-folio)::-webkit-scrollbar-thumb:hover,
+body:is(.theme-folio,.admin-theme-folio) *::-webkit-scrollbar-thumb:hover{background-color:var(--folio-scroll-hover)}
+html:has(>body:is(.theme-folio,.admin-theme-folio))::-webkit-scrollbar-thumb:active,
+body:is(.theme-folio,.admin-theme-folio)::-webkit-scrollbar-thumb:active,
+body:is(.theme-folio,.admin-theme-folio) *::-webkit-scrollbar-thumb:active{background-color:var(--folio-scroll-active)}
+html:has(>body:is(.theme-folio,.admin-theme-folio))::-webkit-scrollbar-button,
+body:is(.theme-folio,.admin-theme-folio)::-webkit-scrollbar-button,
+body:is(.theme-folio,.admin-theme-folio) *::-webkit-scrollbar-button{display:none;width:0;height:0}
+html:has(>body:is(.theme-folio,.admin-theme-folio))::-webkit-scrollbar-corner,
+body:is(.theme-folio,.admin-theme-folio)::-webkit-scrollbar-corner,
+body:is(.theme-folio,.admin-theme-folio) *::-webkit-scrollbar-corner{background:transparent}
+/* Firefox 使用标准属性；Chromium/Safari 保留上面的圆角和透明边距绘制。 */
+@supports not selector(::-webkit-scrollbar){
+ html:has(>body:is(.theme-folio,.admin-theme-folio)),
+ body:is(.theme-folio,.admin-theme-folio),body:is(.theme-folio,.admin-theme-folio) *{scrollbar-width:thin;scrollbar-color:var(--folio-scroll-thumb) var(--folio-scroll-track)}
+}
+@supports selector(::-webkit-scrollbar){body.theme-folio .folio-rail-menu{scrollbar-width:auto}}
+/* 系统高对比模式优先使用系统颜色，避免主题颜色影响可辨识性。 */
+@media(forced-colors:active){
+ html:has(>body:is(.theme-folio,.admin-theme-folio)),body:is(.theme-folio,.admin-theme-folio){--folio-scroll-thumb:CanvasText;--folio-scroll-hover:Highlight;--folio-scroll-active:Highlight;--folio-scroll-track:Canvas}
+ body.theme-folio .folio-rail,body.admin-theme-folio .folio-admin-rail{--folio-scroll-thumb:CanvasText;--folio-scroll-hover:Highlight;--folio-scroll-active:Highlight}
+}

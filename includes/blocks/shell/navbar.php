@@ -19,6 +19,15 @@ return [
 		['key'=>'show_mine', 'type'=>'switch', 'label'=>'右侧显示「我的文件」', 'default'=>1],
 		['key'=>'mine_text', 'type'=>'text', 'label'=>'「我的文件」文字', 'default'=>'我的文件'],
 		['key'=>'login_text', 'type'=>'text', 'label'=>'没登录时右侧的文字', 'default'=>'未登录'],
+		['key'=>'mobile_nav_label', 'type'=>'text', 'label'=>'手机导航说明', 'default'=>'手机导航'],
+		['key'=>'mobile_files_text', 'type'=>'text', 'label'=>'手机文件标签', 'default'=>'文件'],
+		['key'=>'mobile_upload_text', 'type'=>'text', 'label'=>'手机上传标签', 'default'=>'上传'],
+		['key'=>'mobile_mine_text', 'type'=>'text', 'label'=>'手机个人标签', 'default'=>'我的'],
+		['key'=>'mobile_more_text', 'type'=>'text', 'label'=>'手机更多标签', 'default'=>'更多'],
+		['key'=>'mobile_more_title', 'type'=>'text', 'label'=>'手机更多面板标题', 'default'=>'更多功能'],
+		['key'=>'mobile_close_text', 'type'=>'text', 'label'=>'关闭手机面板文字', 'default'=>'关闭更多功能'],
+		['key'=>'mobile_account_text', 'type'=>'text', 'label'=>'手机账号入口', 'default'=>'账号设置'],
+		['key'=>'mobile_login_text', 'type'=>'text', 'label'=>'手机登录入口', 'default'=>'登录账号'],
 	],
 	'data' => function($cfg, &$ctx){
 		global $conf, $islogin2, $userrow, $is_file;
@@ -54,6 +63,7 @@ return [
 			foreach(array_keys(nav_menu_builtins()) as $k)$menu[] = ['type'=>'builtin', 'key'=>$k];
 		}
 		$left = [];
+		$mobile_main = []; $mobile_extra = [];
 		foreach($menu as $it){
 			if(!empty($it['hidden']))continue;
 			if($it['type'] === 'builtin'){
@@ -71,6 +81,15 @@ return [
 			if(isset($it['label']))$row['label'] = $it['label'];
 			if(isset($it['icon']))$row['icon'] = $it['icon'];
 			$left[] = $row;
+			// 手机主导航只选已配置且可见的核心入口，其余原链接留在更多面板。
+			$key = $it['type'] === 'builtin' ? $it['key'] : '';
+			if($key === 'files' || $key === 'upload'){
+				$mobile_main[] = ['key'=>$key, 'is_files'=>$key === 'files', 'is_upload'=>$key === 'upload', 'href'=>$row['href'],
+					'label'=>$cfg[$key === 'files' ? 'mobile_files_text' : 'mobile_upload_text'], 'full_label'=>$row['label'],
+					'active'=>$row['cls'] === 'active' || ($key === 'files' && !empty($is_file)), 'blank'=>!empty($row['blank'])];
+			}elseif($row['href'] !== ''){
+				$mobile_extra[] = $row;
+			}
 		}
 		if(!empty($is_file)){
 			$left[] = ['has_class'=>true, 'cls'=>checkIfActive('file'), 'href'=>'', 'icon'=>'fa-file', 'label'=>'文件查看'];
@@ -84,6 +103,22 @@ return [
 			'userlogin' => !empty($conf['userlogin']),
 			'login_cls' => checkIfActive('login'),
 		];
+		if(!empty($cfg['show_mine'])){
+			$mine_active = (!empty($islogin2) ? $data['mine_user_cls'] : $data['mine_guest_cls']) === 'active';
+			if($mine_active)foreach($mobile_main as &$item)$item['active'] = false;
+			unset($item);
+			$mobile_main[] = ['key'=>'mine', 'is_mine'=>true, 'label'=>$cfg['mobile_mine_text'], 'full_label'=>$cfg['mobile_mine_text'],
+				'href'=>!empty($islogin2) ? './user.php?tab=overview' : './?m=mine',
+				'active'=>$mine_active];
+		}
+		$more_active = $data['userlogin'] && empty($islogin2) && $data['login_cls'] === 'active';
+		foreach($mobile_extra as $item)if($item['cls'] === 'active')$more_active = true;
+		$data['mobile_main'] = $mobile_main;
+		$data['mobile_extra'] = $mobile_extra;
+		$data['mobile_more_active'] = $more_active;
+		$data['mobile_has_more'] = count($mobile_extra) > 0 || !empty($cfg['show_mine']) || $data['userlogin'];
+		$data['mobile_columns'] = count($mobile_main) + ($data['mobile_has_more'] ? 1 : 0);
+		$data['mobile_visible'] = $data['mobile_columns'] > 0;
 		if(!empty($islogin2)){
 			//有头像就盖在登录方式图标上；图标的盒子不动，所以各外观的导航排版都不受影响
 			$face = user_avatar_url($userrow);

@@ -1,0 +1,118 @@
+/* Membership presentation only. Quotas, values and form handlers remain original. */
+body.admin-theme-folio .folio-levels-enhanced [hidden]{display:none!important}
+body.admin-theme-folio .folio-levels-enhanced>[data-folio-settings-sections]{display:none!important}
+body.admin-theme-folio .folio-levels-enhanced:not(.folio-levels-editing) .folio-settings-savebar{display:none!important}
+body.admin-theme-folio .folio-levels-enhanced .folio-levels-library.panel{margin:0;border:0;background:transparent;box-shadow:none}
+body.admin-theme-folio .folio-levels-enhanced .folio-levels-old-heading{display:none!important}
+body.admin-theme-folio .folio-levels-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 20px;padding:12px 14px;border:1px solid var(--admin-line);border-radius:10px;background:var(--admin-surface)}
+body.admin-theme-folio .folio-levels-filters{display:flex;flex:none;gap:3px;padding:3px;border-radius:7px;background:#f4f6fa}
+body.admin-theme-folio .folio-levels-filter{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 10px;border:0;border-radius:5px;background:transparent;color:var(--admin-muted);font:inherit;font-size:12px;line-height:20px;cursor:pointer;white-space:nowrap}
+body.admin-theme-folio .folio-levels-filter small{font-size:11px;font-variant-numeric:tabular-nums;opacity:.75}
+body.admin-theme-folio .folio-levels-filter[aria-pressed=true]{color:var(--admin-primary);background:#fff;box-shadow:0 1px 4px #16274b0b;font-weight:600}
+body.admin-theme-folio .folio-levels-search{display:flex;align-items:center;flex:1 1 170px;gap:8px;min-width:150px;max-width:320px;margin:0;color:var(--admin-muted)}
+body.admin-theme-folio .folio-levels-search input{width:100%;min-width:0;height:38px;padding:8px 10px;border:1px solid var(--admin-line);border-radius:7px;background:var(--admin-surface);color:var(--admin-text);font:inherit;font-size:12px;font-weight:400;line-height:20px}
+body.admin-theme-folio .folio-levels-search>i{display:none}
+body.admin-theme-folio .folio-levels-toolbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+body.admin-theme-folio .folio-levels-toolbar-actions form{display:block;margin:0!important;float:none!important}
+body.admin-theme-folio .folio-levels-toolbar-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;min-height:38px;margin:0;padding:8px 12px;border-radius:7px;font-size:12px;line-height:20px;white-space:nowrap}
+body.admin-theme-folio .folio-levels-toolbar-actions form .btn{border-color:var(--admin-line);background:#fff;color:var(--admin-muted)}
+body.admin-theme-folio .folio-levels-result{flex:none;margin:0;color:var(--admin-muted);font-size:11px;font-variant-numeric:tabular-nums}
+body.admin-theme-folio .folio-levels-group{min-width:0;margin:0 0 22px}
+body.admin-theme-folio .folio-levels-group-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+body.admin-theme-folio .folio-levels-group-heading h2{display:flex;align-items:center;gap:8px;margin:0;color:var(--admin-text);font-size:14px;font-weight:650;line-height:1.6}
+body.admin-theme-folio .folio-levels-group-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:5px;background:#e9edf5;color:var(--admin-muted);font-size:11px;font-weight:500}
+body.admin-theme-folio .folio-levels-group-heading p{margin:0;color:var(--admin-muted);font-size:12px;line-height:1.6}
+body.admin-theme-folio .folio-levels-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;min-width:0}
+body.admin-theme-folio .folio-level-card{display:flex;flex-direction:column;gap:16px;min-width:0;padding:16px;border:1px solid var(--admin-line);border-radius:11px;background:var(--admin-surface)}
+body.admin-theme-folio .folio-level-card.level-row-active{border-color:var(--admin-primary);box-shadow:0 0 0 1px var(--admin-primary)}
+body.admin-theme-folio .folio-level-card-heading{display:flex;align-items:flex-start;gap:10px;min-width:0}
+body.admin-theme-folio .folio-level-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:38px;border-radius:8px;background:#eef2ff;color:var(--admin-primary);font-size:18px}
+body.admin-theme-folio .folio-level-identity{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;flex:1;min-width:0}
+body.admin-theme-folio .folio-level-identity h3{margin:0;max-width:100%;color:var(--admin-text);font-size:15px;font-weight:650;line-height:1.5;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-level-builtin{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;background:#f0f2f6;color:var(--admin-muted);font-size:10px;font-weight:500;line-height:20px}
+body.admin-theme-folio .folio-level-identity p{flex-basis:100%;min-width:0;margin:0;color:var(--admin-muted);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-level-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 10px;min-width:0;margin:0;padding:13px 0;border-top:1px solid var(--admin-line);border-bottom:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-level-metrics>div{min-width:0}
+body.admin-theme-folio .folio-level-metrics dt{margin:0 0 5px;color:var(--admin-muted);font-size:11px;font-weight:400;line-height:1.5}
+body.admin-theme-folio .folio-level-metrics dd{margin:0;color:var(--admin-text);font-size:12px;font-weight:550;line-height:1.65;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-level-permissions{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+body.admin-theme-folio .folio-level-permissions li{display:inline-flex;align-items:center;gap:5px;min-height:25px;padding:3px 7px;border:1px solid #e9edf3;border-radius:5px;background:#fafbfd;color:#8793a5;font-size:11px;line-height:17px}
+body.admin-theme-folio .folio-level-permissions li.is-enabled{border-color:#dae8fa;background:#f0f6ff;color:#426a9b}
+body.admin-theme-folio .folio-level-permissions i{font-size:10px}
+body.admin-theme-folio .folio-level-card-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:13px;border-top:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-level-counts{display:flex;flex-wrap:wrap;gap:5px 10px;min-width:0;color:var(--admin-muted);font-size:11px;line-height:1.6}
+body.admin-theme-folio .folio-level-counts>span{display:inline-flex;align-items:center;gap:4px}
+body.admin-theme-folio .folio-level-counts strong{color:var(--admin-text);font-weight:600}
+body.admin-theme-folio .folio-level-card-actions,body.admin-theme-folio .folio-level-card-actions .folio-services-row-actions{display:flex;align-items:center;gap:5px;flex:none;margin:0;padding:0}
+body.admin-theme-folio .folio-level-card-actions form{display:block!important;margin:0!important}
+body.admin-theme-folio .folio-level-card-actions .btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:0;padding:6px 8px;border:0;border-radius:6px;background:#edf1ff;color:var(--admin-primary);font-size:11px;line-height:20px;white-space:nowrap}
+body.admin-theme-folio .folio-level-card-actions .btn-primary{color:var(--admin-primary)!important}
+body.admin-theme-folio .folio-level-card-actions .btn-primary:hover{background:#e1e8ff}
+body.admin-theme-folio .folio-level-card-actions .btn-danger{width:32px;padding:6px;background:transparent;color:var(--admin-muted)}
+body.admin-theme-folio .folio-level-card-actions .btn-danger:hover{background:#fff0f0;color:var(--admin-red)}
+body.admin-theme-folio .folio-level-admin-benefits{display:flex;align-items:flex-start;flex-direction:column;gap:10px;flex:1;min-width:0;padding:17px 14px;border:1px solid #e0e8fa;border-radius:8px;background:#f5f8ff;color:var(--admin-text)}
+body.admin-theme-folio .folio-level-admin-benefits>i{font-size:22px;color:var(--admin-primary)}
+body.admin-theme-folio .folio-level-admin-benefits strong{font-size:14px;font-weight:600}
+body.admin-theme-folio .folio-level-admin-benefits p{margin:0;color:var(--admin-muted);font-size:12px;line-height:1.8}
+body.admin-theme-folio .folio-levels-library>.panel-footer{padding:14px 16px;border:1px solid var(--admin-line);border-radius:9px;background:#f5f7fb;color:var(--admin-muted);font-size:12px;line-height:1.8}
+body.admin-theme-folio .folio-levels-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:60px 20px;border:1px dashed var(--admin-line);border-radius:10px;color:var(--admin-muted)}
+body.admin-theme-folio .folio-levels-empty>i{font-size:26px}
+body.admin-theme-folio .folio-levels-empty strong{font-size:14px;font-weight:500}
+body.admin-theme-folio .folio-levels-enhanced .folio-levels-editor.panel{overflow:visible;margin:0;border:1px solid var(--admin-line);border-radius:11px}
+body.admin-theme-folio .folio-levels-enhanced .folio-level-editor-heading{position:sticky;top:76px;z-index:1020;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:10px 16px;border-bottom:1px solid var(--admin-line);border-radius:11px 11px 0 0;background:#fff}
+body.admin-theme-folio .folio-levels-enhanced .folio-level-back{display:inline-flex!important;align-items:center;justify-content:center;flex:none;min-height:36px;margin:0;padding:7px 10px;border:1px solid var(--admin-line);border-radius:6px;background:#fff;color:var(--admin-muted);font-size:12px;line-height:20px}
+body.admin-theme-folio .folio-level-editor-nav{display:flex;align-items:center;gap:4px;max-width:100%;overflow:auto}
+body.admin-theme-folio .folio-level-editor-nav a{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:36px;padding:7px 10px;border-radius:6px;color:var(--admin-muted);font-size:12px;line-height:20px;white-space:nowrap;text-decoration:none}
+body.admin-theme-folio .folio-level-editor-nav a[aria-current=location]{background:#eef2ff;color:var(--admin-primary)}
+body.admin-theme-folio .folio-levels-enhanced .folio-levels-editor>.panel-body{padding:18px}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .folio-settings-fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;margin:0 0 22px;padding:16px;border:1px solid var(--admin-line);border-radius:9px;min-width:0;scroll-margin-top:150px}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .folio-settings-fieldset>h3{grid-column:1/-1;margin:0 0 2px;color:var(--admin-text);font-size:14px;line-height:1.6;font-weight:650}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .form-group{display:block;min-width:0;width:auto;margin:0;padding:0}
+body.admin-theme-folio .folio-levels-enhanced #levelForm label{display:block;margin:0 0 7px;color:var(--admin-muted);font-size:12px;font-weight:500;line-height:1.6}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .form-control{display:block;width:100%!important;min-width:0;max-width:100%;height:40px;min-height:40px;padding:9px 11px;border:1px solid var(--admin-line);border-radius:7px;background:#fff;color:var(--admin-text);font-size:13px;line-height:20px;box-shadow:none}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .form-control[hidden]{display:none!important}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .form-control[readonly]{background:#f4f6fa;color:var(--admin-muted)}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .hint{display:block;min-height:0;margin:6px 0 0;color:var(--admin-muted);font-size:12px;line-height:1.7}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .level-inline{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;margin:0}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .level-inline::before,body.admin-theme-folio .folio-levels-enhanced #levelForm .level-inline::after{display:none;content:none}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .level-inline>div{float:none;width:auto;min-width:0;padding:0}
+body.admin-theme-folio .folio-level-rules{grid-column:1/-1;min-width:0;margin:0;padding:9px 12px;border:1px solid var(--admin-line);border-radius:7px;background:#f7f9fc;font-size:12px}
+body.admin-theme-folio .folio-level-rules summary{min-height:24px;color:var(--admin-muted);line-height:24px;cursor:pointer}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .folio-level-rules .folio-services-field-note{margin-top:10px;padding:0;background:transparent;border:0}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .level-flags{grid-column:1/-1}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .level-flags>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .level-flags>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .checkbox-inline{display:flex;align-items:center;gap:9px;min-width:0;min-height:44px;margin:0;padding:11px 12px;border:1px solid var(--admin-line);border-radius:7px;background:#fff;color:var(--admin-muted);font-size:12px;cursor:pointer}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .checkbox-inline:has(input:checked){border-color:#b9c8f3;background:#f2f5ff;color:var(--admin-primary)}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .checkbox-inline input{position:static;flex:none;margin:0;accent-color:var(--admin-primary)}
+body.admin-theme-folio .folio-levels-enhanced #levelForm .level-actions{margin:0;padding:0;border:0}
+body.admin-theme-folio .folio-levels-enhanced #levelEditing{display:none!important}
+body.admin-theme-folio .folio-levels-enhanced :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--admin-primary);outline-offset:3px}
+@media(max-width:1399px){body.admin-theme-folio .folio-levels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){body.admin-theme-folio .folio-levels-enhanced #levelForm .folio-settings-fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+ body.admin-theme-folio .folio-levels-toolbar{gap:10px;padding:10px}
+ body.admin-theme-folio .folio-levels-filters{width:100%;justify-content:space-between}
+ body.admin-theme-folio .folio-levels-filter{flex:1;min-height:44px;padding:10px 8px;font-size:12px}
+ body.admin-theme-folio .folio-levels-search{max-width:none;flex-basis:100%}
+ body.admin-theme-folio .folio-levels-search input{height:44px;font-size:16px}
+ body.admin-theme-folio .folio-levels-toolbar-actions{width:100%;margin:0;justify-content:space-between}
+ body.admin-theme-folio .folio-levels-toolbar-actions .btn{min-height:44px;height:44px;padding:11px 12px}
+ body.admin-theme-folio .folio-levels-result{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+ body.admin-theme-folio .folio-levels-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ body.admin-theme-folio .folio-levels-group-heading{align-items:flex-start;flex-direction:column;gap:3px}
+ body.admin-theme-folio .folio-levels-group-heading p{font-size:11px}
+ body.admin-theme-folio .folio-level-card{padding:14px;gap:14px}
+ body.admin-theme-folio .folio-level-card-actions .btn{min-height:44px;padding:11px 10px}
+ body.admin-theme-folio .folio-level-card-actions .btn-danger{width:44px}
+ body.admin-theme-folio .folio-levels-enhanced .folio-level-editor-heading{top:64px;padding:8px 10px;gap:6px}
+ body.admin-theme-folio .folio-levels-enhanced .folio-level-back{min-height:44px;padding:11px 10px}
+ body.admin-theme-folio .folio-level-editor-nav{flex-basis:100%;justify-content:space-between}
+ body.admin-theme-folio .folio-level-editor-nav a{min-height:44px;padding:11px 7px;font-size:12px}
+ body.admin-theme-folio .folio-levels-enhanced .folio-levels-editor>.panel-body{padding:14px}
+ body.admin-theme-folio .folio-levels-enhanced #levelForm .folio-settings-fieldset{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px;margin-bottom:20px;scroll-margin-top:190px}
+ body.admin-theme-folio .folio-levels-enhanced #levelForm .form-control{height:44px;min-height:44px;padding:10px;font-size:16px;line-height:22px}
+ body.admin-theme-folio .folio-levels-enhanced #levelForm .level-flags>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.admin-theme-folio .folio-levels-enhanced #levelForm .checkbox-inline{padding:10px;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){body.admin-theme-folio .folio-levels-enhanced :is(.btn,.folio-levels-filter,.checkbox-inline){transition:background-color .15s,border-color .15s,color .15s}}

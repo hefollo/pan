@@ -118,6 +118,7 @@ function theme_manifest_normalize(array $data, $dirname, $source, $dir){
 		'styles' => $list('styles'),
 		'scripts' => $list('scripts'),
 		'admin_styles' => $list('admin_styles'),
+		'admin_scripts' => $list('admin_scripts'),
 		'preview' => (isset($data['preview']) && is_string($data['preview']) && theme_asset_path_valid($data['preview'])) ? $data['preview'] : '',
 		'legacy' => !empty($data['legacy']) && $source === 'builtin',
 		'sort' => isset($data['sort']) ? intval($data['sort']) : 1000,
@@ -152,7 +153,7 @@ function theme_settings_schema_normalize($raw){
 		//html：原样输出的一段标记（只有管理员能改）；lines：多行文本，每行一条，卡片自己按 | 拆字段
 		//menu：导航菜单项列表（JSON），只有导航栏卡片用，编辑器里是可拖动的列表（DEC-20261026-001）
 		//code：一段代码（HTML / CSS / JS，lang 指定），编辑器里是带高亮的代码框；原样交给卡片，只有管理员能改
-		if(!in_array($f['type'], ['text', 'textarea', 'html', 'lines', 'number', 'switch', 'select', 'color', 'image', 'menu', 'code'], true))continue;
+		if(!in_array($f['type'], ['text', 'textarea', 'html', 'lines', 'links', 'number', 'switch', 'select', 'color', 'image', 'menu', 'code'], true))continue;
 		$item = [
 			'key' => $f['key'],
 			'type' => $f['type'],
@@ -326,6 +327,9 @@ function theme_setting_clean(array $f, $v){
 			return array_key_exists($v, $f['options']) ? $v : (string)key($f['options']);
 		case 'menu':
 			return nav_menu_clean($v);
+		case 'links':
+			$json = json_encode(theme_links_items($v), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+			return is_string($json) ? $json : '[]';
 		case 'image':
 			$v = is_string($v) ? trim($v) : '';
 			//图片地址只收站内相对路径或 http(s)，挡掉 javascript:、data: 之类带别的协议头的
@@ -632,6 +636,12 @@ function block_render_node($node, array &$ctx){
 	//主题自带的卡片没有 PHP 拆不了多行配置：lines 类型的配置项另外给一份拆好的 lines.<键>，每行按 | 分成 c1～c6
 	if(!empty($def['theme_block'])){
 		foreach($def['schema'] as $f){
+			if($f['type'] === 'links'){
+				$items = array_values(array_filter(theme_links_items($cfg[$f['key']]), function($item){ return empty($item['hidden']); }));
+				$data['link_lists'][$f['key']] = $items;
+				$data['has_link_lists'][$f['key']] = count($items) > 0;
+				continue;
+			}
 			if($f['type'] !== 'lines')continue;
 			$rows = [];
 			foreach(preg_split('/\r?\n/', (string)$cfg[$f['key']]) as $line){
@@ -675,6 +685,8 @@ function block_render_nodes(array $nodes, array &$ctx){
  * 链接、图标、类名、提示占位这类不是给人看的字段不加；含 {占位} 的不加（显示出来的是替换后的样子，改了会丢占位）；空值不加。
  */
 function layout_inline_edit_mark(array $cfg, array $def, $nid){
+	// 面板编号是内容查找键，不能注入展示文字的定位符，否则后台预览整块内容消失。
+	if(isset($def['id']) && $def['id'] === 'admin.panel')return $cfg;
 	foreach($def['schema'] as $f){
 		if($f['type'] !== 'text' || preg_match('/link|href|url|placeholder|icon|cls|class|style|dom_id/', $f['key']))continue;
 		$v = isset($cfg[$f['key']]) ? $cfg[$f['key']] : '';
@@ -1047,6 +1059,80 @@ function theme_text_html($text, array $vars = [], $br = false){
 		$html = strtr($html, $map);
 	}
 	return $html;
+}
+
+/* 结构化快捷链接：与导航使用同样的协议限制，保留顺序和隐藏状态，最多12项。 */
+function theme_links_items($value){
+	if(is_string($value)){
+		if(strlen($value) > 20000)return [];
+		$value = json_decode($value, true);
+	}
+	if(!is_array($value))return [];
+	$items = [];
+	foreach(array_slice($value, 0, 12) as $row){
+		if(!is_array($row))continue;
+		$label = isset($row['label']) && is_scalar($row['label']) ? trim((string)$row['label']) : '';
+		$href = isset($row['href']) && is_scalar($row['href']) ? trim((string)$row['href']) : '';
+		if($label === '' || $href === '' || strlen($href) > 500 || preg_match('/[\x00-\x20\x7f]/', $href) || strpos($href, '\\') !== false || strpos($href, '//') === 0 || !preg_match('#^(https?://[^\s"\'<>]+|(?![A-Za-z][A-Za-z0-9+.\-]*:)[^\s"\'<>]+)$#', $href))continue;
+		$icon = isset($row['icon']) && is_string($row['icon']) ? $row['icon'] : '';
+		$description = isset($row['description']) && is_scalar($row['description']) ? (string)$row['description'] : '';
+		$item = ['label'=>mb_substr($label, 0, 64, 'UTF-8'), 'href'=>$href,
+			'icon'=>preg_match('/^fa-[a-z0-9\-]{1,30}$/', $icon) ? $icon : 'fa-link',
+			'description'=>mb_substr(trim($description), 0, 160, 'UTF-8')];
+		if(!empty($row['hidden']))$item['hidden'] = 1;
+		if(!empty($row['blank']))$item['blank'] = 1;
+		$items[] = $item;
+	}
+	return $items;
+}
+
+/* 总览内直接配置快捷管理，保持其它卡片、样式及未发布草稿的边界。 */
+function layout_admin_shortcuts_save($items_json, $base){
+	global $DB;
+	if(!theme_get('folio') || !theme_db_ready())return '请先启用可用的 Folio 主题并完成数据库升级';
+	if(strlen($items_json) > 20000 || strlen($base) > 20000)return '快捷卡片内容太大';
+	$input = json_decode($items_json, true);
+	if(substr(ltrim($items_json), 0, 1) !== '[' || !is_array($input) || array_values($input) !== $input || count($input) > 12)return '请选择不超过12张管理卡片';
+	$items = theme_links_items($input);
+	if(count($items) !== count($input))return '卡片名称或链接无效，请检查后重试';
+	$row = theme_db_row('SELECT draft,published FROM pre_layout WHERE theme=:t AND page=:p LIMIT 1', [':t'=>'folio', ':p'=>'admin/index']);
+	if($row && $row['draft'] !== null && $row['draft'] !== '')return '总览有未发布的布局草稿，请先到「页面布局」发布或丢弃草稿，再自定义快捷管理';
+	$nodes = $row && $row['published'] !== null && $row['published'] !== '' ? json_decode($row['published'], true) : layout_default('admin/index', 'folio');
+	if(!is_array($nodes))return '总览布局不可用，请到「页面布局」检查';
+	$registry = block_registry('admin', 'folio');
+	$default = '';
+	foreach($registry['theme.admin_shortcuts']['schema'] ?? [] as $field){
+		if($field['key'] === 'items')$default = $field['default'];
+	}
+	$found = 0; $conflict = false;
+	$walk = function(&$list) use (&$walk, &$found, &$conflict, $base, $default, $items){
+		foreach($list as &$node){
+			if(isset($node['block']) && $node['block'] === 'theme.admin_shortcuts'){
+				$found++;
+				$current = isset($node['config']['items']) ? (string)$node['config']['items'] : $default;
+				if($current !== $base)$conflict = true;
+				$node['config']['items'] = json_encode($items, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+			}
+			if(!empty($node['children']))$walk($node['children']);
+		}
+	};
+	$walk($nodes);
+	if($found !== 1)return '请在「页面布局」保留一张常用管理入口卡片后，再自定义';
+	if($conflict)return '快捷管理已在其它页面修改，请取消后重新打开再试';
+	$json = json_encode($nodes, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+	if($json === false)return '快捷卡片无法保存';
+	// 比较原发布内容并检查草稿，防止保存期间发生的并发编辑被覆盖。
+	if($row){
+		$ok = $DB->query("UPDATE pre_layout SET published=:j, updated_at=NOW() WHERE theme='folio' AND page='admin/index' AND BINARY published <=> BINARY :old AND (draft IS NULL OR draft='')", [':j'=>$json, ':old'=>$row['published']]);
+	}else{
+		$ok = $DB->query("INSERT IGNORE INTO pre_layout (theme,page,draft,published,updated_at) VALUES ('folio','admin/index',NULL,:j,NOW())", [':j'=>$json]);
+	}
+	if($ok === false)return '保存失败，请稍后重试';
+	if($ok->rowCount() === 0){
+		$latest = theme_db_row("SELECT draft,published FROM pre_layout WHERE theme='folio' AND page='admin/index' LIMIT 1", []);
+		if(!$latest || $latest['published'] !== $json || !empty($latest['draft']))return '总览布局已被修改，请取消后重新打开再试';
+	}
+	return true;
 }
 
 /* lines 类型的配置拆成行，每行再按 | 拆成 $fields 个字段；空行跳过 */

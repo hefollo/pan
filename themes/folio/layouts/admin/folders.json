@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    {
+      "id": "folio-folders-container",
+      "block": "core.box",
+      "config": { "class": "container-fluid folio-folders-container" },
+      "children": [
+        {
+          "id": "folio-folders-workspace",
+          "block": "core.box",
+          "config": { "class": "admin-page-wide admin-folder-browser folio-admin-folders", "tag": "main" },
+          "children": [
+            { "id": "folio-folders-intro", "block": "theme.admin_folders" },
+            { "id": "heading", "block": "admin.panel", "config": { "panel": "heading" } },
+            { "id": "folio-folders-browser", "block": "core.box", "config": { "class": "folio-folder-browser" }, "children": [
+              { "id": "browser", "block": "admin.panel", "config": { "panel": "browser" } }
+            ] }
+          ]
+        }
+      ]
+    }
+  ]
+}

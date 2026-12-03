@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "folio-mail-container",
+      "block": "core.box",
+      "config": { "class": "container", "tag": "div" },
+      "children": [
+        {
+          "id": "folio-mail-workspace",
+          "block": "core.box",
+          "config": { "class": "admin-page-wide folio-admin-mail", "tag": "main" },
+          "children": [
+            { "id": "folio-mail-intro", "block": "theme.admin_mail" },
+            {
+              "id": "folio-mail-statistics",
+              "block": "core.box",
+              "config": { "class": "folio-mail-statistics", "tag": "section" },
+              "children": [{ "id": "stats", "block": "admin.panel", "config": { "panel": "stats" } }]
+            },
+            {
+              "id": "folio-mail-records",
+              "block": "core.box",
+              "config": { "class": "folio-mail-records", "tag": "section" },
+              "children": [{ "id": "records", "block": "admin.panel", "config": { "panel": "records" } }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

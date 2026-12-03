@@ -1,0 +1,142 @@
+/* Storage-specific layout on top of the shared settings framework. */
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-type-panel>.panel-heading+.panel-body{padding-bottom:0}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-type-panel>.panel-heading+.panel-body>.btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--admin-primary);border-color:var(--admin-line)}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-ext-search{margin:0 0 16px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-ext-search .form-control{max-width:none;height:44px;font-size:13px;background:var(--admin-soft)}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-catalog{max-height:460px;overflow-y:auto;overscroll-behavior:contain;padding:2px 8px 4px 2px;scrollbar-gutter:stable}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card{min-width:0;margin:0;padding:16px;border:1px solid var(--admin-line);border-radius:9px;background:#fff;box-shadow:none}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card.active{border-color:var(--admin-primary);box-shadow:inset 0 0 0 1px var(--admin-primary);background:#f5f7ff}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card:focus-within{outline:3px solid var(--admin-primary);outline-offset:2px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card-head{gap:8px;flex-wrap:wrap;min-height:24px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card-head b{min-width:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card-head>i{font-size:16px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-badge{padding:2px 6px;border-radius:5px;background:#edf7f1;color:#286243;font-size:10px;font-weight:500;line-height:18px;white-space:nowrap}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card-desc{min-height:0;margin:8px 0 0;font-size:11px;line-height:1.8;color:var(--admin-muted);overflow-wrap:anywhere}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card-tags{gap:4px;margin-top:auto;padding-top:12px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card-tags i{padding:2px 6px;border-radius:4px;font-size:10px;line-height:16px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-card-tags i.stor-hold{background:#fff5e4;color:#8b611c;font-weight:500}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-group-title{margin:20px 0 12px;font-size:13px;line-height:1.7}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-group-title small{font-size:10px;color:var(--admin-muted)}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-submit{display:flex;align-items:flex-start;gap:20px;margin-top:20px;padding-top:18px;border-top:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-warn{min-width:0;flex:1;font-size:11px;line-height:1.9;color:#856020;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-submit .btn{min-width:130px;flex-shrink:0}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-config-body .form-horizontal,body.admin-theme-folio .folio-storage-settings-adapter #transfer_panel .form-horizontal{max-width:none}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px;padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset>h3,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset>h3{grid-column:1/-1;margin:0;font-size:13px;color:var(--admin-text)}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset>.folio-settings-field-grid,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset>.folio-settings-field-grid{display:contents}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset .form-group,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset .form-group{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset .form-group>label,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset .form-group>label{flex:auto;width:100%;padding:0;font-size:12px;line-height:1.7}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset .form-group>div[class*=col-],body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset .form-group>div[class*=col-]{flex:auto;width:100%;min-width:0;float:none;padding:0}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset .form-control,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset .form-control{max-width:none;min-height:44px;font-size:13px}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-wide-field,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-wide-field{grid-column:1/-1}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-form-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-form-btns .btn{margin:0;min-height:44px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-test-result{flex:0 0 100%;font-size:12px;line-height:1.8}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-test-result:empty{display:none}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-notes{margin:18px 0 0;padding:0;border:1px solid var(--admin-line);border-radius:8px;background:var(--admin-soft)}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-notes>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:12px 14px;color:var(--admin-muted);font-size:12px;line-height:20px;list-style:none;cursor:pointer}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-notes>summary:after{content:"+";margin-left:auto;font-size:17px}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-notes[open]>summary:after{content:"−"}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-notes>summary::-webkit-details-marker{display:none}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-notes .alert{margin:0;padding:12px 14px;border:0;border-top:1px solid var(--admin-line);border-radius:0;background:transparent;color:var(--admin-muted);font-size:11px;line-height:1.9}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-oauth{gap:16px;padding:16px;border:1px solid var(--admin-line);border-radius:9px;background:var(--admin-soft)}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-oauth-status{min-width:0;flex:1 1 260px;font-size:12px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-oauth-info{font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-oauth-btns{display:flex;gap:8px;flex-wrap:wrap}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-pool-scroll{max-height:420px;max-width:100%;overflow:auto;border:1px solid var(--admin-line);border-radius:8px;overscroll-behavior:contain}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table{min-width:580px;margin:0;font-size:12px}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table>thead>tr>th{padding:12px 14px;font-size:11px;background:var(--admin-soft)}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table>tbody>tr>td{padding:12px 14px;vertical-align:middle;line-height:1.8}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table .pool-on{width:18px;height:18px;accent-color:var(--admin-primary);cursor:pointer}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table .pool-on:disabled{cursor:default}
+body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-pool-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;margin:0;cursor:pointer}
+body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table .pool-tier{max-width:none;width:100%;min-height:44px;font-size:12px}
+body.admin-theme-folio .folio-storage-settings-adapter #pool_rows{align-items:stretch;flex-direction:column;gap:10px}
+body.admin-theme-folio .folio-storage-settings-adapter #pool_rows>label{width:100%;flex:auto;padding:0;font-size:12px}
+body.admin-theme-folio .folio-storage-settings-adapter #pool_rows>div[class*=col-]{width:100%;flex:auto}
+body.admin-theme-folio .folio-storage-settings-adapter .download-speed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.admin-theme-folio .folio-storage-settings-adapter .download-speed-item{padding:14px;border:1px solid var(--admin-line);border-radius:8px;background:var(--admin-soft)}
+body.admin-theme-folio .folio-storage-settings-adapter .download-speed-item>label{font-size:12px;font-weight:500}
+body.admin-theme-folio .folio-storage-settings-adapter .download-speed-control{display:flex;max-width:100%;min-width:0}
+body.admin-theme-folio .folio-storage-settings-adapter .download-speed-control input{min-width:0;flex:1;width:1%;border-radius:7px 0 0 7px}
+body.admin-theme-folio .folio-storage-settings-adapter .download-speed-control select{width:88px;min-width:88px;flex:0 0 88px;border-radius:0 7px 7px 0;border-left:0}
+body.admin-theme-folio .folio-storage-settings-adapter #row_speed{grid-column:1/-1}
+body.admin-theme-folio .folio-storage-settings-adapter #row_domain{grid-column:1/-1}
+body.admin-theme-folio .folio-storage-settings-adapter #row_domain .row{display:flex;margin:0;gap:0;min-width:0}
+body.admin-theme-folio .folio-storage-settings-adapter #row_domain .row>div{float:none;min-width:0;padding:0!important}
+body.admin-theme-folio .folio-storage-settings-adapter #row_domain .row>div:first-child{width:110px;flex:0 0 110px}
+body.admin-theme-folio .folio-storage-settings-adapter #row_domain .row>div:last-child{width:auto;flex:1}
+body.admin-theme-folio .folio-storage-settings-adapter #row_domain select{border-radius:7px 0 0 7px}
+body.admin-theme-folio .folio-storage-settings-adapter #row_domain input{border-radius:0 7px 7px 0;border-left:0}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-layout-spacer{display:none}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instances-panel>.panel-body{display:flex;flex-direction:column;gap:20px}
+/* 弹性纵排中的清浮动伪元素会在内容首尾各制造一个空白间距。 */
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instances-panel>.panel-body:before,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instances-panel>.panel-body:after{display:none;content:none}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instances-panel>.panel-body>p{margin:0;color:var(--admin-muted);font-size:12px;line-height:1.8}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-list{border:1px solid var(--admin-line);border-radius:10px;overflow:hidden;min-width:0}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-list-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;background:#fff}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-list-heading h3{margin:0;font-size:14px;line-height:1.6;font-weight:600;color:var(--admin-text)}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-list .table-responsive{border:0;margin:0}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table{min-width:790px;table-layout:fixed;width:100%;margin:0}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table th{padding:12px 14px;font-size:11px;background:var(--admin-soft);white-space:normal}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table td{padding:14px;font-size:12px;line-height:1.8;vertical-align:middle;overflow-wrap:anywhere;white-space:normal}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table th:nth-child(1){width:20%}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table th:nth-child(2){width:15%}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table th:nth-child(3){width:15%}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table th:nth-child(4){width:15%}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table th:nth-child(5){width:35%}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-row-actions form{display:inline-block!important;margin:3px 4px 3px 0}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-row-actions>.btn{margin:3px 4px 3px 0}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table .btn{min-height:44px;padding:10px;font-size:11px;line-height:22px}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-empty td{padding:36px 20px;text-align:center;color:var(--admin-muted);font-size:12px;line-height:1.8}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-editor{padding:22px;border:1px solid var(--admin-line);border-radius:10px;background:#fff;min-width:0}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-editor>h4{margin:0 0 18px;color:var(--admin-text);font-size:15px;font-weight:600;line-height:1.6}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-type{padding:0 0 20px;margin-bottom:20px;border-bottom:1px solid var(--admin-line)}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-type>label{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:500}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-type select{flex:1;max-width:450px;width:auto;min-width:0;min-height:44px}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-final{margin:0!important;padding-top:0!important}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-final>div{margin-left:0!important;padding:0!important}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-final label{display:flex;align-items:flex-start;gap:10px;min-height:44px;font-size:12px;font-weight:500;line-height:1.8}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-final input[type=checkbox]{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;accent-color:var(--admin-primary)}
+body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-final .btn-primary{margin-top:18px}
+body.admin-theme-folio .folio-storage-settings-adapter summary:focus-visible{outline:3px solid var(--admin-primary);outline-offset:3px}
+@media(max-width:1100px){body.admin-theme-folio .folio-storage-settings-adapter .stor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.admin-theme-folio .folio-storage-settings-adapter .stor-submit{flex-direction:column;gap:14px}body.admin-theme-folio .folio-storage-settings-adapter .stor-submit .btn{align-self:flex-start}}
+@media(max-width:767px){
+ body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-catalog{max-height:420px;padding-right:5px}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-card{padding:14px}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-ext-search .form-control{font-size:16px}
+ body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset{grid-template-columns:minmax(0,1fr);gap:18px}
+ body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-wide-field,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-wide-field{grid-column:auto}
+ body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-fieldset .form-control,body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-fieldset .form-control{font-size:16px}
+ body.admin-theme-folio .folio-storage-settings-adapter .download-speed-grid{grid-template-columns:minmax(0,1fr)}
+ body.admin-theme-folio .folio-storage-settings-adapter .folio-storage-pool-scroll{max-height:480px;overflow-x:hidden}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table{display:block;min-width:0;width:100%}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table tbody{display:block}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table tbody tr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px 8px;padding:14px;border-bottom:1px solid var(--admin-line)}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table tbody td{display:block;padding:0;border:0;min-width:0;width:auto;background:transparent}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table tbody td:first-child{grid-column:1;grid-row:1;align-self:center}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table tbody td:nth-child(2){grid-column:2;grid-row:1}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table tbody td:nth-child(3){grid-column:2;grid-row:2}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table tbody td:nth-child(3):before{content:attr(data-folio-storage-column);display:block;margin-bottom:7px;font-size:11px;color:var(--admin-muted)}
+ body.admin-theme-folio .folio-storage-settings-adapter .stor-pool-table .pool-tier{font-size:16px}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instances-panel>.panel-body{gap:16px}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-list-heading{padding:16px}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table{display:block;min-width:0;width:100%}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table tbody{display:block}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding:16px;border-bottom:1px solid var(--admin-line)}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table tbody td{display:block;min-width:0;width:auto;padding:0;border:0;font-size:12px;white-space:normal}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table tbody td:before{content:attr(data-folio-instance-column);display:block;margin:0 0 5px;font-size:11px;color:var(--admin-muted)}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table tbody td:first-child{grid-column:1/-1;font-weight:600;font-size:14px}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table tbody td:first-child:before{display:none}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table tbody td:last-child{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--admin-line)}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-table tbody td:last-child:before{display:none}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-empty td{grid-column:1/-1}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-editor{padding:16px}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-type>label{align-items:stretch;flex-direction:column;gap:8px}
+ body.admin-theme-folio .folio-storage-instances-adapter .folio-storage-instance-type select{width:100%;max-width:none;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){body.admin-theme-folio .folio-storage-settings-adapter *,body.admin-theme-folio .folio-storage-instances-adapter *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

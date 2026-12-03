@@ -1,0 +1,6 @@
+<section class="uc-section folio-type-section">
+  {{#cfg.title}}<h2 class="folio-overview-title"><i class="fa fa-pie-chart" aria-hidden="true"></i>{{cfg.title}}</h2>{{/cfg.title}}
+  <div class="folio-type-cards">
+    {{#groups}}<article class="folio-type-card folio-type-{{key}}"><span class="folio-type-icon" aria-hidden="true"></span><div class="folio-type-heading"><h3>{{label}}</h3><strong>{{num}}</strong></div><div class="folio-type-track" aria-hidden="true"><span style="width:{{pct}}%"></span></div></article>{{/groups}}
+  </div>
+</section>

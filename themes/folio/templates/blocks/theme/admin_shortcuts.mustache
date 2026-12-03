@@ -1,0 +1,7 @@
+<section class="folio-overview-shortcuts" aria-labelledby="folio-overview-shortcut-title">
+  <header><p class="folio-overview-eyebrow">WORKSPACE</p><h2 id="folio-overview-shortcut-title">{{cfg.title}}</h2><p>{{cfg.text}}</p><button type="button" class="folio-shortcuts-customize" data-folio-shortcuts-customize><i class="fa fa-sliders" aria-hidden="true"></i> 自定义</button></header>
+  <nav aria-label="常用管理入口">
+    {{#link_lists.items}}<a href="{{href}}"{{#blank}} target="_blank" rel="noopener noreferrer"{{/blank}}><span class="folio-overview-shortcut-icon"><i class="fa {{icon}}" aria-hidden="true"></i></span><span><strong>{{label}}</strong>{{#description}}<small>{{description}}</small>{{/description}}</span><i class="fa fa-angle-right" aria-hidden="true"></i></a>{{/link_lists.items}}
+  </nav>
+  <footer><i class="fa fa-shield" aria-hidden="true"></i><span>按需配置规则，让分享保持有序。</span></footer>
+</section>

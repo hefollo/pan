@@ -1,0 +1,39 @@
+<section class="folio-users-intro" data-folio-users-labels
+  data-close-label="{{cfg.close_label}}"
+  data-search-mode="{{cfg.search_mode}}" data-keyword="{{cfg.keyword}}" data-status="{{cfg.status}}"
+  data-search-placeholder="{{cfg.search_placeholder}}" data-total="{{cfg.total}}" data-loading="{{cfg.loading}}" data-expired="{{cfg.expired}}"
+  data-normal="{{cfg.normal}}" data-blocked="{{cfg.blocked}}" data-identity="{{cfg.identity}}"
+  data-last-login="{{cfg.last_login}}" data-unnamed="{{cfg.unnamed}}"
+  data-quota-details="{{cfg.quota_details}}" data-adjustments="{{cfg.adjustments}}" data-addons="{{cfg.addons}}"
+  data-usage="{{cfg.usage}}" data-none-adjustments="{{cfg.none_adjustments}}" data-none-addons="{{cfg.none_addons}}"
+  data-upload-size="{{cfg.upload_size}}" data-upload-limit="{{cfg.upload_limit}}" data-down-speed="{{cfg.down_speed}}"
+  data-personal-space="{{cfg.personal_space}}" data-expires="{{cfg.expires}}" data-permanent="{{cfg.permanent}}"
+  data-follow-level-expiry="{{cfg.follow_level_expiry}}" data-unlimited="{{cfg.unlimited}}"
+  data-per-day="{{cfg.per_day}}" data-bonus="{{cfg.bonus}}" data-online-edit="{{cfg.online_edit}}"
+  data-share-pack="{{cfg.share_pack}}" data-upload-pack="{{cfg.upload_pack}}" data-space-pack="{{cfg.space_pack}}"
+  data-storage-usage="{{cfg.storage_usage}}" data-share-usage="{{cfg.share_usage}}" data-upload-usage="{{cfg.upload_usage}}"
+  data-edit-label="{{cfg.edit_label}}" data-more="{{cfg.more}}" data-empty-title="{{cfg.empty_title}}"
+  data-empty-text="{{cfg.empty_text}}" data-error-summary="{{cfg.error_summary}}"
+  data-level-column="{{cfg.level_column}}" data-quota-column="{{cfg.quota_column}}" data-actions-column="{{cfg.actions_column}}">
+  <header class="folio-users-page-heading">
+    <h1>{{cfg.title}}</h1>
+    <div class="folio-users-header-actions">
+      <a class="folio-users-level-link" href="./level.php"><i class="fa fa-id-card-o" aria-hidden="true"></i>{{cfg.levels_link_label}}</a>
+      <details class="folio-users-permission-guide">
+        <summary title="{{cfg.guide_title}}"><i class="fa fa-info-circle" aria-hidden="true"></i><span class="sr-only">{{cfg.guide_title}}</span></summary>
+        <div class="folio-users-guide-body">
+          <section><strong>{{cfg.guide_level_title}}</strong><p>{{cfg.guide_level_text}}</p></section>
+          <section><strong>{{cfg.adjustments}}</strong><p>{{cfg.guide_adjustment_text}}</p></section>
+          <section><strong>{{cfg.addons}}</strong><p>{{cfg.guide_addon_text}}</p></section>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="folio-users-results-heading" data-folio-users-results-heading>
+    <p data-folio-users-result-count role="status" aria-live="polite">{{cfg.loading}}</p>
+    <button type="button" class="folio-users-detail-toggle" data-folio-user-fields aria-pressed="false">{{cfg.fields_label}}</button>
+  </div>
+  <div class="folio-users-load-error" data-folio-users-error role="alert" hidden>
+    <span>{{cfg.error_text}}</span><button type="button" data-folio-users-retry>{{cfg.retry}}</button>
+  </div>
+</section>

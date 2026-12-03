@@ -1,0 +1,88 @@
+{
+  "nodes": [
+    {
+      "id": "folio-settings-container",
+      "block": "core.box",
+      "config": {
+        "class": "container-fluid folio-settings-container"
+      },
+      "children": [
+        {
+          "id": "folio-settings-workspace",
+          "block": "core.box",
+          "config": {
+            "class": "admin-page-wide folio-settings-workspace folio-settings-storage stor-page",
+            "tag": "main"
+          },
+          "children": [
+            {
+              "id": "folio-settings-intro",
+              "block": "theme.admin_settings",
+              "config": {
+                "page_key": "storage",
+                "title": "存储设置",
+                "description": "选择上传存储，配置驱动参数与传输策略。"
+              }
+            },
+            {
+              "id": "folio-basic-labels",
+              "block": "theme.admin_settings_basic_labels"
+            },
+            {
+              "id": "folio-storage-labels",
+              "block": "theme.admin_settings_storage_labels"
+            },
+            {
+              "id": "folio-services-labels",
+              "block": "theme.admin_settings_services_labels"
+            },
+            {
+              "id": "folio-settings-body",
+              "block": "core.box",
+              "config": {
+                "class": "folio-settings-body"
+              },
+              "children": [
+                {
+                  "id": "onedrive_msg",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "onedrive_msg"
+                  }
+                },
+                {
+                  "id": "type",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "type"
+                  }
+                },
+                {
+                  "id": "multi",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "multi"
+                  }
+                },
+                {
+                  "id": "config",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "config"
+                  }
+                },
+                {
+                  "id": "transfer",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "transfer"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -33,6 +33,7 @@ return [
 			'used' => intval($d['used']),
 			'remaining' => intval($d['remaining']),
 			'folder_id' => intval($d['folder_id']),
+			'folders_json' => json_encode(['enabled'=>can_use_folders(), 'depthMax'=>FOLDER_DEPTH_MAX, 'countMax'=>FOLDER_COUNT_MAX]),
 			//存储下拉的默认选中项必须在这儿给出：v-model 首次渲染会把 select 刷成未选中，那时再读就是 null
 			'storage_json' => json_encode($d['storage_options'] ? $d['storage_options'][0]['key'] : ''),
 			'show_default' => upload_show_default() ? 'true' : 'false',

@@ -1,0 +1,9 @@
+{{#available}}
+<div class="folio-usage is-{{state}}">
+  <dl class="folio-usage-numbers">{{#show_used}}<div><dt>{{cfg.used_label}}</dt><dd>{{used}}</dd></div>{{/show_used}}<div><dt>{{cfg.quota_label}}</dt><dd>{{#finite}}{{quota}}{{/finite}}{{^finite}}{{cfg.unlimited_label}}{{/finite}}</dd></div></dl>
+  {{#finite}}<div class="folio-usage-footer"><div class="folio-usage-track" role="progressbar" aria-label="{{cfg.used_label}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{width}}" aria-valuetext="{{used}} / {{quota}}"><span style="width:{{width}}%"></span></div><span class="folio-usage-percent">{{percent}}%</span></div>{{/finite}}
+  {{^finite}}<p class="folio-usage-unlimited"><i class="fa fa-check" aria-hidden="true"></i>{{cfg.unlimited_label}}</p>{{/finite}}
+  {{#pack}}<p class="folio-quota-pack">{{cfg.pack_label}} · {{pack}}</p>{{/pack}}
+</div>
+{{/available}}
+{{^available}}<p class="folio-usage-unavailable">{{cfg.unavailable_label}}</p>{{/available}}

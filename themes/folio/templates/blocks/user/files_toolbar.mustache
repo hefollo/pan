@@ -1,0 +1,7 @@
+<form class="uc-toolbar folio-command-bar" method="get" action="./user.php">
+  <input type="hidden" name="tab" value="files">{{#ft}}<input type="hidden" name="ft" value="{{ft}}">{{/ft}}
+  <div class="folio-search-box"><i class="fa fa-search" aria-hidden="true"></i><label class="sr-only" for="folio-mine-search">搜索文件</label><input id="folio-mine-search" class="uc-search" type="search" name="kw" value="{{kw}}" placeholder="{{cfg.placeholder}}"><button type="submit" class="folio-search-submit" aria-label="搜索文件"><i class="fa fa-arrow-right" aria-hidden="true"></i></button></div>
+  {{#kw}}<a class="uc-btn" href="./user.php?tab=files">清除搜索</a>{{/kw}}
+  <button class="uc-btn" type="button" id="fdShareManage"><i class="fa fa-share-alt" aria-hidden="true"></i> 分享管理</button>
+  <a class="uc-btn uc-btn-primary" href="./upload.php{{#here}}?folder={{folder}}{{/here}}"><i class="fa fa-cloud-upload" aria-hidden="true"></i> {{#here}}上传到这里{{/here}}{{^here}}上传文件{{/here}}</a>
+</form>

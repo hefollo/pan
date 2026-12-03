@@ -1,0 +1,25 @@
+{{{space_meter_css_html}}}
+<section class="uc-section folio-entitlements">
+  {{#cfg.title}}<h2 class="folio-overview-title"><i class="fa fa-sliders" aria-hidden="true"></i>{{cfg.title}}</h2>{{/cfg.title}}
+  {{#space_claim_notice}}<p class="folio-quota-notice" role="alert">{{space_claim_notice}}</p>{{/space_claim_notice}}
+  <div class="folio-entitlement-top">
+    <article class="folio-member-card{{#member_expired}} is-expired{{/member_expired}}">
+      <div class="folio-member-top"><span class="folio-member-icon"><i class="fa fa-id-card-o" aria-hidden="true"></i></span><div><span>{{cfg.member_label}}</span><h3 class="folio-member-level">{{level_display_name}}</h3></div></div>
+      {{#cfg.show_expire}}<div class="folio-member-validity"><span>{{cfg.expire_label}}</span><strong><i class="fa {{#member_expired}}fa-clock-o{{/member_expired}}{{^member_expired}}fa-check-circle{{/member_expired}}" aria-hidden="true"></i>{{expire_text}}</strong></div>{{/cfg.show_expire}}
+      {{#cfg.show_edit}}{{#edit_text}}<div class="folio-member-edit"><span>{{cfg.edit_label}}</span><strong>{{edit_text}}</strong></div>{{/edit_text}}{{/cfg.show_edit}}
+      {{#cfg.show_buy}}{{#buy_text}}<a class="uc-btn folio-member-upgrade" href="./buy.php"><i class="fa fa-arrow-circle-up" aria-hidden="true"></i>{{buy_text}}<i class="fa fa-angle-right" aria-hidden="true"></i></a>{{/buy_text}}{{/cfg.show_buy}}
+    </article>
+    <article class="folio-upload-limits">
+      <h3><span class="folio-quota-icon"><i class="fa fa-cloud-upload" aria-hidden="true"></i></span>{{cfg.limits_label}}</h3>
+      <dl class="folio-limit-values">
+        <div><dt>{{cfg.daily_label}}</dt><dd>{{{limit_text_html}}}</dd>{{#bonus}}<small>{{cfg.bonus_label}} +{{bonus}} · {{bonus_expire_text}}</small>{{/bonus}}</div>
+        <div><dt>{{cfg.file_label}}</dt><dd>{{{size_text_html}}}</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="folio-quota-cards">
+    {{#cfg.show_space}}<article class="folio-quota-card folio-quota-space"><h3><span class="folio-quota-icon"><i class="fa fa-database" aria-hidden="true"></i></span>{{cfg.space_label}}</h3>{{#storage_usage}}{{>components/folio_usage}}{{/storage_usage}}{{#space_packs}}<p class="folio-quota-pack">{{cfg.packs_label}} · {{{text_html}}}</p>{{/space_packs}}</article>{{/cfg.show_space}}
+    {{#cfg.show_traffic}}<article class="folio-quota-card folio-quota-share"><h3><span class="folio-quota-icon"><i class="fa fa-exchange" aria-hidden="true"></i></span>{{cfg.traffic_label}}{{#cfg.monthly_label}}<span class="folio-quota-period">{{cfg.monthly_label}}</span>{{/cfg.monthly_label}}</h3>{{#traffic_usage}}{{>components/folio_usage}}{{/traffic_usage}}</article>{{/cfg.show_traffic}}
+    {{#cfg.show_upload}}<article class="folio-quota-card folio-quota-upload"><h3><span class="folio-quota-icon"><i class="fa fa-cloud-upload" aria-hidden="true"></i></span>{{cfg.upload_label}}{{#cfg.monthly_label}}<span class="folio-quota-period">{{cfg.monthly_label}}</span>{{/cfg.monthly_label}}</h3>{{#upload_usage}}{{>components/folio_usage}}{{/upload_usage}}</article>{{/cfg.show_upload}}
+  </div>
+</section>

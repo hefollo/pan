@@ -1,0 +1,14 @@
+<header class="folio-folder-intro" data-folio-folders-intro>
+  <div class="folio-folder-intro-copy">
+    {{#cfg.eyebrow}}<p class="folio-folder-eyebrow">{{cfg.eyebrow}}</p>{{/cfg.eyebrow}}
+    <h1 data-folio-folder-title>{{cfg.title}}</h1>
+    {{#cfg.text}}<p class="folio-folder-description">{{cfg.text}}</p>{{/cfg.text}}
+  </div>
+  <div class="folio-folder-intro-tools">
+    <span class="folio-folder-readonly"><i class="fa fa-eye" aria-hidden="true"></i> {{cfg.readonly_label}}</span>
+    <div class="folio-folder-views" role="group" aria-label="{{cfg.view_label}}" hidden>
+      <button type="button" data-folio-folder-view="grid" aria-pressed="true"><i class="fa fa-th-large" aria-hidden="true"></i><span>{{cfg.grid_label}}</span></button>
+      <button type="button" data-folio-folder-view="list" aria-pressed="false"><i class="fa fa-list" aria-hidden="true"></i><span>{{cfg.list_label}}</span></button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,40 @@
+<section class="folio-files-intro" data-folio-files-labels
+  data-search-mode="{{cfg.search_mode}}" data-keyword="{{cfg.keyword}}" data-owner="{{cfg.owner}}"
+  data-status="{{cfg.status}}" data-sort="{{cfg.sort}}" data-search-placeholder="{{cfg.search_placeholder}}"
+  data-total="{{cfg.total}}" data-selected="{{cfg.selected}}" data-loading="{{cfg.loading}}"
+  data-file-id="{{cfg.file_id}}" data-guest="{{cfg.guest}}" data-downloads="{{cfg.downloads}}"
+  data-uploaded="{{cfg.uploaded}}" data-last-download="{{cfg.last_download}}"
+  data-empty-title="{{cfg.empty_title}}" data-empty-text="{{cfg.empty_text}}"
+  data-filters="{{cfg.filters_label}}" data-refresh="{{cfg.refresh_label}}">
+  <header class="folio-files-page-heading">
+    <div><p class="folio-files-eyebrow">{{cfg.eyebrow}}</p><h1>{{cfg.title}}</h1><p class="folio-files-total" data-folio-files-result-count role="status" aria-live="polite">{{cfg.loading}}</p><p class="folio-files-description">{{cfg.text}}</p></div>
+    <a class="folio-files-folder-link" href="./folders.php"><i class="fa fa-folder-open-o" aria-hidden="true"></i>{{cfg.folders_label}}<i class="fa fa-angle-right" aria-hidden="true"></i></a>
+  </header>
+  <nav class="folio-files-status-nav" aria-label="{{cfg.status_nav}}">
+    <button type="button" class="is-active" data-folio-file-status="-1" aria-pressed="true"><i class="fa fa-files-o" aria-hidden="true"></i>{{cfg.all_files}}</button>
+    <button type="button" data-folio-file-status="0" aria-pressed="false"><span class="folio-files-status-dot is-normal" aria-hidden="true"></span>{{cfg.normal_files}}</button>
+    <button type="button" data-folio-file-status="2" aria-pressed="false"><span class="folio-files-status-dot is-pending" aria-hidden="true"></span>{{cfg.pending_files}}</button>
+    <button type="button" data-folio-file-status="1" aria-pressed="false"><span class="folio-files-status-dot is-blocked" aria-hidden="true"></span>{{cfg.blocked_files}}</button>
+  </nav>
+  <div class="folio-files-results-heading" data-folio-files-results-heading>
+    <div class="folio-files-list-context"><h2 class="sr-only">{{cfg.results_title}}</h2></div>
+    <div class="folio-files-view-controls">
+      <button type="button" class="folio-files-select-page" data-folio-file-select-page aria-label="{{cfg.select_page}}" disabled><i class="fa fa-check-square-o" aria-hidden="true"></i><span class="folio-files-select-long">{{cfg.select_page}}</span><span class="folio-files-select-short">{{cfg.select_short}}</span></button>
+      <button type="button" class="folio-files-detail-toggle" data-folio-file-fields aria-label="{{cfg.fields_label}}" title="{{cfg.fields_label}}" aria-pressed="false"><i class="fa fa-columns" aria-hidden="true"></i><span>{{cfg.fields_label}}</span></button>
+      <div class="folio-files-view-switch" role="group" aria-label="{{cfg.view_label}}">
+        <button type="button" data-folio-file-view="list" aria-label="{{cfg.list_label}}" title="{{cfg.list_label}}" aria-pressed="true"><i class="fa fa-list-ul" aria-hidden="true"></i></button>
+        <button type="button" data-folio-file-view="cards" aria-label="{{cfg.cards_label}}" title="{{cfg.cards_label}}" aria-pressed="false"><i class="fa fa-th-large" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="folio-files-bulk-bar" data-folio-files-bulk>
+    <span class="folio-files-selection"><i class="fa fa-check-square-o" aria-hidden="true"></i><span data-folio-files-selected role="status" aria-live="polite">{{cfg.selection_hint}}</span></span>
+    <div class="folio-files-bulk-actions">
+      <button type="button" data-folio-file-clear disabled>{{cfg.clear_selection}}</button>
+      <span class="folio-files-bulk-divider" aria-hidden="true"></span>
+      <button type="button" data-folio-file-bulk="1" disabled>{{cfg.block_label}}</button>
+      <button type="button" data-folio-file-bulk="2" disabled>{{cfg.unblock_label}}</button>
+      <button type="button" class="is-danger" data-folio-file-bulk="0" disabled><i class="fa fa-trash-o" aria-hidden="true"></i>{{cfg.delete_label}}</button>
+    </div>
+  </div>
+</section>

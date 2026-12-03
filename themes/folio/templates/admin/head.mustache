@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="renderer" content="webkit">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <title>{{{doc_title_html}}}</title>
+  {{{icon_html}}}  <link href="https://s4.zstatic.net/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://s4.zstatic.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
+  <link href="../assets/css/bootstrap-table.css?v=1" rel="stylesheet"/>
+    <link href="https://s4.zstatic.net/ajax/libs/layer/3.1.1/theme/default/layer.min.css" rel="stylesheet"/>
+  <link href="{{admin_css_url}}" rel="stylesheet"/>
+    {{{recolor_html}}}  {{{gradient_html}}}{{#theme_styles}}
+  <link href="{{url}}" rel="stylesheet"/>{{/theme_styles}}{{#settings_css_html}}
+  <style id="theme-settings">{{{settings_css_html}}}</style>{{/settings_css_html}}
+  <script src="https://s4.zstatic.net/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+  <script src="https://s4.zstatic.net/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="https://s4.zstatic.net/ajax/libs/layer/3.1.1/layer.min.js"></script>
+  <script>
+  // Folio uses theme settings; the legacy recolor picker has no Folio palette.
+  document.addEventListener('DOMContentLoaded', function(){
+    var lastPicker = null;
+    function syncFolioPicker(){
+      var picker = document.getElementById('tg-theme'), checked = document.querySelector('.appearance-card input[name="site_theme"]:checked');
+      if(!picker || !checked)return;
+      var own = checked.value === 'folio';
+      if(own && !picker.querySelector('option[value="folio"]')){var o=document.createElement('option');o.value='folio';o.textContent='Folio · 序页（主题设置）';picker.appendChild(o);}
+      if(own)picker.value='folio';
+      ['tg-reset','tg-toggle'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=own;});
+      if(own){var panel=document.getElementById('tg-panel');if(panel)panel.style.display='none';var state=document.getElementById('tg-state');if(state)state.textContent='使用下方主题设置';}
+      lastPicker=picker;
+    }
+    document.addEventListener('change',function(e){if(e.target.name==='site_theme' || e.target.id==='tg-theme')syncFolioPicker();});
+    new MutationObserver(function(){if(document.getElementById('tg-theme')!==lastPicker)syncFolioPicker();}).observe(document.body,{childList:true,subtree:true});
+    syncFolioPicker();
+    function syncFolioNavigation(){
+      var group=document.querySelector('.navbar-nav>li.active[data-folio-admin-group]');
+      if(!group)return;
+      document.querySelectorAll('[data-folio-admin-section]').forEach(function(link){
+        var active=link.dataset.folioAdminSection===group.dataset.folioAdminGroup;
+        link.classList.toggle('active',active);
+        if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+      });
+      var current=group.querySelector('.dropdown-menu>li.active>a') || group.querySelector('a[href]');
+      var label=document.querySelector('[data-folio-admin-title]');
+      if(label && current)label.textContent=current.textContent.trim();
+    }
+    // 主导航仍走原动态换页处理器，表单初始化、历史前进后退和子菜单保持一致。
+    document.addEventListener('click',function(e){
+      var nav=document.getElementById('navbar');
+      if(e.target.closest('#navbar a[href]') && nav && nav.classList.contains('collapsing') && window.jQuery){
+        // 快速点选时菜单可能还在展开，Bootstrap会忽略此时的hide；展开完成后补收起。
+        jQuery(nav).off('shown.bs.collapse.folioClose').one('shown.bs.collapse.folioClose',function(){jQuery(nav).collapse('hide');});
+      }
+      var link=e.target.closest('[data-folio-admin-section]');
+      if(!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+      var original=Array.from(document.querySelectorAll('.navbar-nav a[href]')).find(function(a){return a.href===link.href;});
+      if(original && window.jQuery){e.preventDefault();jQuery(original).trigger(jQuery.Event('click',{which:1}));}
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape' && window.jQuery)jQuery('#navbar').collapse('hide');});
+    var menu=document.querySelector('.navbar-nav');
+    if(menu)new MutationObserver(syncFolioNavigation).observe(menu,{attributes:true,attributeFilter:['class'],subtree:true});
+    syncFolioNavigation();
+  });
+  </script>
+{{#theme_scripts}}  <script src="{{url}}" defer></script>{{/theme_scripts}}
+  <!--[if lt IE 9]>
+    <script src="https://s4.zstatic.net/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <script src="https://s4.zstatic.net/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+  <![endif]-->
+</head>
+<body class="{{body_class}}">

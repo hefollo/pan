@@ -1,0 +1,2469 @@
+{
+  "id": "folio",
+  "name": "Folio · 序页",
+  "description": "网盘式文件工作区：双层导航、文件夹与文件网格、网格/列表切换、文件详情侧栏和独立上传工作区。",
+  "version": "2.17.0",
+  "author": "pan",
+  "engine": 1,
+  "group": "layout",
+  "flags": [
+    "layout"
+  ],
+  "styles": [
+    "assets/style.css",
+    "assets/overview.css",
+    "assets/mobile-nav.css",
+    "assets/density.css",
+    "assets/scrollbars.css",
+    "assets/sidebar.css",
+    "assets/context-sidebar.css"
+  ],
+  "admin_styles": [
+    "assets/admin.css",
+    "assets/admin-folders.css",
+    "assets/admin-replace.css",
+    "assets/admin-files.css",
+    "assets/admin-orders.css",
+    "assets/admin-mail.css",
+    "assets/admin-users.css",
+    "assets/admin-user-editor.css",
+    "assets/admin-settings.css",
+    "assets/admin-settings-basic.css",
+    "assets/admin-settings-services.css",
+    "assets/admin-settings-storage.css",
+    "assets/scrollbars.css",
+    "assets/sidebar.css",
+    "assets/admin-density.css",
+    "assets/admin-home-sidebar.css",
+    "assets/admin-shortcuts.css",
+    "assets/admin-levels.css",
+    "assets/admin-plans.css"
+  ],
+  "preview": "preview.svg",
+  "sort": 25,
+  "settings": [
+    {
+      "key": "primary",
+      "type": "color",
+      "label": "主色",
+      "default": "#3456D6",
+      "help": "按钮、当前导航和拖拽目标的颜色"
+    },
+    {
+      "key": "primary_dark",
+      "type": "color",
+      "label": "主色（深）",
+      "default": "#2743B3"
+    },
+    {
+      "key": "canvas",
+      "type": "color",
+      "label": "页面底色",
+      "default": "#F5F7FB"
+    },
+    {
+      "key": "radius",
+      "type": "number",
+      "label": "面板圆角",
+      "default": 14,
+      "unit": "px",
+      "min": 0,
+      "max": 24
+    },
+    {
+      "key": "workspace_label",
+      "type": "text",
+      "label": "侧栏说明",
+      "default": "你的云端文件空间"
+    },
+    {
+      "key": "navigation_label",
+      "type": "text",
+      "label": "导航分组标题",
+      "default": "工作空间"
+    },
+    {
+      "key": "account_label",
+      "type": "text",
+      "label": "账号分组标题",
+      "default": "我的空间"
+    },
+    {
+      "key": "sidebar_folders_label",
+      "type": "text",
+      "label": "侧栏目录标题",
+      "default": "当前目录的文件夹"
+    },
+    {
+      "key": "sidebar_details_label",
+      "type": "text",
+      "label": "侧栏权限展开文字",
+      "default": "权限明细"
+    },
+    {
+      "key": "sidebar_daily_label",
+      "type": "text",
+      "label": "侧栏每日上传文字",
+      "default": "每日上传"
+    },
+    {
+      "key": "sidebar_file_label",
+      "type": "text",
+      "label": "侧栏单文件文字",
+      "default": "单文件"
+    },
+    {
+      "key": "sidebar_traffic_label",
+      "type": "text",
+      "label": "侧栏分享流量文字",
+      "default": "分享流量"
+    },
+    {
+      "key": "sidebar_traffic_pack_label",
+      "type": "text",
+      "label": "侧栏分享流量包文字",
+      "default": "分享流量包"
+    },
+    {
+      "key": "sidebar_upload_label",
+      "type": "text",
+      "label": "侧栏上传流量文字",
+      "default": "上传流量"
+    },
+    {
+      "key": "sidebar_upload_pack_label",
+      "type": "text",
+      "label": "侧栏上传流量包文字",
+      "default": "上传流量包"
+    },
+    {
+      "key": "sidebar_bonus_label",
+      "type": "text",
+      "label": "侧栏加量包文字",
+      "default": "其中加量包"
+    },
+    {
+      "key": "sidebar_bonus_unit",
+      "type": "text",
+      "label": "侧栏加量包单位",
+      "default": "个/天"
+    },
+    {
+      "key": "sidebar_expire_label",
+      "type": "text",
+      "label": "侧栏到期文字",
+      "default": "到期时间"
+    },
+    {
+      "key": "sidebar_plan_label",
+      "type": "text",
+      "label": "侧栏会员等级文字",
+      "default": "会员等级"
+    },
+    {
+      "key": "sidebar_page_label",
+      "type": "text",
+      "label": "侧栏本页导航标题",
+      "default": "本页导航"
+    },
+    {
+      "key": "sidebar_browser_label",
+      "type": "text",
+      "label": "侧栏文件浏览入口",
+      "default": "浏览文件"
+    },
+    {
+      "key": "sidebar_search_label",
+      "type": "text",
+      "label": "侧栏文件搜索入口",
+      "default": "搜索文件"
+    },
+    {
+      "key": "sidebar_add_files_label",
+      "type": "text",
+      "label": "侧栏上传区域入口",
+      "default": "上传区域"
+    },
+    {
+      "key": "sidebar_options_label",
+      "type": "text",
+      "label": "侧栏上传选项入口",
+      "default": "上传选项"
+    },
+    {
+      "key": "sidebar_upload_tips_label",
+      "type": "text",
+      "label": "侧栏上传说明入口",
+      "default": "上传说明"
+    },
+    {
+      "key": "sidebar_sponsor_pay_label",
+      "type": "text",
+      "label": "侧栏赞助方式入口",
+      "default": "赞助方式"
+    },
+    {
+      "key": "sidebar_sponsor_list_label",
+      "type": "text",
+      "label": "侧栏赞助记录入口",
+      "default": "赞助记录"
+    },
+    {
+      "key": "sidebar_violation_list_label",
+      "type": "text",
+      "label": "侧栏违规公示入口",
+      "default": "公示记录"
+    },
+    {
+      "key": "sidebar_summary_label",
+      "type": "text",
+      "label": "侧栏列表摘要标题",
+      "default": "当前列表"
+    },
+    {
+      "key": "sidebar_steps_label",
+      "type": "text",
+      "label": "侧栏上传步骤标题",
+      "default": "操作流程"
+    },
+    {
+      "key": "admin_home_shortcuts_label",
+      "type": "text",
+      "label": "总览侧栏快捷管理标题",
+      "default": "快捷管理"
+    },
+    {
+      "key": "admin_home_sections_label",
+      "type": "text",
+      "label": "总览侧栏分区标题",
+      "default": "本页概览"
+    },
+    {
+      "key": "admin_home_metrics_label",
+      "type": "text",
+      "label": "总览侧栏指标入口",
+      "default": "关键指标"
+    },
+    {
+      "key": "account_tagline",
+      "type": "text",
+      "label": "个人空间说明",
+      "default": "文件、文件夹与分享，清晰地放在一起。"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "welcome",
+      "name": "序页欢迎区",
+      "scope": "front",
+      "pages": [
+        "index"
+      ],
+      "description": "首页的大标题与快捷入口，全部文字可编辑；不替代文件列表或上传操作。",
+      "schema": [
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "label": "标题上方说明",
+          "default": "FOLIO / 文件工作空间"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "标题",
+          "default": "收纳有序，分享自由。"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "说明",
+          "default": "让文件各得其所，让分享简单发生。\n上传、整理、预览与外链，在这里顺畅衔接。"
+        },
+        {
+          "key": "upload_label",
+          "type": "text",
+          "label": "上传入口文字",
+          "default": "上传文件"
+        },
+        {
+          "key": "upload_link",
+          "type": "text",
+          "label": "上传入口链接",
+          "default": "./upload.php"
+        },
+        {
+          "key": "library_label",
+          "type": "text",
+          "label": "文件入口文字",
+          "default": "打开我的文件"
+        },
+        {
+          "key": "library_link",
+          "type": "text",
+          "label": "文件入口链接",
+          "default": "./user.php?tab=files"
+        }
+      ]
+    },
+    {
+      "id": "section",
+      "name": "序页页面标题",
+      "scope": "front",
+      "pages": [
+        "upload",
+        "user"
+      ],
+      "schema": [
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "label": "标题上方说明",
+          "default": "WORKSPACE"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "标题",
+          "default": "文件空间"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "说明",
+          "default": "整理、查找和分享你的文件。"
+        }
+      ]
+    },
+    {
+      "id": "browser_tools",
+      "name": "网盘视图工具条",
+      "scope": "front",
+      "pages": [
+        "index",
+        "user"
+      ],
+      "schema": []
+    },
+    {
+      "id": "inspector",
+      "name": "网盘文件详情侧栏",
+      "scope": "front",
+      "pages": [
+        "index",
+        "user"
+      ],
+      "schema": []
+    },
+    {
+      "id": "transfer_intro",
+      "name": "文件传输工作区标题",
+      "scope": "front",
+      "pages": [
+        "upload"
+      ],
+      "schema": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "标题",
+          "default": "上传到云端，即刻分享。"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "说明",
+          "default": "把文件放进工作区。上传进度、访问设置和分享结果，都在这里。"
+        },
+        {
+          "key": "steps_label",
+          "type": "text",
+          "label": "上传流程名称",
+          "default": "上传流程"
+        },
+        {
+          "key": "step_options",
+          "type": "text",
+          "label": "设置步骤",
+          "default": "设置上传选项"
+        },
+        {
+          "key": "step_files",
+          "type": "text",
+          "label": "选择步骤",
+          "default": "拖入或选择文件"
+        },
+        {
+          "key": "step_links",
+          "type": "text",
+          "label": "分享步骤",
+          "default": "获取分享链接"
+        }
+      ]
+    },
+    {
+      "id": "admin_intro",
+      "name": "后台管理总览标题",
+      "scope": "admin",
+      "pages": [
+        "admin/index"
+      ],
+      "schema": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "标题",
+          "default": "管理总览"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "说明",
+          "default": "掌握文件动态，让每一份分享有序运行。"
+        }
+      ]
+    },
+    {
+      "id": "admin_shortcuts",
+      "name": "后台常用管理入口",
+      "scope": "admin",
+      "pages": [
+        "admin/index"
+      ],
+      "schema": [
+        {
+          "key": "items",
+          "type": "links",
+          "label": "快捷管理入口",
+          "help": "可新增、隐藏、删除或上下排序；修改会同步首页卡片和总览侧栏，最多12项。",
+          "default": "[{\"label\":\"整理文件\",\"href\":\"./file.php\",\"icon\":\"fa-folder-open-o\",\"description\":\"查看、审核与管理已上传文件\"},{\"label\":\"用户与权限\",\"href\":\"./user.php\",\"icon\":\"fa-users\",\"description\":\"管理账号、会员与空间额度\"},{\"label\":\"上传规则\",\"href\":\"./set.php?mod=file\",\"icon\":\"fa-cloud-upload\",\"description\":\"调整上传与文件访问设置\"},{\"label\":\"外观与布局\",\"href\":\"./set.php?mod=appearance\",\"icon\":\"fa-paint-brush\",\"description\":\"配置主题和页面工作区\"}]"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "标题",
+          "default": "常用管理"
+        },
+        {
+          "key": "text",
+          "type": "text",
+          "label": "说明",
+          "default": "从这里开始处理日常事务"
+        }
+      ]
+    },
+    {
+      "id": "admin_folders",
+      "name": "后台用户文件夹工作区",
+      "scope": "admin",
+      "pages": [
+        "admin/folders"
+      ],
+      "description": "只读目录浏览标题与文件夹卡片/列表视图工具，保留真实路径与分享状态。",
+      "schema": [
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "label": "标题上方说明",
+          "default": "目录浏览"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "页面标题",
+          "default": "用户文件夹"
+        },
+        {
+          "key": "text",
+          "type": "text",
+          "label": "页面说明",
+          "default": "逐层查看用户文件与分享状态，让每一份内容都有清晰的归属。"
+        },
+        {
+          "key": "readonly_label",
+          "type": "text",
+          "label": "只读标识",
+          "default": "只读浏览"
+        },
+        {
+          "key": "view_label",
+          "type": "text",
+          "label": "视图切换说明",
+          "default": "文件夹视图"
+        },
+        {
+          "key": "grid_label",
+          "type": "text",
+          "label": "卡片视图按钮",
+          "default": "卡片"
+        },
+        {
+          "key": "list_label",
+          "type": "text",
+          "label": "列表视图按钮",
+          "default": "列表"
+        }
+      ]
+    },
+    {
+      "id": "admin_replace",
+      "name": "覆盖记录复查工作台",
+      "scope": "admin",
+      "pages": [
+        "admin/replace"
+      ],
+      "description": "覆盖记录标题、复查状态切换与工作台文案；真实记录和操作继续由后台提供。",
+      "schema": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "页面标题",
+          "default": "覆盖记录"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "页面说明",
+          "default": "逐次查看文件变更，核对新旧内容与当前文件状态。"
+        },
+        {
+          "key": "notice",
+          "type": "textarea",
+          "label": "复查提示",
+          "default": "文件覆盖与在线编辑会保留对外链接。下方展示每次变更的历史快照，查看与预览打开的是当前文件。"
+        },
+        {
+          "key": "pending",
+          "type": "text",
+          "label": "待复查数量标题",
+          "default": "全站待复查"
+        },
+        {
+          "key": "all",
+          "type": "text",
+          "label": "全部状态",
+          "default": "全部记录"
+        },
+        {
+          "key": "unchecked",
+          "type": "text",
+          "label": "待复查状态",
+          "default": "待复查"
+        },
+        {
+          "key": "checked",
+          "type": "text",
+          "label": "已复查状态",
+          "default": "已复查"
+        },
+        {
+          "key": "search",
+          "type": "text",
+          "label": "搜索字段标题",
+          "default": "搜索记录"
+        },
+        {
+          "key": "search_placeholder",
+          "type": "text",
+          "label": "搜索输入提示",
+          "default": "文件名、IP 或 token"
+        },
+        {
+          "key": "state",
+          "type": "text",
+          "label": "复查筛选标题",
+          "default": "复查状态"
+        },
+        {
+          "key": "source",
+          "type": "text",
+          "label": "方式筛选标题",
+          "default": "变更方式"
+        },
+        {
+          "key": "bulk",
+          "type": "text",
+          "label": "全部复查按钮",
+          "default": "全部标记已复查"
+        },
+        {
+          "key": "records",
+          "type": "text",
+          "label": "列表标题",
+          "default": "变更记录"
+        },
+        {
+          "key": "total_prefix",
+          "type": "text",
+          "label": "结果数量前缀",
+          "default": "当前筛选 · 共 "
+        },
+        {
+          "key": "total_suffix",
+          "type": "text",
+          "label": "结果数量后缀",
+          "default": " 条"
+        },
+        {
+          "key": "record",
+          "type": "text",
+          "label": "单条记录标题",
+          "default": "变更"
+        },
+        {
+          "key": "before",
+          "type": "text",
+          "label": "变更前标题",
+          "default": "变更前"
+        },
+        {
+          "key": "after",
+          "type": "text",
+          "label": "变更后标题",
+          "default": "本次变更后"
+        },
+        {
+          "key": "snapshot_note",
+          "type": "text",
+          "label": "快照说明",
+          "default": "历史快照"
+        },
+        {
+          "key": "upload",
+          "type": "text",
+          "label": "覆盖方式",
+          "default": "覆盖上传"
+        },
+        {
+          "key": "edit",
+          "type": "text",
+          "label": "编辑方式",
+          "default": "在线编辑"
+        },
+        {
+          "key": "current",
+          "type": "text",
+          "label": "当前文件状态标题",
+          "default": "当前文件"
+        },
+        {
+          "key": "deleted",
+          "type": "text",
+          "label": "文件删除状态",
+          "default": "已删除"
+        },
+        {
+          "key": "normal",
+          "type": "text",
+          "label": "正常状态",
+          "default": "正常"
+        },
+        {
+          "key": "blocked",
+          "type": "text",
+          "label": "封禁状态",
+          "default": "已封禁"
+        },
+        {
+          "key": "pending_file",
+          "type": "text",
+          "label": "待审状态",
+          "default": "待审核"
+        },
+        {
+          "key": "guest",
+          "type": "text",
+          "label": "游客用户",
+          "default": "游客"
+        },
+        {
+          "key": "view",
+          "type": "text",
+          "label": "查看当前文件",
+          "default": "查看当前文件"
+        },
+        {
+          "key": "preview",
+          "type": "text",
+          "label": "预览当前内容",
+          "default": "预览当前内容"
+        },
+        {
+          "key": "check",
+          "type": "text",
+          "label": "复查按钮",
+          "default": "标记已复查"
+        },
+        {
+          "key": "uncheck",
+          "type": "text",
+          "label": "取消复查按钮",
+          "default": "改为待复查"
+        },
+        {
+          "key": "block",
+          "type": "text",
+          "label": "封禁按钮",
+          "default": "封禁当前文件"
+        },
+        {
+          "key": "unblock",
+          "type": "text",
+          "label": "解封按钮",
+          "default": "解封当前文件"
+        },
+        {
+          "key": "delete_file",
+          "type": "text",
+          "label": "删除文件按钮",
+          "default": "删除当前文件"
+        },
+        {
+          "key": "delete_log",
+          "type": "text",
+          "label": "删除记录按钮",
+          "default": "仅删除此记录"
+        },
+        {
+          "key": "unknown",
+          "type": "text",
+          "label": "未知格式",
+          "default": "未知"
+        },
+        {
+          "key": "empty_title",
+          "type": "text",
+          "label": "空列表标题",
+          "default": "没有符合条件的记录"
+        },
+        {
+          "key": "empty_text",
+          "type": "textarea",
+          "label": "空列表说明",
+          "default": "当前筛选下没有记录。可切换复查状态，或重置搜索条件。"
+        },
+        {
+          "key": "more",
+          "type": "text",
+          "label": "更多操作名称",
+          "default": "更多操作"
+        }
+      ]
+    },
+    {
+      "id": "admin_files",
+      "name": "Folio文件管理工作区",
+      "scope": "admin",
+      "pages": [
+        "admin/file"
+      ],
+      "description": "文件管理的标题、状态导航、视图和批量操作；复用原管理表格与权限。",
+      "schema": [
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "label": "标题上方说明",
+          "default": "文件工作空间 / 内容管理"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "标题",
+          "default": "文件管理"
+        },
+        {
+          "key": "text",
+          "type": "text",
+          "label": "说明",
+          "default": "管理文件、审核状态与访问权限"
+        },
+        {
+          "key": "folders_label",
+          "type": "text",
+          "label": "文件夹入口文字",
+          "default": "用户文件夹"
+        },
+        {
+          "key": "status_nav",
+          "type": "text",
+          "label": "状态导航名称",
+          "default": "按文件状态筛选"
+        },
+        {
+          "key": "all_files",
+          "type": "text",
+          "label": "全部文件标签",
+          "default": "全部文件"
+        },
+        {
+          "key": "normal_files",
+          "type": "text",
+          "label": "正常文件标签",
+          "default": "正常"
+        },
+        {
+          "key": "pending_files",
+          "type": "text",
+          "label": "待审核标签",
+          "default": "待审核"
+        },
+        {
+          "key": "blocked_files",
+          "type": "text",
+          "label": "已屏蔽标签",
+          "default": "已屏蔽"
+        },
+        {
+          "key": "results_title",
+          "type": "text",
+          "label": "结果区标题",
+          "default": "文件列表"
+        },
+        {
+          "key": "loading",
+          "type": "text",
+          "label": "加载提示",
+          "default": "正在读取文件…"
+        },
+        {
+          "key": "total",
+          "type": "text",
+          "label": "结果数量提示",
+          "default": "共 {n} 个文件"
+        },
+        {
+          "key": "fields_label",
+          "type": "text",
+          "label": "全部字段按钮",
+          "default": "完整字段"
+        },
+        {
+          "key": "view_label",
+          "type": "text",
+          "label": "视图切换名称",
+          "default": "文件展示方式"
+        },
+        {
+          "key": "list_label",
+          "type": "text",
+          "label": "列表视图名称",
+          "default": "列表视图"
+        },
+        {
+          "key": "cards_label",
+          "type": "text",
+          "label": "卡片视图名称",
+          "default": "卡片视图"
+        },
+        {
+          "key": "selection_hint",
+          "type": "text",
+          "label": "未选择提示",
+          "default": "勾选文件，进行批量管理"
+        },
+        {
+          "key": "selected",
+          "type": "text",
+          "label": "选中数量提示",
+          "default": "已选择 {n} 个文件"
+        },
+        {
+          "key": "clear_selection",
+          "type": "text",
+          "label": "取消选择按钮",
+          "default": "取消选择"
+        },
+        {
+          "key": "block_label",
+          "type": "text",
+          "label": "批量封禁按钮",
+          "default": "封禁"
+        },
+        {
+          "key": "unblock_label",
+          "type": "text",
+          "label": "批量解封按钮",
+          "default": "解封"
+        },
+        {
+          "key": "delete_label",
+          "type": "text",
+          "label": "批量删除按钮",
+          "default": "删除"
+        },
+        {
+          "key": "search_mode",
+          "type": "text",
+          "label": "搜索方式标签",
+          "default": "搜索方式"
+        },
+        {
+          "key": "keyword",
+          "type": "text",
+          "label": "关键词标签",
+          "default": "关键词"
+        },
+        {
+          "key": "owner",
+          "type": "text",
+          "label": "用户标签",
+          "default": "用户 ID"
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "label": "状态标签",
+          "default": "文件状态"
+        },
+        {
+          "key": "sort",
+          "type": "text",
+          "label": "排序标签",
+          "default": "排序方式"
+        },
+        {
+          "key": "search_placeholder",
+          "type": "text",
+          "label": "搜索框提示",
+          "default": "输入文件名、Hash、格式或 IP"
+        },
+        {
+          "key": "file_id",
+          "type": "text",
+          "label": "文件ID前缀",
+          "default": "ID"
+        },
+        {
+          "key": "guest",
+          "type": "text",
+          "label": "游客标签",
+          "default": "游客上传"
+        },
+        {
+          "key": "downloads",
+          "type": "text",
+          "label": "下载次数提示",
+          "default": "下载 {n} 次"
+        },
+        {
+          "key": "uploaded",
+          "type": "text",
+          "label": "上传时间标签",
+          "default": "上传时间"
+        },
+        {
+          "key": "last_download",
+          "type": "text",
+          "label": "最近下载标签",
+          "default": "最近下载"
+        },
+        {
+          "key": "empty_title",
+          "type": "text",
+          "label": "空结果标题",
+          "default": "没有找到匹配的文件"
+        },
+        {
+          "key": "empty_text",
+          "type": "text",
+          "label": "空结果说明",
+          "default": "试试其他关键词，或重置筛选查看全部文件。"
+        },
+        {
+          "key": "select_page",
+          "type": "text",
+          "label": "本页全选按钮",
+          "default": "选择本页"
+        },
+        {
+          "key": "filters_label",
+          "type": "text",
+          "label": "高级筛选按钮",
+          "default": "筛选"
+        },
+        {
+          "key": "refresh_label",
+          "type": "text",
+          "label": "刷新文件按钮",
+          "default": "刷新文件"
+        },
+        {
+          "key": "select_short",
+          "type": "text",
+          "label": "窄屏选择本页文字",
+          "default": "全选"
+        }
+      ]
+    },
+    {
+      "id": "admin_orders",
+      "name": "后台订单记录工作区",
+      "scope": "admin",
+      "pages": [
+        "admin/order"
+      ],
+      "description": "真实支付统计、状态导航与明确范围的本页搜索；权限详情逐步展开，原订单表单与确认保持。",
+      "schema": [
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "label": "标题上方说明",
+          "default": "交易管理"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "页面标题",
+          "default": "订单记录"
+        },
+        {
+          "key": "text",
+          "type": "text",
+          "label": "页面说明",
+          "default": "查看购买内容、支付进度与权限发放，按原流程处理每笔订单。"
+        },
+        {
+          "key": "paid_count",
+          "type": "text",
+          "label": "支付笔数标题",
+          "default": "成功支付订单"
+        },
+        {
+          "key": "paid_amount",
+          "type": "text",
+          "label": "金额统计标题",
+          "default": "累计已支付金额"
+        },
+        {
+          "key": "metrics_note",
+          "type": "text",
+          "label": "统计范围说明",
+          "default": "全部订单的成功支付统计，不随状态筛选与本页搜索变化。"
+        },
+        {
+          "key": "filter_label",
+          "type": "text",
+          "label": "状态导航说明",
+          "default": "按支付状态查看订单"
+        },
+        {
+          "key": "search_label",
+          "type": "text",
+          "label": "本页搜索标题",
+          "default": "搜索本页"
+        },
+        {
+          "key": "search_placeholder",
+          "type": "text",
+          "label": "本页搜索提示",
+          "default": "订单号、用户或购买内容"
+        },
+        {
+          "key": "search_help",
+          "type": "text",
+          "label": "搜索范围说明",
+          "default": "仅筛选当前页的订单；其他页面请使用下方分页。"
+        },
+        {
+          "key": "clear_label",
+          "type": "text",
+          "label": "清除搜索按钮",
+          "default": "清除"
+        },
+        {
+          "key": "records_title",
+          "type": "text",
+          "label": "列表标题",
+          "default": "交易明细"
+        },
+        {
+          "key": "page_count",
+          "type": "text",
+          "label": "本页结果说明",
+          "default": "本页显示 {n} / {total} 笔"
+        },
+        {
+          "key": "order_head",
+          "type": "text",
+          "label": "订单列标题",
+          "default": "订单与购买内容"
+        },
+        {
+          "key": "user_head",
+          "type": "text",
+          "label": "用户列标题",
+          "default": "购买用户"
+        },
+        {
+          "key": "amount_head",
+          "type": "text",
+          "label": "金额列标题",
+          "default": "金额 / 支付方式"
+        },
+        {
+          "key": "status_head",
+          "type": "text",
+          "label": "状态列标题",
+          "default": "支付状态"
+        },
+        {
+          "key": "time_head",
+          "type": "text",
+          "label": "时间列标题",
+          "default": "下单 / 支付时间"
+        },
+        {
+          "key": "actions_head",
+          "type": "text",
+          "label": "操作列标题",
+          "default": "操作"
+        },
+        {
+          "key": "grant_details",
+          "type": "text",
+          "label": "权限详情按钮",
+          "default": "查看权限内容"
+        },
+        {
+          "key": "channel_reference",
+          "type": "text",
+          "label": "渠道订单号说明",
+          "default": "渠道单号"
+        },
+        {
+          "key": "created_label",
+          "type": "text",
+          "label": "下单时间标签",
+          "default": "下单"
+        },
+        {
+          "key": "paid_label",
+          "type": "text",
+          "label": "支付时间标签",
+          "default": "支付"
+        },
+        {
+          "key": "empty_title",
+          "type": "text",
+          "label": "无订单标题",
+          "default": "当前范围暂无订单"
+        },
+        {
+          "key": "empty_text",
+          "type": "text",
+          "label": "无订单说明",
+          "default": "可以切换支付状态，查看其他范围的订单记录。"
+        },
+        {
+          "key": "no_match_title",
+          "type": "text",
+          "label": "本页无匹配标题",
+          "default": "本页没有匹配的订单"
+        },
+        {
+          "key": "no_match_text",
+          "type": "text",
+          "label": "本页无匹配说明",
+          "default": "请清除搜索或翻页查找；本页搜索不会查询全部订单。"
+        }
+      ]
+    },
+    {
+      "id": "admin_mail",
+      "name": "发信记录监控工作区",
+      "scope": "admin",
+      "pages": [
+        "admin/mail_log"
+      ],
+      "description": "发信记录标题、统计分组、搜索标签与状态说明；保留原服务端统计、筛选及清理确认。",
+      "schema": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "页面标题",
+          "default": "发信记录"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "页面说明",
+          "default": "追踪验证码邮件请求，查看发送结果、验证状态与异常来源。"
+        },
+        {
+          "key": "status_note",
+          "type": "textarea",
+          "label": "状态说明",
+          "default": "“已发送”表示发送接口执行成功，不代表邮件已投递；验证状态按原业务结果记录。"
+        },
+        {
+          "key": "settings_label",
+          "type": "text",
+          "label": "发信设置入口",
+          "default": "邮件发信设置"
+        },
+        {
+          "key": "settings_link",
+          "type": "text",
+          "label": "发信设置链接",
+          "default": "./set_mail.php"
+        },
+        {
+          "key": "group_requests",
+          "type": "text",
+          "label": "请求量分组",
+          "default": "请求量"
+        },
+        {
+          "key": "group_reach",
+          "type": "text",
+          "label": "覆盖范围分组",
+          "default": "覆盖范围"
+        },
+        {
+          "key": "group_outcome",
+          "type": "text",
+          "label": "结果分组",
+          "default": "验证与异常"
+        },
+        {
+          "key": "stats_help",
+          "type": "text",
+          "label": "统计说明展开入口",
+          "default": "如何理解这些统计"
+        },
+        {
+          "key": "records_title",
+          "type": "text",
+          "label": "记录列表标题",
+          "default": "邮件请求明细"
+        },
+        {
+          "key": "search_label",
+          "type": "text",
+          "label": "搜索字段标签",
+          "default": "搜索邮箱或来源地址"
+        },
+        {
+          "key": "status_label",
+          "type": "text",
+          "label": "状态导航标签",
+          "default": "邮件请求状态"
+        },
+        {
+          "key": "clear_label",
+          "type": "text",
+          "label": "清空搜索按钮",
+          "default": "清空搜索"
+        },
+        {
+          "key": "cleanup_note",
+          "type": "textarea",
+          "label": "清理范围说明",
+          "default": "清理所有 7 天前的记录，保留最近记录供排查；执行前仍需确认。"
+        },
+        {
+          "key": "empty_title",
+          "type": "text",
+          "label": "空列表标题",
+          "default": "没有符合条件的发信记录"
+        },
+        {
+          "key": "empty_text",
+          "type": "textarea",
+          "label": "空列表说明",
+          "default": "可切换状态或清空搜索，查看其他邮件请求。"
+        }
+      ]
+    },
+    {
+      "id": "admin_users",
+      "name": "Folio用户管理工作区",
+      "scope": "admin",
+      "pages": [
+        "admin/user"
+      ],
+      "description": "账号身份、状态筛选、配额说明和列表工具；复用原用户表格与操作。",
+      "schema": [
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "label": "标题上方说明",
+          "default": "账号工作空间 / 用户与权限"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "标题",
+          "default": "用户管理"
+        },
+        {
+          "key": "text",
+          "type": "text",
+          "label": "说明",
+          "default": "看清账号身份与权限，用清晰的等级和额度管理每一位用户。"
+        },
+        {
+          "key": "levels_link_label",
+          "type": "text",
+          "label": "会员等级入口",
+          "default": "会员等级设置"
+        },
+        {
+          "key": "status_nav",
+          "type": "text",
+          "label": "状态导航名称",
+          "default": "按账号状态筛选"
+        },
+        {
+          "key": "all_users",
+          "type": "text",
+          "label": "全部用户标签",
+          "default": "全部用户"
+        },
+        {
+          "key": "normal",
+          "type": "text",
+          "label": "正常状态文字",
+          "default": "正常"
+        },
+        {
+          "key": "blocked",
+          "type": "text",
+          "label": "封禁状态文字",
+          "default": "封禁"
+        },
+        {
+          "key": "guide_title",
+          "type": "text",
+          "label": "权限说明入口",
+          "default": "等级与额度如何生效"
+        },
+        {
+          "key": "guide_level_title",
+          "type": "text",
+          "label": "等级说明标题",
+          "default": "会员等级"
+        },
+        {
+          "key": "guide_level_text",
+          "type": "text",
+          "label": "等级说明",
+          "default": "基础权限按等级生效；等级到期后恢复普通用户，管理员等级不受限制。"
+        },
+        {
+          "key": "adjustments",
+          "type": "text",
+          "label": "个人调整标题",
+          "default": "单独调整"
+        },
+        {
+          "key": "guide_adjustment_text",
+          "type": "text",
+          "label": "个人调整说明",
+          "default": "只覆盖该用户的指定额度，沿用等级到期时间；留空或 -1 表示按等级。"
+        },
+        {
+          "key": "addons",
+          "type": "text",
+          "label": "附加包标题",
+          "default": "附加包"
+        },
+        {
+          "key": "guide_addon_text",
+          "type": "text",
+          "label": "附加包说明",
+          "default": "加量、在线编辑和空间包各自计时；分享与上传流量包永久有效。"
+        },
+        {
+          "key": "results_title",
+          "type": "text",
+          "label": "列表区标题",
+          "default": "账号列表"
+        },
+        {
+          "key": "loading",
+          "type": "text",
+          "label": "加载提示",
+          "default": "正在读取账号…"
+        },
+        {
+          "key": "total",
+          "type": "text",
+          "label": "结果数量提示",
+          "default": "共 {n} 位用户"
+        },
+        {
+          "key": "fields_label",
+          "type": "text",
+          "label": "完整字段按钮",
+          "default": "全部字段"
+        },
+        {
+          "key": "error_text",
+          "type": "text",
+          "label": "加载失败说明",
+          "default": "账号列表暂时无法读取，请重试。"
+        },
+        {
+          "key": "error_summary",
+          "type": "text",
+          "label": "加载失败数量提示",
+          "default": "暂时无法读取账号数量"
+        },
+        {
+          "key": "retry",
+          "type": "text",
+          "label": "重试按钮",
+          "default": "重新加载"
+        },
+        {
+          "key": "search_mode",
+          "type": "text",
+          "label": "搜索方式标签",
+          "default": "搜索方式"
+        },
+        {
+          "key": "keyword",
+          "type": "text",
+          "label": "关键词标签",
+          "default": "关键词"
+        },
+        {
+          "key": "status",
+          "type": "text",
+          "label": "状态标签",
+          "default": "账号状态"
+        },
+        {
+          "key": "search_placeholder",
+          "type": "text",
+          "label": "搜索框提示",
+          "default": "输入 UID、第三方账号 UID、昵称或 IP"
+        },
+        {
+          "key": "identity",
+          "type": "text",
+          "label": "账号身份列标题",
+          "default": "账号身份"
+        },
+        {
+          "key": "level_column",
+          "type": "text",
+          "label": "会员等级列标题",
+          "default": "会员等级"
+        },
+        {
+          "key": "quota_column",
+          "type": "text",
+          "label": "用量与配额列标题",
+          "default": "用量与配额"
+        },
+        {
+          "key": "actions_column",
+          "type": "text",
+          "label": "账号操作列标题",
+          "default": "账号操作"
+        },
+        {
+          "key": "last_login",
+          "type": "text",
+          "label": "最近登录前缀",
+          "default": "最近登录"
+        },
+        {
+          "key": "unnamed",
+          "type": "text",
+          "label": "空昵称提示",
+          "default": "未设置昵称"
+        },
+        {
+          "key": "quota_details",
+          "type": "text",
+          "label": "配额明细入口",
+          "default": "明细"
+        },
+        {
+          "key": "none_adjustments",
+          "type": "text",
+          "label": "无个人调整提示",
+          "default": "按会员等级执行"
+        },
+        {
+          "key": "none_addons",
+          "type": "text",
+          "label": "无附加包提示",
+          "default": "暂无附加包"
+        },
+        {
+          "key": "usage",
+          "type": "text",
+          "label": "实际用量标题",
+          "default": "当前用量"
+        },
+        {
+          "key": "upload_size",
+          "type": "text",
+          "label": "个人上传大小标签",
+          "default": "上传大小"
+        },
+        {
+          "key": "upload_limit",
+          "type": "text",
+          "label": "个人每日数量标签",
+          "default": "每日数量"
+        },
+        {
+          "key": "down_speed",
+          "type": "text",
+          "label": "个人下载限速标签",
+          "default": "下载限速"
+        },
+        {
+          "key": "personal_space",
+          "type": "text",
+          "label": "个人空间标签",
+          "default": "个人基础空间"
+        },
+        {
+          "key": "expires",
+          "type": "text",
+          "label": "到期文字",
+          "default": "到期"
+        },
+        {
+          "key": "permanent",
+          "type": "text",
+          "label": "永久文字",
+          "default": "永久"
+        },
+        {
+          "key": "expired",
+          "type": "text",
+          "label": "已过期标记",
+          "default": "（已过期）"
+        },
+        {
+          "key": "follow_level_expiry",
+          "type": "text",
+          "label": "个人调整到期说明",
+          "default": "沿用会员等级到期时间"
+        },
+        {
+          "key": "unlimited",
+          "type": "text",
+          "label": "不限制文字",
+          "default": "不限制"
+        },
+        {
+          "key": "per_day",
+          "type": "text",
+          "label": "每天单位",
+          "default": "个/天"
+        },
+        {
+          "key": "bonus",
+          "type": "text",
+          "label": "每日加量标签",
+          "default": "每日加量"
+        },
+        {
+          "key": "online_edit",
+          "type": "text",
+          "label": "在线编辑标签",
+          "default": "在线编辑"
+        },
+        {
+          "key": "share_pack",
+          "type": "text",
+          "label": "分享流量包标签",
+          "default": "分享流量包"
+        },
+        {
+          "key": "upload_pack",
+          "type": "text",
+          "label": "上传流量包标签",
+          "default": "上传流量包"
+        },
+        {
+          "key": "space_pack",
+          "type": "text",
+          "label": "空间包标签",
+          "default": "空间包"
+        },
+        {
+          "key": "storage_usage",
+          "type": "text",
+          "label": "存储用量标签",
+          "default": "存储空间"
+        },
+        {
+          "key": "share_usage",
+          "type": "text",
+          "label": "本月分享用量标签",
+          "default": "本月分享"
+        },
+        {
+          "key": "upload_usage",
+          "type": "text",
+          "label": "本月上传用量标签",
+          "default": "本月上传"
+        },
+        {
+          "key": "edit_label",
+          "type": "text",
+          "label": "编辑权限入口",
+          "default": "编辑"
+        },
+        {
+          "key": "more",
+          "type": "text",
+          "label": "更多操作入口",
+          "default": "更多"
+        },
+        {
+          "key": "empty_title",
+          "type": "text",
+          "label": "空结果标题",
+          "default": "没有找到匹配的账号"
+        },
+        {
+          "key": "empty_text",
+          "type": "text",
+          "label": "空结果说明",
+          "default": "更换关键词或重置筛选，查看其他用户。"
+        },
+        {
+          "key": "close_label",
+          "type": "text",
+          "label": "关闭明细按钮文字",
+          "default": "关闭"
+        }
+      ]
+    },
+    {
+      "id": "admin_user_editor",
+      "name": "用户信息编辑文案",
+      "scope": "admin",
+      "pages": [
+        "admin/user"
+      ],
+      "description": "用户编辑弹窗的分组、帮助和保存提示；独立于用户列表，遵守单卡60项上限。",
+      "schema": [
+        {
+          "key": "editor_main_title",
+          "type": "text",
+          "label": "用户编辑：会员与有效期",
+          "default": "会员与有效期"
+        },
+        {
+          "key": "editor_main_help",
+          "type": "text",
+          "label": "用户编辑：先选择会员等级，再设置有效期",
+          "default": "先选择会员等级，再设置有效期。有效天数优先；到期时间留空表示永久。"
+        },
+        {
+          "key": "editor_adjustment_title",
+          "type": "text",
+          "label": "用户编辑：个人额度",
+          "default": "个人额度"
+        },
+        {
+          "key": "editor_addon_title",
+          "type": "text",
+          "label": "用户编辑：附加包",
+          "default": "附加包"
+        },
+        {
+          "key": "editor_bonus_title",
+          "type": "text",
+          "label": "用户编辑：每日加量",
+          "default": "每日加量"
+        },
+        {
+          "key": "editor_online_title",
+          "type": "text",
+          "label": "用户编辑：在线编辑",
+          "default": "在线编辑"
+        },
+        {
+          "key": "editor_traffic_title",
+          "type": "text",
+          "label": "用户编辑：流量余额",
+          "default": "流量余额"
+        },
+        {
+          "key": "editor_help_title",
+          "type": "text",
+          "label": "用户编辑：权限规则说明",
+          "default": "权限规则说明"
+        },
+        {
+          "key": "editor_footer_note",
+          "type": "text",
+          "label": "用户编辑：更改仅在点击保存后生效",
+          "default": "更改仅在点击保存后生效。"
+        },
+        {
+          "key": "editor_days_help",
+          "type": "text",
+          "label": "用户编辑：按当前时间重新计算，优先于到期时间",
+          "default": "按当前时间重新计算，优先于到期时间。"
+        }
+      ]
+    },
+    {
+      "id": "admin_settings",
+      "name": "后台设置工作区标题",
+      "scope": "admin",
+      "pages": [
+        "admin/set-site",
+        "admin/set-file",
+        "admin/set-api",
+        "admin/set-user",
+        "admin/set-account",
+        "admin/set-iptype",
+        "admin/set-green",
+        "admin/set-appearance",
+        "admin/set_script",
+        "admin/set_stor",
+        "admin/storage_instances",
+        "admin/set_mail",
+        "admin/level",
+        "admin/set_pay",
+        "admin/set_violation",
+        "admin/set_sponsor",
+        "admin/update",
+        "admin/layout",
+        "admin/set"
+      ],
+      "schema": [
+        {
+          "key": "page_key",
+          "type": "select",
+          "label": "设置模块",
+          "default": "site",
+          "options": {
+            "site": "网站信息",
+            "file": "文件与上传",
+            "api": "上传 API",
+            "user": "登录与注册",
+            "account": "管理账号",
+            "iptype": "来源地址",
+            "green": "内容检测",
+            "appearance": "主题与外观",
+            "script": "广告与公告",
+            "storage": "存储设置",
+            "instances": "多存储实例",
+            "mail": "邮件与注册",
+            "levels": "会员等级",
+            "payment": "支付与套餐",
+            "violation": "违规公示",
+            "sponsor": "赞助名单",
+            "update": "程序更新",
+            "layout": "页面布局",
+            "settings": "系统设置"
+          }
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "页面标题",
+          "default": "系统设置"
+        },
+        {
+          "key": "description",
+          "type": "text",
+          "label": "页面说明",
+          "default": "按功能分区管理网站配置。"
+        },
+        {
+          "key": "nav_label",
+          "type": "text",
+          "label": "页内导航名称",
+          "default": "本页设置分区"
+        },
+        {
+          "key": "save_scope",
+          "type": "text",
+          "label": "悬浮保存范围名称",
+          "default": "保存范围"
+        },
+        {
+          "key": "save_hint",
+          "type": "text",
+          "label": "保存说明",
+          "default": "修改后可在此保存，无需返回页底。"
+        },
+        {
+          "key": "dirty_hint",
+          "type": "text",
+          "label": "修改后提示",
+          "default": "有未保存的修改，请保存对应范围。"
+        }
+      ]
+    },
+    {
+      "id": "admin_settings_basic_labels",
+      "name": "设置分组文案 basic",
+      "scope": "admin",
+      "pages": [
+        "admin/set-site",
+        "admin/set-file",
+        "admin/set-api",
+        "admin/set-user",
+        "admin/set-account",
+        "admin/set-iptype",
+        "admin/set-green",
+        "admin/set-appearance",
+        "admin/set_script",
+        "admin/set_stor",
+        "admin/storage_instances",
+        "admin/set_mail",
+        "admin/level",
+        "admin/set_pay",
+        "admin/set_violation",
+        "admin/set_sponsor",
+        "admin/update",
+        "admin/layout",
+        "admin/set"
+      ],
+      "schema": [
+        {
+          "key": "basic_brand",
+          "type": "text",
+          "label": "品牌与网站信息",
+          "default": "品牌与网站信息"
+        },
+        {
+          "key": "basic_public",
+          "type": "text",
+          "label": "公告与公示",
+          "default": "公告与公示"
+        },
+        {
+          "key": "basic_footer",
+          "type": "text",
+          "label": "页脚与运行信息",
+          "default": "页脚与运行信息"
+        },
+        {
+          "key": "basic_access",
+          "type": "text",
+          "label": "访问与文件发现",
+          "default": "访问与文件发现"
+        },
+        {
+          "key": "basic_types",
+          "type": "text",
+          "label": "文件识别与拦截",
+          "default": "文件识别与拦截"
+        },
+        {
+          "key": "basic_upload",
+          "type": "text",
+          "label": "上传与发布规则",
+          "default": "上传与发布规则"
+        },
+        {
+          "key": "basic_folders",
+          "type": "text",
+          "label": "文件夹与权限",
+          "default": "文件夹与权限"
+        },
+        {
+          "key": "basic_api",
+          "type": "text",
+          "label": "接口访问与密钥",
+          "default": "接口访问与密钥"
+        },
+        {
+          "key": "basic_login",
+          "type": "text",
+          "label": "登录渠道与接入",
+          "default": "登录渠道与接入"
+        },
+        {
+          "key": "basic_login_style",
+          "type": "text",
+          "label": "登录按钮外观",
+          "default": "登录按钮外观"
+        },
+        {
+          "key": "basic_account",
+          "type": "text",
+          "label": "管理员身份",
+          "default": "管理员身份"
+        },
+        {
+          "key": "basic_password",
+          "type": "text",
+          "label": "修改登录密码",
+          "default": "修改登录密码"
+        },
+        {
+          "key": "basic_ip",
+          "type": "text",
+          "label": "来源地址校验",
+          "default": "来源地址校验"
+        },
+        {
+          "key": "basic_ads_notice",
+          "type": "text",
+          "label": "公告与广告开关",
+          "default": "公告与广告开关"
+        },
+        {
+          "key": "basic_ads_display",
+          "type": "text",
+          "label": "广告图片与轮播",
+          "default": "广告图片与轮播"
+        },
+        {
+          "key": "basic_ads_items",
+          "type": "text",
+          "label": "广告位编辑",
+          "default": "广告位编辑"
+        },
+        {
+          "key": "basic_reward",
+          "type": "text",
+          "label": "文件页扫码区块",
+          "default": "文件页扫码区块"
+        }
+      ]
+    },
+    {
+      "id": "admin_settings_storage_labels",
+      "name": "设置分组文案 storage",
+      "scope": "admin",
+      "pages": [
+        "admin/set-site",
+        "admin/set-file",
+        "admin/set-api",
+        "admin/set-user",
+        "admin/set-account",
+        "admin/set-iptype",
+        "admin/set-green",
+        "admin/set-appearance",
+        "admin/set_script",
+        "admin/set_stor",
+        "admin/storage_instances",
+        "admin/set_mail",
+        "admin/level",
+        "admin/set_pay",
+        "admin/set_violation",
+        "admin/set_sponsor",
+        "admin/update",
+        "admin/layout",
+        "admin/set"
+      ],
+      "schema": [
+        {
+          "key": "storage_connection",
+          "type": "text",
+          "label": "连接与位置",
+          "default": "连接与位置"
+        },
+        {
+          "key": "storage_credentials",
+          "type": "text",
+          "label": "账号与凭据",
+          "default": "账号与凭据"
+        },
+        {
+          "key": "storage_options",
+          "type": "text",
+          "label": "驱动选项",
+          "default": "驱动选项"
+        },
+        {
+          "key": "storage_transfer",
+          "type": "text",
+          "label": "上传、下载与域名",
+          "default": "上传、下载与域名"
+        },
+        {
+          "key": "storage_speed",
+          "type": "text",
+          "label": "下载速度权限",
+          "default": "下载速度权限"
+        },
+        {
+          "key": "storage_policy_notes",
+          "type": "text",
+          "label": "多存储策略说明",
+          "default": "多存储策略说明"
+        },
+        {
+          "key": "storage_driver_notes",
+          "type": "text",
+          "label": "驱动与连接测试说明",
+          "default": "驱动与连接测试说明"
+        },
+        {
+          "key": "storage_instance_basics",
+          "type": "text",
+          "label": "实例与上传权限",
+          "default": "实例与上传权限"
+        },
+        {
+          "key": "storage_instance_list",
+          "type": "text",
+          "label": "实例列表",
+          "default": "实例列表"
+        },
+        {
+          "key": "storage_instance_empty",
+          "type": "text",
+          "label": "尚未创建独立实例，可在下方配置第一个实例。",
+          "default": "尚未创建独立实例，可在下方配置第一个实例。"
+        }
+      ]
+    },
+    {
+      "id": "admin_settings_services_labels",
+      "name": "设置分组文案 services",
+      "scope": "admin",
+      "pages": [
+        "admin/set-site",
+        "admin/set-file",
+        "admin/set-api",
+        "admin/set-user",
+        "admin/set-account",
+        "admin/set-iptype",
+        "admin/set-green",
+        "admin/set-appearance",
+        "admin/set_script",
+        "admin/set_stor",
+        "admin/storage_instances",
+        "admin/set_mail",
+        "admin/level",
+        "admin/set_pay",
+        "admin/set_violation",
+        "admin/set_sponsor",
+        "admin/update",
+        "admin/layout",
+        "admin/set"
+      ],
+      "schema": [
+        {
+          "key": "services_identity",
+          "type": "text",
+          "label": "基本信息",
+          "default": "基本信息"
+        },
+        {
+          "key": "services_delivery",
+          "type": "text",
+          "label": "验证码策略",
+          "default": "验证码策略"
+        },
+        {
+          "key": "services_limits",
+          "type": "text",
+          "label": "频率与额度",
+          "default": "频率与额度"
+        },
+        {
+          "key": "services_domains",
+          "type": "text",
+          "label": "邮箱域名限制",
+          "default": "邮箱域名限制"
+        },
+        {
+          "key": "services_channels",
+          "type": "text",
+          "label": "通道连接",
+          "default": "通道连接"
+        },
+        {
+          "key": "services_level_limits",
+          "type": "text",
+          "label": "上传与传输",
+          "default": "上传与传输"
+        },
+        {
+          "key": "services_capacity",
+          "type": "text",
+          "label": "流量与存储",
+          "default": "流量与存储"
+        },
+        {
+          "key": "services_permissions",
+          "type": "text",
+          "label": "功能权限",
+          "default": "功能权限"
+        },
+        {
+          "key": "services_plan_grant",
+          "type": "text",
+          "label": "套餐权益",
+          "default": "套餐权益"
+        },
+        {
+          "key": "services_plan_sale",
+          "type": "text",
+          "label": "展示与上架",
+          "default": "展示与上架"
+        },
+        {
+          "key": "services_list_fields",
+          "type": "text",
+          "label": "完整字段",
+          "default": "完整字段"
+        },
+        {
+          "key": "services_enabled",
+          "type": "text",
+          "label": "可用",
+          "default": "可用"
+        },
+        {
+          "key": "services_disabled",
+          "type": "text",
+          "label": "未开通",
+          "default": "未开通"
+        },
+        {
+          "key": "services_payment_credentials",
+          "type": "text",
+          "label": "商户连接",
+          "default": "商户连接"
+        }
+      ]
+    },
+    {
+      "id": "admin_levels_labels",
+      "name": "会员等级工作区文案",
+      "scope": "admin",
+      "pages": [
+        "admin/level"
+      ],
+      "schema": [
+        {
+          "key": "levels_all",
+          "type": "text",
+          "label": "全部筛选",
+          "default": "全部等级"
+        },
+        {
+          "key": "levels_custom",
+          "type": "text",
+          "label": "自建筛选",
+          "default": "自建会员"
+        },
+        {
+          "key": "levels_builtin",
+          "type": "text",
+          "label": "内置筛选",
+          "default": "系统内置"
+        },
+        {
+          "key": "levels_search",
+          "type": "text",
+          "label": "搜索名称",
+          "default": "搜索等级"
+        },
+        {
+          "key": "levels_search_placeholder",
+          "type": "text",
+          "label": "搜索框提示",
+          "default": "搜索等级名称或说明"
+        },
+        {
+          "key": "levels_create",
+          "type": "text",
+          "label": "添加按钮",
+          "default": "添加等级"
+        },
+        {
+          "key": "levels_import",
+          "type": "text",
+          "label": "导入按钮",
+          "default": "导入推荐"
+        },
+        {
+          "key": "levels_custom_title",
+          "type": "text",
+          "label": "自建分区标题",
+          "default": "自建会员等级"
+        },
+        {
+          "key": "levels_custom_hint",
+          "type": "text",
+          "label": "自建分区说明",
+          "default": "配置权益，并通过套餐出售"
+        },
+        {
+          "key": "levels_builtin_title",
+          "type": "text",
+          "label": "内置分区标题",
+          "default": "系统内置等级"
+        },
+        {
+          "key": "levels_builtin_hint",
+          "type": "text",
+          "label": "内置分区说明",
+          "default": "基础身份与管理员权限"
+        },
+        {
+          "key": "levels_builtin_badge",
+          "type": "text",
+          "label": "内置标签",
+          "default": "内置"
+        },
+        {
+          "key": "levels_empty",
+          "type": "text",
+          "label": "无结果提示",
+          "default": "没有匹配的等级"
+        },
+        {
+          "key": "levels_result",
+          "type": "text",
+          "label": "筛选结果数",
+          "default": "{n} 个结果"
+        },
+        {
+          "key": "levels_permissions",
+          "type": "text",
+          "label": "功能区名称",
+          "default": "功能权限"
+        },
+        {
+          "key": "levels_enabled",
+          "type": "text",
+          "label": "开启状态",
+          "default": "已开启"
+        },
+        {
+          "key": "levels_disabled",
+          "type": "text",
+          "label": "关闭状态",
+          "default": "未开启"
+        },
+        {
+          "key": "levels_admin_title",
+          "type": "text",
+          "label": "管理员说明标题",
+          "default": "全部权益已开放"
+        },
+        {
+          "key": "levels_users",
+          "type": "text",
+          "label": "用户计数后缀",
+          "default": "用户"
+        },
+        {
+          "key": "levels_plans",
+          "type": "text",
+          "label": "套餐计数后缀",
+          "default": "在售套餐"
+        },
+        {
+          "key": "levels_edit",
+          "type": "text",
+          "label": "编辑按钮",
+          "default": "编辑权益"
+        },
+        {
+          "key": "levels_delete",
+          "type": "text",
+          "label": "删除按钮说明",
+          "default": "删除等级"
+        },
+        {
+          "key": "levels_back",
+          "type": "text",
+          "label": "返回按钮",
+          "default": "返回等级列表"
+        },
+        {
+          "key": "levels_editor_nav",
+          "type": "text",
+          "label": "编辑分区导航名称",
+          "default": "等级编辑分区"
+        },
+        {
+          "key": "levels_quota_help",
+          "type": "text",
+          "label": "额度规则标题",
+          "default": "计量与额度说明"
+        },
+        {
+          "key": "levels_permission_help",
+          "type": "text",
+          "label": "功能规则标题",
+          "default": "权限使用说明"
+        },
+        {
+          "key": "levels_edit_title",
+          "type": "text",
+          "label": "编辑页面标题",
+          "default": "编辑会员等级"
+        },
+        {
+          "key": "levels_create_title",
+          "type": "text",
+          "label": "添加页面标题",
+          "default": "添加会员等级"
+        },
+        {
+          "key": "levels_edit_hint",
+          "type": "text",
+          "label": "编辑说明",
+          "default": "设置等级权益，保存后对该等级用户生效。"
+        }
+      ]
+    },
+    {
+      "id": "admin_plans_labels",
+      "name": "套餐分类浏览文案",
+      "scope": "admin",
+      "pages": [
+        "admin/set_pay"
+      ],
+      "schema": [
+        {
+          "key": "plans_type",
+          "type": "text",
+          "label": "套餐类型",
+          "default": "套餐类型"
+        },
+        {
+          "key": "plans_category",
+          "type": "text",
+          "label": "套餐分类",
+          "default": "套餐分类"
+        },
+        {
+          "key": "plans_all",
+          "type": "text",
+          "label": "全部",
+          "default": "全部"
+        },
+        {
+          "key": "plans_uncategorized",
+          "type": "text",
+          "label": "未分类",
+          "default": "未分类"
+        },
+        {
+          "key": "plans_search",
+          "type": "text",
+          "label": "搜索套餐",
+          "default": "搜索套餐"
+        },
+        {
+          "key": "plans_placeholder",
+          "type": "text",
+          "label": "搜索名称、分类、权益或 ID",
+          "default": "搜索名称、分类、权益或 ID"
+        },
+        {
+          "key": "plans_state",
+          "type": "text",
+          "label": "上架状态",
+          "default": "上架状态"
+        },
+        {
+          "key": "plans_any_state",
+          "type": "text",
+          "label": "全部状态",
+          "default": "全部状态"
+        },
+        {
+          "key": "plans_enabled",
+          "type": "text",
+          "label": "已上架",
+          "default": "已上架"
+        },
+        {
+          "key": "plans_disabled",
+          "type": "text",
+          "label": "已下架",
+          "default": "已下架"
+        },
+        {
+          "key": "plans_legacy",
+          "type": "text",
+          "label": "旧版停售",
+          "default": "旧版停售"
+        },
+        {
+          "key": "plans_reset",
+          "type": "text",
+          "label": "重置筛选",
+          "default": "重置筛选"
+        },
+        {
+          "key": "plans_expand",
+          "type": "text",
+          "label": "展开全部",
+          "default": "展开全部"
+        },
+        {
+          "key": "plans_collapse",
+          "type": "text",
+          "label": "收起全部",
+          "default": "收起全部"
+        },
+        {
+          "key": "plans_result",
+          "type": "text",
+          "label": "找到 {n} / {total} 个套餐",
+          "default": "找到 {n} / {total} 个套餐"
+        },
+        {
+          "key": "plans_empty",
+          "type": "text",
+          "label": "没有符合条件的套餐",
+          "default": "没有符合条件的套餐"
+        },
+        {
+          "key": "plans_empty_hint",
+          "type": "text",
+          "label": "调整分类、状态或关键词后再试。",
+          "default": "调整分类、状态或关键词后再试。"
+        },
+        {
+          "key": "plans_group",
+          "type": "text",
+          "label": "分类：{name}",
+          "default": "分类：{name}"
+        },
+        {
+          "key": "plans_items",
+          "type": "text",
+          "label": "{n} 个套餐",
+          "default": "{n} 个套餐"
+        }
+      ]
+    }
+  ],
+  "body_class": "folio-grid",
+  "scripts": [
+    "assets/workspace.js",
+    "assets/mobile-nav.js",
+    "assets/density.js",
+    "assets/context-sidebar.js"
+  ],
+  "admin_scripts": [
+    "assets/admin-files.js",
+    "assets/admin-folders.js",
+    "assets/admin-replace.js",
+    "assets/admin-orders.js",
+    "assets/admin-mail.js",
+    "assets/admin-users.js",
+    "assets/admin-user-editor.js",
+    "assets/admin-settings.js",
+    "assets/admin-settings-basic.js",
+    "assets/admin-settings-services.js",
+    "assets/admin-settings-storage.js",
+    "assets/admin-table-menus.js",
+    "assets/admin-density.js",
+    "assets/admin-home-sidebar.js",
+    "assets/admin-shortcuts.js",
+    "assets/admin-levels.js",
+    "assets/admin-plans.js"
+  ]
+}

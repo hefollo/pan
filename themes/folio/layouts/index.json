@@ -1,0 +1,67 @@
+{
+  "nodes": [
+    {
+      "id": "notice",
+      "block": "common.notice"
+    },
+    {
+      "id": "ads",
+      "block": "common.ads_banner"
+    },
+    {
+      "id": "canvas",
+      "block": "core.box",
+      "config": {
+        "class": "container folio-library"
+      },
+      "children": [
+        {
+          "id": "title",
+          "block": "index.title"
+        },
+        {
+          "id": "stats",
+          "block": "index.stats"
+        },
+        {
+          "id": "browser",
+          "block": "core.box",
+          "config": {
+            "class": "folio-browser"
+          },
+          "children": [
+            {
+              "id": "files-main",
+              "block": "core.box",
+              "config": {
+                "class": "folio-files-main"
+              },
+              "children": [
+                {
+                  "id": "browser-tools",
+                  "block": "theme.browser_tools"
+                },
+                {
+                  "id": "filters",
+                  "block": "index.filterbar"
+                },
+                {
+                  "id": "list",
+                  "block": "index.filelist",
+                  "config": {
+                    "cards": 0,
+                    "action_col": "right"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "inspector",
+              "block": "theme.inspector"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

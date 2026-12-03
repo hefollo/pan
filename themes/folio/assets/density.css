@@ -1,0 +1,51 @@
+/* 个人导航靠上，用量/权限靠下；短屏不足时沿用整个侧栏滚动。 */
+body.theme-folio .folio-side-details{margin-top:auto;padding-top:16px}
+body.theme-folio .folio-workspace-label{margin-bottom:12px}
+body.theme-folio .folio-account-navigation[hidden]{display:none}
+body.theme-folio .folio-account-navigation .folio-side-label{margin:12px 10px 8px}
+body.theme-folio .folio-account-link{display:flex;align-items:center;gap:10px;min-height:44px;margin:3px 0;padding:10px 12px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:500}
+body.theme-folio .folio-account-link>i{width:18px;text-align:center;font-size:15px}
+body.theme-folio .folio-account-link.is-active{background:var(--tint);color:var(--primary);font-weight:650}
+body.theme-folio .folio-account-link:hover{background:var(--surface-soft);color:var(--primary)}
+body.theme-folio .folio-user-heading{gap:16px;margin-bottom:18px}
+body.theme-folio .folio-user-heading h1{margin:0;font-size:24px;line-height:1.4}
+body.theme-folio .usercenter:has(.folio-entitlements) .uc-cards{margin-bottom:20px}
+body.theme-folio .usercenter:has(.folio-entitlements) .uc-card{padding:18px 20px}
+body.theme-folio .folio-entitlements{margin-bottom:22px}
+body.theme-folio .folio-entitlement-top{grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:14px;margin-bottom:14px;align-items:stretch}
+body.theme-folio .folio-member-card{padding:18px 20px}
+body.theme-folio .folio-member-top{gap:12px}
+body.theme-folio .folio-member-top>div{min-width:0}
+body.theme-folio .folio-member-level{margin:3px 0 0;font-size:21px;line-height:1.4}
+body.theme-folio .folio-member-validity{margin-top:14px}
+body.theme-folio .folio-member-edit{margin-top:7px;padding-top:7px}
+body.theme-folio .folio-upload-limits{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:18px;padding:18px 20px}
+body.theme-folio .folio-upload-limits>h3{align-self:center}
+body.theme-folio .folio-limit-values{gap:12px;margin:0}
+body.theme-folio .folio-limit-values>div{min-width:0;padding:14px 16px;border-radius:10px;background:var(--surface-soft)}
+body.theme-folio .folio-limit-values>div+div{padding-left:16px;border-left:0}
+body.theme-folio .folio-limit-values dt{margin-bottom:6px}
+body.theme-folio .folio-limit-values dd{font-size:24px;line-height:1.4}
+body.theme-folio .folio-quota-cards{gap:14px}
+body.theme-folio .folio-quota-card{padding:18px 20px}
+body.theme-folio .folio-usage-numbers{margin:14px 0 12px}
+body.theme-folio .folio-type-card{padding:15px}
+@media(min-width:1024px){
+ body.theme-folio.folio-account-navigation-ready .usercenter>.uc-tabs{display:none}
+ body.theme-folio .folio-user-heading>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;min-width:0}
+ body.theme-folio .folio-user-heading .folio-description{font-size:12px}
+}
+@media(min-width:768px) and (max-width:1199px){
+ body.theme-folio .folio-entitlement-top{grid-template-columns:minmax(240px,1fr) minmax(0,1.5fr)}
+ body.theme-folio .folio-upload-limits{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media(max-width:767px){
+ body.theme-folio .folio-user-heading{margin-bottom:16px}
+ body.theme-folio .folio-user-heading h1{font-size:24px;margin-bottom:4px}
+ body.theme-folio .folio-entitlement-top{grid-template-columns:minmax(0,1fr);gap:12px}
+ body.theme-folio .folio-upload-limits{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
+ body.theme-folio .folio-limit-values{gap:10px}
+ body.theme-folio .folio-limit-values>div,body.theme-folio .folio-limit-values>div+div{padding:12px}
+ body.theme-folio .folio-limit-values dd{font-size:22px}
+ body.theme-folio .usercenter:has(.folio-entitlements) .uc-card{padding:14px}
+}

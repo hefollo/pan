@@ -1,0 +1,188 @@
+{
+  "nodes": [
+    {
+      "id": "overview-container",
+      "block": "core.box",
+      "config": {
+        "class": "container",
+        "tag": "div"
+      },
+      "children": [
+        {
+          "id": "folio-overview",
+          "block": "core.box",
+          "config": {
+            "class": "admin-page folio-overview",
+            "tag": "main"
+          },
+          "children": [
+            {
+              "id": "browser_notice",
+              "block": "admin.panel",
+              "config": {
+                "panel": "browser_notice"
+              }
+            },
+            {
+              "id": "overview-intro",
+              "block": "theme.admin_intro"
+            },
+            {
+              "id": "overview-metrics",
+              "block": "core.box",
+              "config": {
+                "class": "folio-overview-metrics",
+                "tag": "div"
+              },
+              "children": [
+                {
+                  "id": "metric-files",
+                  "block": "core.box",
+                  "config": {
+                    "class": "folio-overview-metric folio-overview-metric-files",
+                    "tag": "div"
+                  },
+                  "children": [
+                    {
+                      "id": "stat_files",
+                      "block": "admin.panel",
+                      "config": {
+                        "panel": "stat_files"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "metric-today",
+                  "block": "core.box",
+                  "config": {
+                    "class": "folio-overview-metric folio-overview-metric-today",
+                    "tag": "div"
+                  },
+                  "children": [
+                    {
+                      "id": "stat_today",
+                      "block": "admin.panel",
+                      "config": {
+                        "panel": "stat_today"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "metric-yesterday",
+                  "block": "core.box",
+                  "config": {
+                    "class": "folio-overview-metric folio-overview-metric-yesterday",
+                    "tag": "div"
+                  },
+                  "children": [
+                    {
+                      "id": "stat_yesterday",
+                      "block": "admin.panel",
+                      "config": {
+                        "panel": "stat_yesterday"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "metric-users",
+                  "block": "core.box",
+                  "config": {
+                    "class": "folio-overview-metric folio-overview-metric-users",
+                    "tag": "div"
+                  },
+                  "children": [
+                    {
+                      "id": "stat_users",
+                      "block": "admin.panel",
+                      "config": {
+                        "panel": "stat_users"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "overview-content",
+              "block": "core.box",
+              "config": {
+                "class": "folio-overview-content",
+                "tag": "div"
+              },
+              "children": [
+                {
+                  "id": "overview-distribution",
+                  "block": "core.box",
+                  "config": {
+                    "class": "folio-overview-distribution",
+                    "tag": "div"
+                  },
+                  "children": [
+                    {
+                      "id": "filetype",
+                      "block": "admin.panel",
+                      "config": {
+                        "panel": "filetype"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "overview-shortcuts",
+                  "block": "theme.admin_shortcuts"
+                }
+              ]
+            },
+            {
+              "id": "overview-system",
+              "block": "core.box",
+              "config": {
+                "class": "folio-overview-system",
+                "tag": "div"
+              },
+              "children": [
+                {
+                  "id": "overview-server",
+                  "block": "core.box",
+                  "config": {
+                    "class": "folio-overview-server",
+                    "tag": "div"
+                  },
+                  "children": [
+                    {
+                      "id": "server",
+                      "block": "admin.panel",
+                      "config": {
+                        "panel": "server"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "overview-version",
+                  "block": "core.box",
+                  "config": {
+                    "class": "folio-overview-version",
+                    "tag": "div"
+                  },
+                  "children": [
+                    {
+                      "id": "version",
+                      "block": "admin.panel",
+                      "config": {
+                        "panel": "version"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

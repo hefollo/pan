@@ -1,0 +1,62 @@
+/* 分类增强保留原表格行和操作；未加载脚本时原列表照常使用。 */
+body.admin-theme-folio .folio-plans-catalog [hidden]{display:none!important}
+body.admin-theme-folio .folio-plans-tools{padding:16px;border-bottom:1px solid var(--admin-line);background:var(--admin-surface)}
+body.admin-theme-folio .folio-plans-filters{display:grid;gap:12px;margin-bottom:14px}
+body.admin-theme-folio .folio-plans-filter-row{display:flex;align-items:flex-start;gap:14px;min-width:0}
+body.admin-theme-folio .folio-plans-filter-label{flex:0 0 56px;padding-top:8px;color:var(--admin-muted);font-size:12px;line-height:20px}
+body.admin-theme-folio .folio-plans-chip-list{display:flex;flex:1;flex-wrap:wrap;gap:6px;min-width:0}
+body.admin-theme-folio .folio-plans-category-select{display:none}
+body.admin-theme-folio .folio-plans-chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;max-width:100%;min-height:36px;padding:7px 10px;border:1px solid var(--admin-line);border-radius:7px;background:#fff;color:var(--admin-muted);font:inherit;font-size:12px;line-height:20px;cursor:pointer}
+body.admin-theme-folio .folio-plans-chip>span{min-width:0;overflow-wrap:anywhere;text-align:left}
+body.admin-theme-folio .folio-plans-chip small{flex:none;color:inherit;font-size:11px;font-variant-numeric:tabular-nums;opacity:.8}
+body.admin-theme-folio .folio-plans-chip[aria-pressed=true]{border-color:var(--admin-primary);background:#eef2ff;color:var(--admin-primary);font-weight:600}
+body.admin-theme-folio .folio-plans-search-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+body.admin-theme-folio .folio-plans-search{flex:1 1 240px;max-width:420px;min-width:0;margin:0}
+body.admin-theme-folio .folio-plans-search input,body.admin-theme-folio .folio-plans-state select{width:100%;height:38px;margin:0;padding:8px 10px;border:1px solid var(--admin-line);border-radius:7px;background:#fff;color:var(--admin-text);font:inherit;font-size:12px;font-weight:400;line-height:20px}
+body.admin-theme-folio .folio-plans-state{flex:0 1 132px;min-width:110px;margin:0}
+body.admin-theme-folio .folio-plans-reset,body.admin-theme-folio .folio-plans-group-actions button{min-height:38px;padding:8px 10px;border:1px solid var(--admin-line);border-radius:7px;background:#fff;color:var(--admin-muted);font:inherit;font-size:12px;line-height:20px;cursor:pointer}
+body.admin-theme-folio .folio-plans-group-actions{display:flex;gap:6px;margin-left:auto}
+body.admin-theme-folio .folio-plans-catalog button:disabled{opacity:.5;cursor:default}
+body.admin-theme-folio .folio-plans-result{margin:12px 0 0;color:var(--admin-muted);font-size:12px;line-height:20px;font-variant-numeric:tabular-nums}
+body.admin-theme-folio .folio-plans-enhanced:not(.folio-services-all-fields) [data-services-plan-column=category]{display:none!important}
+body.admin-theme-folio .folio-plans-catalog .folio-services-plan-table{min-width:780px}
+body.admin-theme-folio .folio-plans-catalog .folio-services-plan-table [data-services-plan-column=name]{min-width:140px;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-plans-catalog .folio-services-plan-table [data-services-plan-column=actions]{min-width:180px}
+body.admin-theme-folio .folio-plans-catalog .folio-services-plan-table .btn{min-height:34px;padding:6px 8px;line-height:20px}
+body.admin-theme-folio .folio-plans-catalog .folio-plan-group>td{padding:0!important;border-top:1px solid var(--admin-line);border-bottom:1px solid var(--admin-line);background:#f2f5fb!important}
+body.admin-theme-folio .folio-plan-group-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 14px;border:0;background:transparent;color:var(--admin-text);font:inherit;text-align:left;cursor:pointer}
+body.admin-theme-folio .folio-plan-group-toggle strong{min-width:0;overflow-wrap:anywhere;font-size:13px;font-weight:600}
+body.admin-theme-folio .folio-plan-group-toggle>span{margin-left:auto;color:var(--admin-muted);font-size:12px;font-weight:400;white-space:nowrap}
+body.admin-theme-folio .folio-plan-group-toggle i{flex:none;color:var(--admin-muted)}
+body.admin-theme-folio .folio-plan-group-toggle[aria-expanded=false] i{transform:rotate(-90deg)}
+body.admin-theme-folio .folio-plans-catalog .folio-plans-empty>td{padding:40px 16px!important;text-align:center;background:#fff!important}
+body.admin-theme-folio .folio-plans-empty strong{font-size:14px;font-weight:500;color:var(--admin-text)}
+body.admin-theme-folio .folio-plans-empty p{margin:10px 0 0;color:var(--admin-muted);font-size:12px}
+body.admin-theme-folio .folio-plans-catalog :is(button,input,select):focus-visible{outline:2px solid var(--admin-primary)!important;outline-offset:3px}
+@media(max-width:767px){
+ body.admin-theme-folio .folio-plans-enhanced .folio-plans-catalog>.panel-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+ body.admin-theme-folio .folio-plans-catalog>.panel-heading>.panel-title{grid-column:1/-1;white-space:nowrap}
+ body.admin-theme-folio .folio-plans-catalog .folio-services-heading-actions{min-width:0}
+ body.admin-theme-folio .folio-plans-catalog .folio-services-field-toggle{margin:0}
+ body.admin-theme-folio .folio-plans-tools{padding:12px}
+ body.admin-theme-folio .folio-plans-category-chips{display:none}
+ body.admin-theme-folio .folio-plans-category-select{display:block;max-width:100%;width:100%;height:44px;padding:10px;border:1px solid var(--admin-line);border-radius:7px;background:#fff;color:var(--admin-text);font:inherit;font-size:16px}
+ body.admin-theme-folio .folio-plans-filter-row{flex-direction:column;gap:6px}
+ body.admin-theme-folio .folio-plans-filter-label{flex:auto;padding:0}
+ body.admin-theme-folio .folio-plans-chip{min-height:44px;padding:11px 9px}
+ body.admin-theme-folio .folio-plans-search{flex-basis:100%;max-width:none}
+ body.admin-theme-folio .folio-plans-search input,body.admin-theme-folio .folio-plans-state select{height:44px;font-size:16px}
+ body.admin-theme-folio .folio-plans-state{flex:1;min-width:0}
+ body.admin-theme-folio .folio-plans-reset,body.admin-theme-folio .folio-plans-group-actions button{min-height:44px;padding:11px 10px}
+ body.admin-theme-folio .folio-plans-group-actions{flex-basis:100%;margin-left:0}
+ body.admin-theme-folio .folio-plans-group-actions button{flex:1}
+ body.admin-theme-folio .folio-plans-catalog .folio-services-plan-table{min-width:0}
+ body.admin-theme-folio .folio-plans-catalog .folio-plan-group{display:block!important;margin:0 0 8px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ body.admin-theme-folio .folio-plans-catalog .folio-plan-group[hidden]{display:none!important}
+ body.admin-theme-folio .folio-plans-catalog .folio-plan-group>td{display:block!important;width:100%;border:1px solid var(--admin-line);border-radius:7px}
+ body.admin-theme-folio .folio-plans-catalog .folio-plan-group>td::before,body.admin-theme-folio .folio-plans-catalog .folio-plans-empty>td::before{display:none!important;content:none}
+ body.admin-theme-folio .folio-plans-catalog .folio-services-plan-table .btn{min-height:44px;padding:11px 10px}
+ body.admin-theme-folio .folio-plans-catalog .folio-plans-empty{display:block}
+ body.admin-theme-folio .folio-plans-catalog .folio-plans-empty>td{display:block!important;width:100%}
+}
+@media(prefers-reduced-motion:no-preference){body.admin-theme-folio .folio-plans-chip{transition:background-color .15s,border-color .15s,color .15s}}

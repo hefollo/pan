@@ -1,0 +1,60 @@
+{
+  "nodes": [
+    {
+      "id": "folio-settings-container",
+      "block": "core.box",
+      "config": {
+        "class": "container-fluid folio-settings-container"
+      },
+      "children": [
+        {
+          "id": "folio-settings-workspace",
+          "block": "core.box",
+          "config": {
+            "class": "admin-page-wide folio-settings-workspace folio-settings-file",
+            "tag": "main"
+          },
+          "children": [
+            {
+              "id": "folio-settings-intro",
+              "block": "theme.admin_settings",
+              "config": {
+                "page_key": "file",
+                "title": "文件与上传",
+                "description": "设置文件类型、上传规则和文件夹权限。"
+              }
+            },
+            {
+              "id": "folio-basic-labels",
+              "block": "theme.admin_settings_basic_labels"
+            },
+            {
+              "id": "folio-storage-labels",
+              "block": "theme.admin_settings_storage_labels"
+            },
+            {
+              "id": "folio-services-labels",
+              "block": "theme.admin_settings_services_labels"
+            },
+            {
+              "id": "folio-settings-body",
+              "block": "core.box",
+              "config": {
+                "class": "folio-settings-body"
+              },
+              "children": [
+                {
+                  "id": "main",
+                  "block": "admin.panel",
+                  "config": {
+                    "panel": "main"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

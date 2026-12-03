@@ -8,6 +8,16 @@
 
 ---
 
+### 内置网盘工作区示例：Folio
+
+`themes/folio/` 展示了主题如何改变信息架构和交互：默认布局组合功能卡片、主题模板重排外壳与上传区、`workspace.js` 在原文件行 DOM 上提供网格/列表、更多操作和详情侧栏。它保留 `.uc-filelist`、`.fd-row`、`data-uc` 和原始动作按钮，监听 `pan:listrefresh` 并观察表格 tbody 替换，使局部刷新后继续生效。数据和写入权限仍由系统卡片、目录及上传接口负责。主题不包含 PHP，也不修改已有站点设置。
+
+Folio 2.1 的后台沿用前台的深色主导航和浅色分组侧栏；请保留 `.navbar-nav` 及原页面链接，使动态换页和表单初始化继续工作。上传模板使用原上传器的 `isPreparing`、`foldersEnabled`、`clickFolder` 与 `selectFile`，目录能力由服务端给出，不能仅凭按钮决定权限。后台 `admin.panel` 的 `panel` 字段是内部查找键，不应加入内联编辑定位符，否则预览时无法取到面板。详见 [界面审查记录](interface-audit.md)。
+
+Folio 2.3 提供独立的 `admin/file`、`admin/folders`、`admin/replace` 布局及后台增强脚本。它们复用原面板、表格实例、操作和导航链接，不在 PHP 控制器中加入主题分支。新默认布局仍不会覆盖站长保存的发布布局。
+
+Folio 2.4 继续覆盖 `admin/user`、`admin/order`、`admin/mail_log`。用户表的两列 `openid` 有不同用途，展示增强应按真实列位置区分；发信页会用原 AJAX 替换统计、筛选、记录和分页四个容器，增强需在替换后重新应用并保持幂等。订单的关键词过滤仅针对当前页，不能标为全站查询，也不能绕开原支付和权限处理表单。
+
 ## 0. 三个概念
 
 | 概念 | 是什么 | 谁来改 |
@@ -100,6 +110,7 @@ my-theme/
     "styles": ["assets/style.css"],
     "scripts": [],
     "admin_styles": ["assets/admin.css"],
+    "admin_scripts": [],
     "preview": "preview.svg",
     "sort": 1000,
     "settings": [ … ],
@@ -120,9 +131,12 @@ my-theme/
 | `styles` | | 前台加载的样式表，按顺序 |
 | `scripts` | | 前台加载的脚本，放在页面最后、jQuery 和 Bootstrap 之后 |
 | `admin_styles` | | 后台加载的样式表 |
+| `admin_scripts` | | 可选；后台依赖加载后以 `defer` 加载的脚本，按脚本自身文件版本缓存，支持主题继承 |
 | `preview` | | 外观列表里的预览图 |
 | `sort` | | 外观列表里的排序，小的在前 |
 | `settings` | | 站长可调的设置，见第 5 节 |
+
+使用默认后台外壳时，`admin_scripts` 会自动加载。若主题自行覆盖 `templates/admin/head.mustache`，请在公共依赖之后保留 `{{#theme_scripts}}<script src="{{url}}" defer></script>{{/theme_scripts}}` 循环。后台动态换页保留外壳，脚本应识别新插入的页面根节点，避免重复绑定或观察自身渲染导致循环。主题包校验也会检查这些脚本引用的文件存在。
 | `blocks` | | 主题自带的卡片，见第 7 节 |
 
 内置外观的 `theme.json` 在程序的 `themes/<id>/` 下，可以参考；内置外观的 `legacy` 字段对上传的主题无效。
@@ -566,3 +580,93 @@ body.admin-theme-sample-note.admin-body .panel{ border-radius: 14px; }
 **链接配置里能写 `javascript:` 吗？** 卡片配置只有管理员能改，程序不拦；但别这么写。
 
 **升级程序后主题坏了？** 程序更新可能改卡片的数据和模板。覆盖过的模板要对照新版 `includes/templates/` 里的同名文件检查一遍。模板出错时页面会退回默认模板，错误记录在「主题包」面板最下面。
+### Folio 2.5 后台浮层与用户编辑
+
+Folio 的固定导航、全屏表格、Bootstrap backdrop、modal 层级依次为 1050 以下、1060、1070、1080，Layer 继续使用自己的较高层级。预览提示条在 Bootstrap 或 Layer 弹窗打开期间隐藏；后台动态卸载页面节点之前调用原 modal 隐藏生命周期，恢复滚动和补偿边距。
+
+用户编辑增强复用 `admin/user.php` 的原表单节点、字段、隐藏余额与保存函数，仅重排主题中的显示。`theme.admin_users` 保留列表文案（59 项），独立 `theme.admin_user_editor` 提供 10 项编辑文案，避免超过引擎单卡 60 项上限；后者通过默认 `layouts/admin/user.json` 插入隐藏文案节点。两个编辑资源必须排在用户列表资源之后加载。已保存的站长布局仍优先；需要完整的新默认结构时先备份再恢复对应默认布局。
+
+Folio 2.5.1 用户额度明细和次级操作使用 body 下的 1065 层浮层，高于全屏表格、低于 Bootstrap 遮罩。原节点在打开时移到浮层，关闭后归回原位置；刷新和动态导航须清理失效触点。展开内容不再参与行高，文案仍由卡片配置提供。
+### Folio 2.6 设置工作区
+
+`admin-settings.js` 提供 `FolioSettings.register(name, callback)`；适配器按 `ctx.key` 选择模块，每个工作区只初始化一次。`ctx.groupFields(form, groups)` 仅移动原 `.form-group`，保持同一表单归属；分区直接包含标题与原字段组，不能破坏控制条件显隐和 disabled 的祖先节点。动态切页后重新检测新工作区，原保存事件继续由 PHP 页面脚本处理。
+
+Folio 的 19 份设置布局复用原 `admin.panel`，仅改变主题外壳和组织顺序；标题/说明及三套分组文案分别由独立主题卡提供，避免超过单卡 60 项上限。字段标签显式关联控件，修改提示不替代原保存结果；新样式局限于 `.folio-settings-workspace`。宽等级表保留可滚动容器，单元格建立定位上下文，避免绝对定位的辅助文本撑开页面。已保存的站长布局仍优先，新设置工作区需备份后恢复相应默认布局或自行合并。
+
+Folio 2.6.1 的分区导航使用 sticky 单行布局，按顶栏与导航实际高度计算滚动偏移，隐藏分区从导航排除，并同步 aria-current 和横向可见范围。卸载时释放 ResizeObserver 并恢复原 scroll-padding-top；动态切页不累积导航。单面板标题含返回/操作入口时不能隐藏。未保存提示对比原表单的字段状态，排除搜索和纯动作表单，恢复原值后清除提示。广告动态新增行复用原控件并补齐移动端标签；等级及套餐操作移动完整原 POST 表单，必须保留隐藏字段与确认处理。
+
+Folio 2.6.2 的公共设置适配器生成底部固定保存栏，使用原提交按钮的 click() 继续触发原表单校验、submitter 和处理器；不能改成直接 form.submit()，也不能合并各表单。仅收集有可编辑字段的 POST 配置保存入口，排除搜索、测试发信、行内删除/导入和弹窗；原保存行/按钮通过主题类隐藏但仍保留 DOM。范围按字段焦点或手动选择锁定，未锁定时随当前可见表单变化；隐藏驱动不可选，源按钮 disabled 同步，范围标题支持动态更新。固定栏按工作区实际边界定位，并给正文/滚动留底部占位，手机避开导航及安全区；动态卸载释放观察器并恢复原滚动偏移。新可配置文案 save_scope 属于 theme.admin_settings 卡。预览提示移入标题区，避免在页面上方额外占行。
+
+Folio 2.6.3 使用独立 admin-table-menus.js 适配 Bootstrap Table 的 .keep-open 字段菜单，新增 admin_scripts 资源项。原菜单不搬离父节点，字段复选框及 Bootstrap 事件继续使用；显示时记录原 style，按工具条边界固定定位，空间不足时向上展开并限制滚动高度，避开顶栏、底部导航及保存栏。菜单层级为1065，必须覆盖 Bootstrap Table 默认1001规则，但不能用覆盖侧栏代替边界定位。关闭/卸载恢复原 style，resize及滚动重新计算；scroll事件 target 可能为 Window，调用 contains 前须检查 Node。工具组 margin 简写须保留 margin-left:auto，避免用户/文件/覆盖页重现左侧定位。
+
+Folio 2.6.4 的 transfer_intro 保留原 title/text，新增 steps_label/step_options/step_files/step_links 四个文案配置，仍在上传Vue挂载点之外。介绍区采用三列紧凑布局，中小屏顺序折行。Folio公告条原 margin:-28px 会藏进固定顶栏，主题用margin:0和sticky修正，top随顶栏断点76/64px，z-index1030低于顶栏、侧栏和弹窗；仅有公告时设置相应scroll-padding-top。原公告HTML/链接及script_manager动画保持，不改全局广告服务或用户配置。
+
+Folio 2.6.5 对齐维护：Bootstrap 的 `.row`、`.panel-body`、`.nav-tabs` 改成 flex/grid 时，需移除其用于清浮动的 `::before/::after`，否则伪元素会成为布局项并制造空格。外观卡片采用可收缩的网格轨道，预览图显式 `width/height:100%`，不能依赖 overflow 隐藏固有宽度。文件页保留原复制节点，只由主题调整标签/按钮网格及手机页签；前台昵称输入框允许收缩，避免窄屏把保存按钮挤到下一行。
+
+### Folio 2.7 个人概览
+
+`user.overview_rights` 和 `user.overview_types` 使用主题覆盖模板，`assets/overview.css` 为独立样式，不依赖改动默认布局，因此已保存布局中的这两张卡也能呈现新结构。原卡片cfg开关、购买条件和空间包明细保留，新增标签配置在原权限卡schema内（总计25项）。公共数据回调增加只读的traffic_usage/upload_usage/storage_usage展示数据，原字段保留，旧28套主题渲染输出已比对一致。百分比与包余量来自原计量函数，超额进度条宽度限制100但实际百分比保留；不限流量未计量时不显示虚假的0用量。
+
+会员名`level_display_name`仅在可严格往返验证的UTF-8/Windows-1252误编码情况下修正，原`level_name`及数据库不变；正常中文、拉丁文字、HTML转义和无iconv时回退保持有效。原space_meter_css_html仍输出，防止一次性样式被消耗而影响其他组件。
+
+### Folio 2.8 手机导航
+
+小于768px时以独立四栏导航替代桌面rail：文件、上传、我的及更多。`shell.navbar`提供只读mobile展示数据，核心入口仅取原菜单中已配置且可见的项，次要菜单和自定义链接保留在更多面板；原桌面数据和28套旧主题输出不变。空菜单仍沿用系统默认菜单语义，全部隐藏的菜单不会被重新添加。
+
+手机标签及更多面板文案可在原导航栏卡片配置中修改。独立`mobile-nav.css`处理等宽、选中态、底部安全区与预览提示，`mobile-nav.js`增强原生details面板的Escape、焦点循环、关闭返回及切回桌面的滚动解锁。无此脚本时仍可展开菜单并使用链接。我的入口指向个人概览，更多中保留我的文件及账号入口。桌面导航模板原节点保留。
+
+### Folio 2.9 概览与侧栏密度
+
+独立`density.css/js`按用户最新要求将个人导航置顶、今日上传/权限信息置底（auto上边距及16px最小内间距），短屏沿用整个侧栏滚动。个人中心侧栏仅从原`.usercenter .uc-tabs`生成真实可用链接，不推算订单/API权限；标题沿用已有`account_label`配置，当前链接增加aria-current。桌面1024px以上且增强成功时隐藏重复页签，手机/平板及脚本不可用时原页签始终保留。首页与上传页不生成空的个人菜单。
+
+会员标题合并为图标/标签/等级组合，上传限制改为同行双摘要，原购买入口、会员期限、加量包、用量数据与显示开关保留；标题与统计间距收紧，权限卡同高。仅修改Folio模板和资源，基础CSS bundle和数据库不变。
+
+### Folio 2.9.1 统一滚动条
+
+`assets/scrollbars.css`在前台styles与后台admin_styles各加载一次，仅作用于Folio的html、body和内部滚动区域。Chromium/Safari以伪元素绘制10px轨道、透明边距内6px圆角滑块，悬停和拖动颜色加深，移除箭头；深色导航使用独立滑块色。Firefox使用标准scrollbar-width/color，系统高对比模式使用Canvas/CanvasText/Highlight。不添加滚动容器或浮层，不改变原overflow、侧栏底部对齐和原生滚动事件；动态后台页面自动继承样式。
+
+### Folio 2.10 白色侧栏分区
+
+`sidebar.css`在共享滚动条样式之后加载，仅对前台白色sidebar和后台白色导航隐藏轨道；页面/详情及其他区域继续使用共享样式。保持overflow:auto，短屏、长目录和展开权限不会被裁切。前台分类双列，目录包装为默认展开的原生details，原data-folio-folders节点及工作区刷新逻辑保持。
+
+主题覆盖`side_today`和`side_perm`，保留原卡片数据和cfg显示开关，空间计量保持可见，完整权限收进默认关闭的原生details，购买入口保留在外部。侧栏新增标签作为主题设置提供，原卡片配置不迁移。没有新增JS依赖或滚动容器，Space/Enter和无JS原生折叠可用；上方导航保持，下方上传/权限摘要依旧靠底部。
+
+### Folio 2.11 四页面上下文侧栏
+
+导航覆盖模板增加默认隐藏的站点菜单和本页导航，独立`context-sidebar.css/js`只增强index/upload/sponsor/violation四页；个人中心及游客m=mine直接跳过。站点菜单沿用原nav_left和show_mine，保留排序、隐藏、功能开关、自定义标签/链接及外链行为，不在JS中硬编码启用入口。
+
+本页定位目标只读查询实际DOM：文件浏览/原搜索框、上传区/原选项/上传提示、已存在的赞助图片区域/名单、公示记录。点击滚动并聚焦原目标，手机关闭抽屉，不触发上传/提交；每次点击重新解析目标，适配原列表刷新。列表摘要来自原filelist-summary，上传步骤来自原主题介绍，采用textContent复制，不编造总量或规则。公共文件分类置于工具入口上方，摘要紧凑显示，避免常规桌面侧栏超高。保留原分页、Vue挂载点及上传字段。
+
+### Folio 2.12 后台紧凑标题区
+
+`admin-density.css`在后台样式末尾覆盖八类工作区标题：文件、用户文件夹、覆盖、用户、订单、发信、总览、设置；标题22px、说明/动作同行并允许换行，重复眉题隐藏，桌面动作36px，手机44px。顶部间隙统一16px，筛选、统计、章节导航与原表单结构保持。窄手机文件状态按钮两列，避免挤出页面。
+
+`admin-density.js`只移动原`#panPreviewBar`至当前标题行，普通页面回退至原panel-heading；保留原节点与退出预览事件。单个body直接子节点observer处理后台动态换页，加载守卫避免重复绑定；不监听表格内部变化。设置页保留原章节/悬浮保存逻辑，移动端预览提示与标题自然适配。前台不加载此组资源。
+
+### Folio 2.15 后台文件工作区
+
+`admin/file`默认布局将筛选与表格集中到`.folio-files-library`。`admin-files.js`保留原`#searchToolbar`及五个命名控件，只移动原节点：状态与原Bootstrap工具进入结果工具栏，搜索保持一行，用户ID/状态/排序可展开，存在用户或排序条件时自动展开；收起不清空值，条件数仍可见。新增刷新、本页选择与三个文案字段（筛选、刷新、窄屏全选），原批量操作仍代理原`operation()`，仅有选择时显示批量栏。结果计数仍取表格实际`totalRows`，不添加全站伪统计。
+
+原表格全屏与字段勾选保留；原工具节点移到工作区顶部，`admin-table-menus.js`在文件页以工作区为边界定位字段菜单，其它页保留原边界。紧凑列表与手机卡片仍渲染原行/动作，完整字段与视图切换保持。布局增强兼容旧默认结构；主题升级不写入或覆盖站长已发布的布局。程序1645/DB1037保持，无需重建基础CSS bundle。
+
+### Folio 2.14 快捷管理卡片选择
+
+2.14.1：侧栏生成的快捷锚点带`data-admin-nav-shortcut`标记。动态壳的`findAdminNavLink()`查找正式菜单时跳过该代理及以`#`开头的本页定位链接；点击代理仍由原动态处理器执行。避免同URL的快捷入口排在正式菜单前而错误选中home，也避免历史URL变化时片段链接随当前地址解析、误归总览。找不到正式菜单的自定义地址保留原整页跳转回退，不修改查询参数或用户配置。
+
+后台总览的常用管理卡片和侧栏均提供“自定义”按钮。`admin-shortcuts.css/js`提供原生模态抽屉：从实际后台菜单生成可勾选的管理卡片，已保存的自定义链接保留，支持搜索、移除、拖拽及按钮排序、额外链接、新窗口和最多12张限制。保存后原地同步主区域与侧栏；取消或 Esc 放弃本次修改。抽屉中部独立滚动，保存栏固定可见，模态关闭后恢复焦点与背景滚动。
+
+入口仍存于`theme.admin_shortcuts`的`items`配置中，新增`links`结构化字段类型；布局编辑器不要求手写JSON，渲染使用`link_lists.items`。新增专用`adminShortcutsSave`接口复用后台登录与来源检查，只更新Folio总览的快捷入口配置，保留其它布局节点和卡片参数，拒绝覆盖未发布草稿和过期修改，数据库版本不变。链接只接受站内相对地址及http(s)，名称/说明通过文本节点或Mustache转义输出。其它主题未使用`links`时渲染路径不变。
+
+### Folio 2.13 总览侧栏
+
+后台导航模板的home分组增加默认隐藏的快捷管理/本页概览容器，`admin-home-sidebar.css/js`仅在实际`.folio-overview`存在时填充。快捷管理复用原`.folio-overview-shortcuts`链接/标签/图标，保留既有后台动态导航选择器；分区链接由实际metrics/distribution/server/version区块生成，缺少目标不生成空链接。新标题使用主题设置，其他分区名称来自原面板标题。
+
+分区定位扣除固定顶栏高度，支持Enter与程序焦点，手机定位后关闭抽屉；滚动更新aria-current，页末同排服务器/版本区保留当前选择。离开首页时移除滚动/resize监听并清空首页侧栏，返回只生成一份，原首页统计与其他菜单不变。body observer只监听直接子节点，模块加载守卫避免重复。
+
+### Folio 2.16 会员等级工作区
+
+`admin/level` 默认布局加入 `theme.admin_levels_labels`（29项可配置文案），独立 `admin-levels.css/js` 在原设置适配器之后增强。原等级表的编辑、删除、导入节点移入卡片，原表单仍处理保存；未加载增强时保留原表格和表单。新增无 `name` 的名称/说明显示输入框，只有实际输入才同步原命名字段，严格可逆的历史乱码显示修正不改变原 `data-*` 或数据库。动态换页卸载滚动监听；列表不展示保存栏，编辑页保留四分区吸顶导航及原悬浮保存。站长已发布的布局优先，不会强行覆盖。
+
+### Folio 2.17 套餐分类浏览
+
+`admin/set_pay` 默认布局加入 `theme.admin_plans_labels`（19项配置），独立 `admin-plans.css/js` 复用设置services适配器准备的原表格行。按 `plan-edit` 的原 `data-category/kind/enable` 分组筛选；无编辑节点的旧套餐按原分类/类型列判别停售，空分类独立处理。原15命名字段、AJAX接口和动作节点保持。只读显示修正不改原属性/值。`planTbody` 服务端替换后重建分组、计数和下拉，保留有效筛选；自身分组节点与已增强行标记避免MutationObserver递归。卸载断开observer和取消待执行帧。手机下拉与桌面按钮共享分类状态，二者均无name。站长已发布布局仍优先。

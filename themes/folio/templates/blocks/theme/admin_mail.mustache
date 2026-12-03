@@ -1,0 +1,15 @@
+<header class="folio-mail-intro" data-folio-mail-labels
+  data-group-requests="{{cfg.group_requests}}" data-group-reach="{{cfg.group_reach}}" data-group-outcome="{{cfg.group_outcome}}"
+  data-stats-help="{{cfg.stats_help}}" data-records-title="{{cfg.records_title}}"
+  data-search-label="{{cfg.search_label}}" data-status-label="{{cfg.status_label}}" data-clear-label="{{cfg.clear_label}}"
+  data-cleanup-note="{{cfg.cleanup_note}}" data-empty-title="{{cfg.empty_title}}" data-empty-text="{{cfg.empty_text}}">
+  <div class="folio-mail-intro-copy">
+    <h1>{{cfg.title}}</h1>
+    {{#cfg.text}}<p>{{cfg.text}}</p>{{/cfg.text}}
+  </div>
+  <div class="folio-mail-intro-actions">
+    {{#cfg.settings_label}}<a class="btn folio-mail-settings" href="{{cfg.settings_link}}"><i class="fa fa-sliders" aria-hidden="true"></i>{{cfg.settings_label}}</a>{{/cfg.settings_label}}
+    <div data-folio-mail-clean-slot></div>
+  </div>
+</header>
+{{#cfg.status_note}}<p class="folio-mail-status-note"><i class="fa fa-info-circle" aria-hidden="true"></i><span>{{cfg.status_note}}</span></p>{{/cfg.status_note}}

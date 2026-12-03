@@ -1,6 +1,19 @@
 ﻿<?php
 include("./includes/common.php");
 
+$hash = isset($_GET['hash']) && is_string($_GET['hash']) ? $_GET['hash'] : '';
+if($hash === ''){ header('Location: ./'); exit; }
+$row = $DB->getRow("SELECT * FROM pre_file WHERE token=:token", [':token'=>$hash]);
+if(!$row){
+    // 错误链接保留可读的主题页面，避免原生alert阻塞浏览器和强制跳走。
+    http_response_code(404);
+    $error_theme = theme_active_id();
+    echo theme_tpl_render('share/document_open', ['title'=>'文件不存在', 'version'=>VERSION, 'owner'=>'', 'theme_styles'=>theme_asset_list($error_theme, 'styles')], $error_theme);
+    echo '<main id="share-main">'.theme_render_layout('share', ['view'=>'error', 'error'=>'文件不存在或已被删除，请检查链接是否完整。'], 'front', $error_theme).'</main>';
+    echo theme_tpl_render('share/document_close', [], $error_theme);
+    exit;
+}
+
 $title = '文件查看 - '.$conf['title'];
 $is_file=true;
 include SYSTEM_ROOT.'header.php';
@@ -8,10 +21,7 @@ include SYSTEM_ROOT.'header.php';
 $csrf_token = bin2hex(random_bytes(16));
 $_SESSION['csrf_token'] = $csrf_token;
 
-$hash = isset($_GET['hash'])?$_GET['hash']:exit("<script language='javascript'>window.location.href='./';</script>");
 $pwd = isset($_GET['pwd'])?$_GET['pwd']:null;
-$row = $DB->getRow("SELECT * FROM pre_file WHERE token=:token", [':token'=>$hash]);
-if(!$row)exit("<script language='javascript'>alert('文件不存在');window.location.href='./';</script>");
 $name = $row['name'];
 $type = $row['type'];
 

@@ -1,0 +1,74 @@
+{
+  "nodes": [
+    {
+      "id": "heading-wrap",
+      "block": "core.box",
+      "config": {
+        "class": "container folio-transfer-heading"
+      },
+      "children": [
+        {
+          "id": "transfer-intro",
+          "block": "theme.transfer_intro"
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "block": "upload.folder_target"
+    },
+    {
+      "id": "app",
+      "block": "upload.app",
+      "children": [
+        {
+          "id": "row",
+          "block": "core.box",
+          "config": {
+            "class": "row folio-transfer-workspace"
+          },
+          "children": [
+            {
+              "id": "main",
+              "block": "core.box",
+              "config": {
+                "class": "col-sm-8"
+              },
+              "children": [
+                {
+                  "id": "panel",
+                  "block": "upload.panel"
+                }
+              ]
+            },
+            {
+              "id": "side",
+              "block": "core.box",
+              "config": {
+                "class": "col-sm-4"
+              },
+              "children": [
+                {
+                  "id": "tips",
+                  "block": "upload.tips"
+                },
+                {
+                  "id": "permission",
+                  "block": "common.permission"
+                },
+                {
+                  "id": "reward",
+                  "block": "common.reward"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "block": "upload.loading"
+    }
+  ]
+}

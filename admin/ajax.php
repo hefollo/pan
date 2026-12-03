@@ -168,6 +168,13 @@ case 'themeSettings':
 	if(isset($conf['site_theme']) && $conf['site_theme'] === $theme_id)sync_404_theme($theme_id);
 	exit(json_encode(['code'=>0, 'msg'=>'保存成功'], JSON_UNESCAPED_UNICODE));
 break;
+case 'adminShortcutsSave':
+	// 总览的轻量卡片选择器：只修改快捷入口，不发布或覆盖布局编辑器草稿。
+	$shortcut_items = isset($_POST['items']) && is_string($_POST['items']) ? $_POST['items'] : '';
+	$shortcut_base = isset($_POST['base']) && is_string($_POST['base']) ? $_POST['base'] : '';
+	$shortcut_res = layout_admin_shortcuts_save($shortcut_items, $shortcut_base);
+	exit(json_encode($shortcut_res === true ? ['code'=>0, 'msg'=>'快捷管理已保存'] : ['code'=>-1, 'msg'=>$shortcut_res], JSON_UNESCAPED_UNICODE));
+break;
 case 'layoutGet':
 	//后台布局编辑器（admin/layout.php，DEC-20261025-003）：某个主题某个页面的草稿 / 已发布 / 主题默认布局，和这个页面能放的卡片
 	$lay_theme = isset($_GET['theme']) && is_string($_GET['theme']) ? $_GET['theme'] : '';

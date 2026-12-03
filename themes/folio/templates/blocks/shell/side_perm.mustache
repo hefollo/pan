@@ -1,0 +1,18 @@
+<div class="layout-side-card folio-side-permissions">
+  <div class="layout-side-row"><strong>{{cfg.title}}</strong><span class="layout-side-tag layout-side-tag-{{state_cls}}">{{state}}</span></div>
+  {{#cfg.show_space}}<div class="pan-space-block"><span class="pan-space-label">{{cfg.space_label}}</span>{{>components/space_meter}}</div>{{/cfg.show_space}}
+  <details class="folio-side-permission-details">
+    <summary><span>{{theme.settings.sidebar_details_label}}</span><i class="fa fa-angle-down" aria-hidden="true"></i></summary>
+    <div class="folio-side-permission-content">
+      <div class="layout-side-kv"><span>{{theme.settings.sidebar_daily_label}}</span><b>{{limit_text}}</b></div>
+      <div class="layout-side-kv"><span>{{theme.settings.sidebar_file_label}}</span><b>{{size_text}}</b></div>
+      {{#traffic}}<div class="layout-side-kv"><span>{{theme.settings.sidebar_traffic_label}}</span><b>{{text}}</b></div>{{#pack}}<div class="layout-side-kv"><span>{{theme.settings.sidebar_traffic_pack_label}}</span><b>{{pack}}</b></div>{{/pack}}{{/traffic}}
+      {{#upload}}<div class="layout-side-kv"><span>{{theme.settings.sidebar_upload_label}}</span><b>{{text}}</b></div>{{#pack}}<div class="layout-side-kv"><span>{{theme.settings.sidebar_upload_pack_label}}</span><b>{{pack}}</b></div>{{/pack}}{{/upload}}
+      {{#cfg.show_space}}{{#space_packs}}<div class="layout-side-kv"><span>{{cfg.packs_label}}</span><b>{{{text_html}}}</b></div>{{/space_packs}}{{/cfg.show_space}}
+      {{#bonus}}<div class="layout-side-kv"><span>{{theme.settings.sidebar_bonus_label}}</span><b>+{{bonus}} {{theme.settings.sidebar_bonus_unit}}</b></div>{{/bonus}}
+      {{#expire_date}}<div class="layout-side-kv"><span>{{theme.settings.sidebar_expire_label}}</span><b>{{expire_date}}</b></div>{{/expire_date}}
+      {{#plan_name}}<div class="layout-side-kv"><span>{{theme.settings.sidebar_plan_label}}</span><b title="{{plan_name}}">{{plan_name}}</b></div>{{/plan_name}}
+    </div>
+  </details>
+  {{#buy_text}}<a class="layout-side-buy" href="./buy.php">{{buy_text}} <i class="fa fa-angle-right" aria-hidden="true"></i></a>{{/buy_text}}
+</div>

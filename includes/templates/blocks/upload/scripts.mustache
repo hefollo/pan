@@ -8,6 +8,7 @@ var upload_count_limit = {{limit}};
 var upload_count_used = {{used}};
 var upload_count_remaining = {{remaining}};
 var upload_folder_id = {{folder_id}};
+var upload_folders = {{{folders_json}}};
 /*
  * 存储下拉的默认选中项。必须在这儿给出，不能等 Vue 挂载后再去读 select 的值：
  * v-model 会在首次渲染时按数据（空串）把 select 刷成「未选中」，那时再读就是 null 了。
@@ -17,4 +18,5 @@ var upload_storage_default = {{{storage_json}}};
 //「在首页文件列表显示」默认勾不勾，后台「文件上传设置」里改
 var upload_show_default = {{show_default}};
 </script>
+<script src="./assets/js/upload-tree.js?v={{version}}"></script>
 <script src="./assets/js/uploadnew.js?v={{version}}"></script>

@@ -1,0 +1,100 @@
+/* A directory browser, scoped to Folio; PHP owns permissions, paths and paging. */
+body.admin-theme-folio .folio-folders-container{padding:0}
+body.admin-theme-folio .folio-admin-folders{--folder-text:var(--admin-text);padding:0 0 24px;min-width:0}
+body.admin-theme-folio .folio-admin-folders .folio-folder-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}
+body.admin-theme-folio .folio-admin-folders .folio-folder-intro-copy{min-width:0}
+body.admin-theme-folio .folio-admin-folders .folio-folder-eyebrow{margin:0 0 8px;font-size:11px;letter-spacing:.1em;font-weight:600;color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-folders .folio-folder-intro h1{margin:0 0 10px;font-size:30px;font-weight:650;line-height:1.35;letter-spacing:-.035em;overflow-wrap:anywhere;color:var(--admin-text)}
+body.admin-theme-folio .folio-admin-folders .folio-folder-description{margin:0;color:var(--admin-muted);font-size:13px;line-height:1.8}
+body.admin-theme-folio .folio-admin-folders .folio-folder-intro-tools{display:flex;align-items:center;gap:16px;flex-shrink:0}
+body.admin-theme-folio .folio-admin-folders .folio-folder-readonly{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--admin-line);border-radius:6px;color:var(--admin-muted);font-size:12px;white-space:nowrap}
+body.admin-theme-folio .folio-admin-folders .folio-folder-views{display:flex;padding:3px;border:1px solid var(--admin-line);border-radius:9px;background:#fff}
+body.admin-theme-folio .folio-admin-folders .folio-folder-views button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 12px;border:0;border-radius:6px;background:transparent;color:var(--admin-muted);font:inherit;font-size:12px;cursor:pointer}
+body.admin-theme-folio .folio-admin-folders .folio-folder-views button[aria-pressed=true]{background:var(--admin-soft);color:var(--admin-primary);font-weight:600}
+body.admin-theme-folio .folio-admin-folders .folio-folder-views button:hover{color:var(--admin-primary);background:var(--admin-soft)}
+body.admin-theme-folio .folio-admin-folders .folder-browser-heading{display:none}
+body.admin-theme-folio .folio-admin-folders .folio-folder-browser{min-width:0}
+body.admin-theme-folio .folio-admin-folders .folder-browser-location{display:flex;align-items:center;gap:18px;margin:0 0 18px;padding:16px 20px;border:1px solid var(--admin-line);border-radius:12px;background:#fff;min-width:0}
+body.admin-theme-folio .folio-admin-folders .folder-browser-location nav{min-width:0}
+body.admin-theme-folio .folio-admin-folders .folder-browser-location .breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:3px 0;font-size:13px;line-height:1.7}
+body.admin-theme-folio .folio-admin-folders .folder-browser-location .breadcrumb li{overflow-wrap:anywhere}
+body.admin-theme-folio .folio-admin-folders .folder-browser-location .breadcrumb li[aria-current]{font-weight:600}
+body.admin-theme-folio .folio-admin-folders .folder-browser-location .btn{min-height:44px;padding:11px 14px;line-height:20px;font-size:12px}
+body.admin-theme-folio .folio-admin-folders .folder-browser-context{padding:16px 20px;margin:0 0 18px;border:1px solid #dce5fa;border-left:3px solid var(--admin-primary);border-radius:9px;background:#edf2ff;color:var(--admin-text);font-size:13px;line-height:1.9}
+body.admin-theme-folio .folio-admin-folders .folder-filter-panel{padding:20px;margin:0 0 20px;border:1px solid var(--admin-line);border-radius:12px;background:#fff}
+body.admin-theme-folio .folio-admin-folders .folder-browser-toolbar{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(160px,1.7fr) minmax(145px,1fr) auto;gap:16px;align-items:end}
+body.admin-theme-folio .folio-admin-folders .folder-filter-field label{margin-bottom:8px;font-size:12px;color:var(--admin-muted);font-weight:500}
+body.admin-theme-folio .folio-admin-folders .folder-browser-toolbar .form-control{height:44px;min-height:44px;font-size:13px;box-shadow:none;border-color:var(--admin-line);border-radius:7px}
+body.admin-theme-folio .folio-admin-folders .folder-browser-toolbar .form-control[readonly]{background:var(--admin-soft);color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-folders .folder-filter-actions{gap:8px;align-self:end}
+body.admin-theme-folio .folio-admin-folders .folder-filter-actions .btn{min-height:44px;height:44px;padding:11px 13px;line-height:20px;font-size:12px}
+body.admin-theme-folio .folio-admin-folders .folder-browser-summary{gap:8px 20px;align-items:center;margin:0 0 20px;font-size:13px}
+body.admin-theme-folio .folio-admin-folders .folder-browser-summary .folder-count{font-weight:600}
+body.admin-theme-folio .folio-admin-folders .folder-browser-summary .text-muted{font-size:12px;line-height:1.8}
+body.admin-theme-folio .folio-admin-folders .panel{margin-bottom:18px;border:1px solid var(--admin-line);border-radius:12px;overflow:hidden}
+body.admin-theme-folio .folio-admin-folders .panel>.panel-heading{display:flex;align-items:center;gap:10px;padding:16px 20px;background:#fff;font-size:14px;font-weight:600}
+body.admin-theme-folio .folio-admin-folders .panel>.panel-heading .text-muted{font-size:12px;font-weight:400}
+body.admin-theme-folio .folio-admin-folders .table-responsive{border:0;margin:0}
+body.admin-theme-folio .folio-admin-folders .folder-table{min-width:760px;table-layout:fixed}
+body.admin-theme-folio .folio-admin-folders .folder-table.is-user{min-width:660px}
+body.admin-theme-folio .folio-admin-folders .folder-col-user{width:145px}
+body.admin-theme-folio .folio-admin-folders .folder-col-share{width:220px}
+body.admin-theme-folio .folio-admin-folders .folder-col-time{width:150px;font-size:12px}
+body.admin-theme-folio .folio-admin-folders .folder-col-count{width:80px}
+body.admin-theme-folio .folio-admin-folders .folder-col-id{width:60px}
+body.admin-theme-folio .folio-admin-folders .table>thead>tr>th{font-size:12px;white-space:nowrap;background:var(--admin-soft);padding:12px 16px}
+body.admin-theme-folio .folio-admin-folders .table>tbody>tr>td{padding:16px;border-color:var(--admin-line);font-size:13px;line-height:1.7;background:#fff}
+body.admin-theme-folio .folio-admin-folders .folder-entry{align-items:center;gap:10px;line-height:1.7}
+body.admin-theme-folio .folio-admin-folders .folder-entry>.fa{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:9px;background:#fff4d6;color:#a57817;font-size:20px}
+body.admin-theme-folio .folio-admin-folders .folder-entry strong{font-weight:600;color:var(--admin-text);overflow-wrap:anywhere}
+body.admin-theme-folio .folio-admin-folders .folder-entry:hover strong{color:var(--admin-primary)}
+body.admin-theme-folio .folio-admin-folders .folder-share-badge{margin:0 0 4px;padding:3px 8px;border-radius:5px;font-size:11px;line-height:18px;background:var(--admin-soft);color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-folders .folder-share-badge.label-success{background:#edf8f1;color:#286342}
+body.admin-theme-folio .folio-admin-folders .folder-share-detail{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-admin-folders .folder-share-detail.text-success{color:#286342}
+body.admin-theme-folio .folio-admin-folders .folder-browser-pagination{gap:8px;margin:4px 0 24px}
+body.admin-theme-folio .folio-admin-folders .folder-browser-pagination .btn{min-height:44px;padding:11px 15px;font-size:12px}
+body.admin-theme-folio .folio-admin-folders .folder-browser-pagination>span{color:var(--admin-muted);font-size:12px}
+body.admin-theme-folio .folio-admin-folders .folder-empty{padding:56px 24px;border:1px dashed var(--admin-line);border-radius:12px;background:#fff;font-size:13px;line-height:1.9;color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-folders .folder-empty:before{content:"";display:block;width:48px;height:38px;margin:0 auto 20px;border:2px solid #bbc7df;border-radius:7px;background:var(--admin-soft);clip-path:polygon(0 0,40% 0,50% 15%,100% 15%,100% 100%,0 100%)}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table{display:block;min-width:0;width:100%;padding:20px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table tbody>tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:12px 8px;padding:20px;border:1px solid var(--admin-line);border-radius:10px;background:#fff;transition:border-color .15s ease,background .15s ease;min-width:0;cursor:pointer}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table tbody>tr:hover{border-color:#aab9e5;background:#fafbff}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table tbody>tr>td{display:block;min-width:0;width:auto;padding:0;border:0;background:transparent;font-size:12px;white-space:normal}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table .folio-folder-cell-name{grid-column:1/-1;grid-row:1;padding-right:44px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-entry{display:flex;align-items:flex-start;flex-direction:column;gap:14px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-entry>.fa{width:44px;height:44px;flex-basis:44px;font-size:25px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-entry strong{font-size:15px;line-height:1.6}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table .folio-folder-cell-id{grid-column:2;grid-row:1;align-self:start;justify-self:end;padding-top:7px;color:var(--admin-muted);font-size:11px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folio-folder-cell-id:before{content:"#"}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table .folio-folder-cell-owner{grid-column:1;grid-row:2;color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-user-name{margin-top:1px;font-size:11px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table .folio-folder-cell-count{grid-column:2;grid-row:2;text-align:right;color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folio-folder-cell-count:before{content:attr(data-folio-column) " ";font-size:11px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table .folio-folder-cell-share{grid-column:1/-1;grid-row:3;padding-top:12px;border-top:1px solid var(--admin-line);line-height:1.6}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table .folio-folder-cell-time{grid-column:1/-1;grid-row:4;color:var(--admin-muted);font-size:11px}
+body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folio-folder-cell-time:before{content:attr(data-folio-column) " ";color:var(--admin-muted)}
+@media(max-width:1199px){body.admin-theme-folio .folio-admin-folders .folder-browser-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}body.admin-theme-folio .folio-admin-folders .folder-filter-actions{justify-content:flex-start}body.admin-theme-folio .folio-admin-folders .folio-folder-intro-tools{flex-direction:column;align-items:flex-end;gap:10px}}
+@media(max-width:767px){body.admin-theme-folio .folio-admin-folders .folio-folder-intro{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:20px}body.admin-theme-folio .folio-admin-folders .folio-folder-intro h1{font-size:26px}body.admin-theme-folio .folio-admin-folders .folio-folder-intro-tools{width:100%;flex-direction:row;align-items:center;justify-content:space-between}body.admin-theme-folio .folio-admin-folders .folder-browser-location{align-items:stretch;flex-direction:column;gap:12px;padding:16px}body.admin-theme-folio .folio-admin-folders .folder-browser-location>.btn{align-self:flex-start}body.admin-theme-folio .folio-admin-folders .folder-filter-panel{padding:16px}body.admin-theme-folio .folio-admin-folders .folder-browser-toolbar{grid-template-columns:minmax(0,1fr);gap:16px}body.admin-theme-folio .folio-admin-folders .folder-browser-toolbar .form-control{font-size:16px}body.admin-theme-folio .folio-admin-folders .folder-filter-actions{display:flex;flex-wrap:wrap}body.admin-theme-folio .folio-admin-folders .folder-filter-actions>.btn{flex:1}body.admin-theme-folio .folio-admin-folders .folder-browser-summary{align-items:flex-start;flex-direction:column}body.admin-theme-folio .folio-admin-folders .panel>.panel-heading{padding:16px}body.admin-theme-folio .folio-admin-folders .folder-file-table{min-width:760px}body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table{padding:16px}body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table tbody{gap:12px}body.admin-theme-folio .folio-admin-folders.folio-folders-ready[data-folio-folder-view=grid] .folder-table tbody>tr{padding:18px}}
+@media(max-width:767px){
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table{display:block;min-width:0;width:100%}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table tbody{display:block}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table tbody>tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:18px 16px;border-bottom:1px solid var(--admin-line)}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table tbody>tr:last-child{border-bottom:0}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table tbody>tr>td{display:block;min-width:0;width:auto;padding:0;border:0;background:#fff;overflow-wrap:anywhere;font-size:12px;white-space:normal}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-0{grid-column:2;grid-row:1;color:var(--admin-muted);font-size:11px}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-0:before{content:"#"}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-1{grid-column:1;grid-row:1;font-size:14px;font-weight:600}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-2{grid-column:2;grid-row:2;text-align:right;color:var(--admin-muted)}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-3{grid-column:1;grid-row:2;color:var(--admin-muted)}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-3:before{content:attr(data-folio-column) " "}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-4{grid-column:1;grid-row:3;color:var(--admin-text)}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-5{grid-column:1;grid-row:4;color:var(--admin-muted);font-size:11px}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-5:before{content:attr(data-folio-column) " "}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-6{grid-column:2;grid-row:3/5;align-self:center;text-align:right}
+ body.admin-theme-folio .folio-admin-folders.folio-folders-ready .folder-file-table .folio-folder-file-6>a{display:inline-flex;align-items:center;min-height:44px;padding:9px 10px;border:1px solid var(--admin-line);border-radius:7px;line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){body.admin-theme-folio .folio-admin-folders .folder-table tbody>tr{transition:none}}
