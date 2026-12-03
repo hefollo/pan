@@ -2,7 +2,7 @@
   "id": "folio",
   "name": "Folio · 序页",
   "description": "网盘式文件工作区：双层导航、文件夹与文件网格、网格/列表切换、文件详情侧栏和独立上传工作区。",
-  "version": "2.17.0",
+  "version": "2.17.1",
   "author": "pan",
   "engine": 1,
   "group": "layout",
@@ -249,6 +249,18 @@
       "type": "text",
       "label": "个人空间说明",
       "default": "文件、文件夹与分享，清晰地放在一起。"
+    },
+    {
+      "key": "logout_label",
+      "type": "text",
+      "label": "用户退出按钮文字",
+      "default": "退出登录"
+    },
+    {
+      "key": "logout_confirm",
+      "type": "text",
+      "label": "用户退出确认文字",
+      "default": "是否确定退出登录？"
     }
   ],
   "blocks": [

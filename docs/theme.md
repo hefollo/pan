@@ -670,3 +670,7 @@ Folio 2.6.5 对齐维护：Bootstrap 的 `.row`、`.panel-body`、`.nav-tabs` �
 ### Folio 2.17 套餐分类浏览
 
 `admin/set_pay` 默认布局加入 `theme.admin_plans_labels`（19项配置），独立 `admin-plans.css/js` 复用设置services适配器准备的原表格行。按 `plan-edit` 的原 `data-category/kind/enable` 分组筛选；无编辑节点的旧套餐按原分类/类型列判别停售，空分类独立处理。原15命名字段、AJAX接口和动作节点保持。只读显示修正不改原属性/值。`planTbody` 服务端替换后重建分组、计数和下拉，保留有效筛选；自身分组节点与已增强行标记避免MutationObserver递归。卸载断开observer和取消待执行帧。手机下拉与桌面按钮共享分类状态，二者均无name。站长已发布布局仍优先。
+
+### Folio 2.17.1 用户退出入口
+
+前台公共navbar覆盖模板补齐原 `./login.php?logout=1`，桌面顶栏与手机更多入口均受 `userlogin` 和 `logged_in` 双重条件限制；不绑定站点菜单配置，仍使用原退出确认。Folio新增 `logout_label` / `logout_confirm` 两个主题设置，后者在转义的 `data-confirm` 中输出，onclick只读取属性，避免引号进入JS字符串。桌面44px按钮、手机更多全宽44px退出行；不改变旧28主题模板和login.php的Cookie清理/回跳逻辑。
