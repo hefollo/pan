@@ -92,6 +92,7 @@ function theme_shell_open($id){
 		'description_html' => isset($conf['description']) ? $conf['description'] : '',
 		'guard_bg' => $guard_bg,
 		'is_file' => !empty($is_file),
+		'is_auth_page' => !empty($GLOBALS['_theme_auth_page']),
 		'style_ver' => asset_ver('assets/css/style.css'),
 		'style_url' => theme_css_bundle_url($id, 'style', ''),
 		'recolor_html' => theme_recolor_tag($id),
@@ -120,6 +121,7 @@ function theme_shell_close($id){
 		'theme_id' => $id,
 		'theme' => theme_vars($id),
 		'is_studio' => in_array($id, studio_family_keys(), true),
+		'is_auth_page' => !empty($GLOBALS['_theme_auth_page']),
 		'version' => VERSION,
 		'theme_scripts' => theme_asset_list($id, 'scripts'),
 	], $id);

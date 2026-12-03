@@ -9,6 +9,7 @@ return [
 	'scope' => 'front',
 	'description' => '广告内容在后台「广告公告位设置」里改',
 	'data' => function($cfg, &$ctx){
+		if(!empty($GLOBALS['_theme_auth_page']))return null;
 		global $conf;
 		include_once SYSTEM_ROOT.'script_manager.php';
 		return ['content_html' => mpimg_render_ads_html($conf)];

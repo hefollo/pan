@@ -2,7 +2,7 @@
   "id": "folio",
   "name": "Folio · 序页",
   "description": "网盘式文件工作区：双层导航、文件夹与文件网格、网格/列表切换、文件详情侧栏和独立上传工作区。",
-  "version": "2.21.0",
+  "version": "2.22.1",
   "author": "pan",
   "engine": 1,
   "group": "layout",
@@ -2668,6 +2668,12 @@
           "type": "text",
           "label": "展开入口",
           "default": "更多支持"
+        },
+        {
+          "key": "close_label",
+          "type": "text",
+          "label": "关闭按钮说明",
+          "default": "关闭二维码"
         }
       ]
     }
@@ -2679,7 +2685,8 @@
     "assets/density.js",
     "assets/context-sidebar.js",
     "assets/account-menu.js",
-    "assets/auth-page.js"
+    "assets/auth-page.js",
+    "assets/upload-support.js"
   ],
   "admin_scripts": [
     "assets/admin-files.js",

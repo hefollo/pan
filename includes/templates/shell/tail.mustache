@@ -25,4 +25,4 @@ try{localStorage.setItem('site_theme','{{theme_id}}');}catch(e){}
 {{#theme_scripts}}
 <script src="{{url}}"></script>
 {{/theme_scripts}}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6112564004010114"crossorigin="anonymous"></script>
+{{^is_auth_page}}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6112564004010114"crossorigin="anonymous"></script>{{/is_auth_page}}

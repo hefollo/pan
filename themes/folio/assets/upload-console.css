@@ -84,7 +84,7 @@ body.theme-folio #app .upload-message-body{font-size:13px;font-weight:500}
 body.theme-folio #app .upload-result-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:16px 0}
 body.theme-folio #app .folio-task-footnote{display:flex;align-items:flex-start;gap:7px;margin:auto 0 0;padding:15px 24px;border-top:1px solid var(--line);background:var(--surface-soft);color:var(--muted);font-size:11px;line-height:1.8}
 body.theme-folio #app .folio-task-footnote i{flex:none;margin-top:4px}
-body.theme-folio #app>.row:has(#fileInput)>div.folio-transfer-support[class*=col-]{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:start;gap:18px}
+body.theme-folio #app>.row:has(#fileInput)>div.folio-transfer-support[class*=col-]{display:block}
 body.theme-folio #app>.row:has(#fileInput)>div.folio-transfer-support:not(:has(.folio-upload-extra)){grid-template-columns:minmax(0,1fr)}
 body.theme-folio #app .folio-upload-rules.panel{margin:0;border:1px solid var(--line);border-radius:9px;background:var(--surface);box-shadow:none}
 body.theme-folio #app .folio-upload-rules>.panel-heading{padding:12px 18px;border:0;background:transparent!important;color:var(--text)!important}
@@ -92,15 +92,31 @@ body.theme-folio #app .folio-upload-rules .panel-title{font-size:13px;line-heigh
 body.theme-folio #app .folio-upload-rule-grid{display:flex;flex-wrap:wrap;gap:7px 24px;padding:0 18px 14px}
 body.theme-folio #app .folio-upload-rule-grid p{min-width:0;margin:0;color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
 body.theme-folio #app .folio-upload-rule-ip,body.theme-folio #app .folio-upload-rule-video{flex-basis:100%}
-body.theme-folio #app .folio-upload-extra{border:1px solid var(--line);border-radius:9px;background:var(--surface)}
-body.theme-folio #app .folio-upload-extra>summary{display:flex;align-items:center;gap:9px;min-height:48px;padding:12px 16px;list-style:none;color:var(--muted);font-size:12px;cursor:pointer}
+body.theme-folio #app .folio-upload-extra{position:relative;flex:none;width:fit-content;max-width:100%;margin:0 0 0 auto;border:0;border-radius:7px;background:transparent}
+body.theme-folio #app .folio-upload-extra>summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 11px;border:1px solid var(--line);border-radius:7px;background:var(--surface);list-style:none;color:var(--muted);font-size:12px;line-height:20px;cursor:pointer}
+body.theme-folio #app .folio-upload-extra>summary:hover,body.theme-folio #app .folio-upload-extra[open]>summary{border-color:var(--drop-line);background:var(--tint);color:var(--primary)}
+body.theme-folio #app .folio-upload-extra>summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 body.theme-folio #app .folio-upload-extra>summary::-webkit-details-marker{display:none}
-body.theme-folio #app .folio-upload-extra>summary>i:last-child{margin-left:auto}
+body.theme-folio #app .folio-upload-extra>summary>i:last-child{margin-left:3px;font-size:10px}
 body.theme-folio #app .folio-upload-extra[open]>summary>i:last-child{transform:rotate(180deg)}
 body.theme-folio #app .folio-upload-extra .panel{margin:0;border:0;border-radius:0;box-shadow:none}
 body.theme-folio #app .folio-upload-extra .panel-heading{padding:8px 16px;border:0;background:transparent;color:var(--text)}
 body.theme-folio #app .folio-upload-extra .panel-title{font-size:12px}
 body.theme-folio #app .folio-upload-extra .panel-body{padding:12px}
+body.theme-folio #app .folio-upload-rules.has-support>.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+body.theme-folio #app .folio-upload-rules.has-support>.panel-heading>.panel-title{min-width:0}
+body.theme-folio #app .folio-upload-extra:not(.is-enhanced)>.folio-upload-extra-content{width:240px;max-width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+body.theme-folio .folio-support-popover{position:fixed;z-index:1080;width:264px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 12px 36px #18243e24;color:var(--text);text-align:left}
+body.theme-folio .folio-support-popover[hidden]{display:none!important}
+body.theme-folio .folio-support-popover>.panel{margin:0;border:0;border-radius:8px;background:transparent;box-shadow:none;overflow:hidden}
+body.theme-folio .folio-support-popover .panel-heading{padding:10px 42px 10px 12px!important;border:0!important;background:transparent!important;color:var(--text)!important}
+body.theme-folio .folio-support-popover .panel-title{margin:0;color:var(--text)!important;font-size:13px;line-height:22px}
+body.theme-folio .folio-support-popover .panel-body{padding:8px 12px 14px}
+body.theme-folio .folio-support-popover img{display:block;width:200px!important;height:auto!important;max-width:100%;max-height:min(50vh,325px);margin:0 auto;object-fit:contain;border-radius:8px}
+body.theme-folio .folio-support-close{position:absolute;top:7px;right:7px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
+body.theme-folio .folio-support-close[hidden]{display:none!important}
+body.theme-folio .folio-support-close:hover{background:var(--surface-soft);color:var(--text)}
+body.theme-folio .folio-support-close:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
 @media(min-width:1600px){body.theme-folio #app .folio-upload-panel{gap:24px}}
 @media(max-width:1279px){
  body.theme-folio #app .folio-upload-panel{gap:16px}
@@ -159,4 +175,5 @@ body.theme-folio #app .folio-upload-extra .panel-body{padding:12px}
  body.theme-folio #app .upload-result-actions .upload-link-btn{min-height:44px}
  body.theme-folio #app .folio-task-footnote{padding:13px 16px}
  body.theme-folio #app .folio-upload-extra{display:none}
+ body.theme-folio .folio-support-popover{display:none}
 }

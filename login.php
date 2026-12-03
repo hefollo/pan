@@ -406,6 +406,8 @@ $_SESSION['mail_token'] = $mail_token;
 $captcha_question = is_captcha_open() ? make_captcha() : '';
 
 $title = '用户登录 - ' . $conf['title'];
+// 认证页面只输出登录内容；不改站点公告/广告配置或认证接口。
+$GLOBALS['_theme_auth_page'] = true;
 include SYSTEM_ROOT.'header.php';
 ?>
 <?php

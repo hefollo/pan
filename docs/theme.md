@@ -705,3 +705,13 @@ Folio head以转义的 `data-folio-default-view` 传入有效默认值，内容�
 上传页改用 `.folio-transfer-composer` 和 `.folio-transfer-feedback` 两个工作区。桌面左侧为新建上传，访问选项紧接拖放区下方；右侧展示本批次任务、成功数量、文件状态与链接。1099px及以下合为单列，767px及以下使用任务卡片和44px操作按钮。长文件名允许换行，任务列表跟随整页滚动。
 
 继续保留原上传字段、Vue绑定、队列状态和链接复制处理器，不新增上传协议或后端逻辑。空态、忙碌态与完成提示均使用原上传器数据；未上传测试状态仅用于隔离页面的布局验证。样式集中于 `upload-console.css`，不需重建基础bundle；已发布的自定义布局仍优先，完整新结构需使用上传默认布局。
+
+### Folio 2.22 上传页支持入口
+
+`theme.upload_support` 保留原 `common.reward` 子块的显示条件和图片数据。`upload-support.js` 沿主题原 scripts 资源机制加载，将原 details 节点移到同组上传提示标题右侧，不覆盖站长已发布布局；不存在提示块时保留原位置作为回退。
+
+增强后的图片容器放在 body 中，按入口坐标固定定位并避让顶栏/公告。原生 details 负责按钮与键盘展开，脚本同步 aria-expanded、关闭和焦点恢复；外点/焦点离开/Esc/窗口失焦收起，滚动时更新坐标，入口离开视口时收起。关闭按钮说明 `close_label` 可配置。禁用JS时使用原生 details 行内展开，不保留220px侧列。手机仍隐藏；短屏允许浮层内容内部滚动以保留关闭入口。
+
+### 登录页不加载公告与广告
+
+`login.php` 仅在正常HTML分支、输出header前设置请求内 `_theme_auth_page` 标记。公共 `common.notice`、`common.ads_banner` 与 `shell.ads` 数据回调在该标记下不渲染，公共外壳向head/tail传入 `is_auth_page`，系统head和Folio head、公共tail据此跳过AdSense标记与脚本。注册/找回与登录共用同页，因此适用相同条件；不改认证AJAX、后台广告配置或数据库。自定义外壳应沿用该条件，避免自行写死广告加载器。
