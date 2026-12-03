@@ -2,7 +2,7 @@
   "id": "folio",
   "name": "Folio · 序页",
   "description": "网盘式文件工作区：双层导航、文件夹与文件网格、网格/列表切换、文件详情侧栏和独立上传工作区。",
-  "version": "2.25.1",
+  "version": "2.27.0",
   "author": "pan",
   "engine": 1,
   "group": "layout",
@@ -21,7 +21,9 @@
     "assets/auth-page.css",
     "assets/upload-console.css",
     "assets/purchase-workspace.css",
-    "assets/front-navigation.css"
+    "assets/front-navigation.css",
+    "assets/file-view.css",
+    "assets/editor.css"
   ],
   "admin_styles": [
     "assets/admin.css",
@@ -2709,7 +2711,9 @@
     "assets/account-menu.js",
     "assets/auth-page.js",
     "assets/upload-support.js",
-    "assets/purchase-workspace.js"
+    "assets/purchase-workspace.js",
+    "assets/file-view.js",
+    "assets/editor.js"
   ],
   "admin_scripts": [
     "assets/admin-files.js",

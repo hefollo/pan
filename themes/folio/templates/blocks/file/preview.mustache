@@ -1,0 +1,25 @@
+<header class="folio-file-header">
+  <div class="folio-file-heading">
+    <a class="folio-file-back" href="./" aria-label="返回文件列表" title="返回文件列表"><i class="fa fa-angle-left" aria-hidden="true"></i></a>
+    <span class="folio-file-type-icon" aria-hidden="true"><i class="fa {{icon}}"></i></span>
+    <div class="folio-file-title"><span class="folio-file-eyebrow">文件查看 <span>/ {{type_label}}</span></span><h1>{{{name_html}}}</h1><p>{{size}}<span aria-hidden="true">·</span>{{addtime}}{{#has_password}}<span class="folio-file-lock"><i class="fa fa-lock" aria-hidden="true"></i> 密码保护</span>{{/has_password}}</p></div>
+  </div>
+  <div class="folio-file-primary-actions">
+    {{#is_available}}<a href="{{downurl_html}}" class="btn btn-primary"><i class="fa fa-download" aria-hidden="true"></i> {{cfg.download_text}}</a>{{/is_available}}
+    {{^is_available}}<span class="folio-file-status">{{#is_pending}}待审核{{/is_pending}}{{^is_pending}}已屏蔽{{/is_pending}}</span>{{/is_available}}
+  </div>
+</header>
+<section class="folio-file-stage" aria-labelledby="folio-preview-title">
+  <div class="folio-file-stage-bar"><h2 id="folio-preview-title"><i class="fa fa-eye" aria-hidden="true"></i> 文件预览</h2>{{#is_available}}<span>{{type_label}}</span>{{/is_available}}</div>
+  {{#is_available}}
+  {{#is_image}}<div class="folio-file-canvas folio-file-image"><a href="{{viewurl}}" target="_blank" rel="noopener" title="在新窗口查看原图"><img alt="{{{name_html}}}" src="{{viewurl}}"></a><span class="folio-file-canvas-hint"><i class="fa fa-expand" aria-hidden="true"></i> 点击图片查看原图</span></div>{{/is_image}}
+  {{#is_audio}}<div class="folio-file-canvas folio-file-audio"><span class="folio-file-media-icon" aria-hidden="true"><i class="fa fa-music"></i></span><h3>{{{name_html}}}</h3><p>点击播放，在线收听</p><div id="aplayer"></div></div>{{/is_audio}}
+  {{#is_video}}<div class="folio-file-canvas folio-file-video"><div class="videoplayer"></div></div>{{/is_video}}
+  {{#is_other}}
+    {{#text_viewable}}<iframe class="folio-file-document" src="{{embedded_text_url}}" title="文本文件预览" referrerpolicy="no-referrer"></iframe><div class="folio-file-preview-footer"><span>文本与代码预览</span><a href="{{texturl_html}}" target="_blank" rel="noopener">{{cfg.view_text}} <i class="fa fa-external-link" aria-hidden="true"></i></a></div>{{/text_viewable}}
+    {{^text_viewable}}{{#is_pdf}}<iframe class="folio-file-document" src="{{viewurl}}" title="PDF 文件预览" referrerpolicy="no-referrer"></iframe><div class="folio-file-preview-footer"><span>浏览器未能显示时，可下载后查看</span><a href="{{viewurl}}" target="_blank" rel="noopener">新窗口打开 <i class="fa fa-external-link" aria-hidden="true"></i></a></div>{{/is_pdf}}
+    {{^is_pdf}}<div class="folio-file-canvas folio-file-unavailable"><span class="folio-file-media-icon" aria-hidden="true"><i class="fa {{icon}}"></i></span><h3>{{type_label}} 文件</h3><p>此格式暂不支持直接预览，可下载到本地查看。</p>{{#office_url_html}}<a href="{{office_url_html}}" class="btn" target="_blank" rel="noopener"><i class="fa fa-external-link" aria-hidden="true"></i> {{cfg.office_text}}</a>{{/office_url_html}}</div>{{/is_pdf}}{{/text_viewable}}
+  {{/is_other}}
+  {{/is_available}}
+  {{^is_available}}<div class="folio-file-canvas folio-file-unavailable"><span class="folio-file-media-icon" aria-hidden="true"><i class="fa {{#is_pending}}fa-clock-o{{/is_pending}}{{^is_pending}}fa-ban{{/is_pending}}"></i></span><h3>{{#is_pending}}文件正在审核{{/is_pending}}{{^is_pending}}此文件暂不可访问{{/is_pending}}</h3><p>{{#is_video_blocked}}{{blocked_text}}{{/is_video_blocked}}{{^is_video_blocked}}{{#is_pending}}审核通过后即可预览和下载，请稍后再试。{{/is_pending}}{{^is_pending}}该文件已被屏蔽，暂时无法预览或下载。{{/is_pending}}{{/is_video_blocked}}</p></div>{{/is_available}}
+</section>

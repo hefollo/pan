@@ -20,6 +20,7 @@ return [
 		$d = $ctx['data'];
 		$row = $d['row'];
 		return [
+			'file_label' => html_entity_decode($row['name'], ENT_QUOTES | ENT_HTML5, 'UTF-8'),
 			'file_name_html' => $d['file_name'],
 			'type' => $row['type'],
 			'size' => size_format($row['size']),

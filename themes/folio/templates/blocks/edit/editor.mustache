@@ -1,0 +1,26 @@
+<main class="container folio-editor-workspace" data-folio-editor data-converted="{{#converted}}1{{/converted}}{{^converted}}0{{/converted}}">
+  <header class="folio-editor-header">
+    <div class="folio-editor-heading"><a class="folio-editor-back" href="./?m=mine" aria-label="{{cfg.mine_text}}" title="{{cfg.mine_text}}"><i class="fa fa-angle-left" aria-hidden="true"></i></a><span class="folio-editor-file-icon" aria-hidden="true"><i class="fa fa-file-code-o"></i></span><div class="folio-editor-title"><span>{{cfg.title}}</span><h1>{{file_label}}</h1><p><span class="folio-editor-type">{{type}}</span><span aria-hidden="true">·</span><span id="file_size_text">{{size}}</span><span aria-hidden="true">·</span><span id="file_encoding_text">{{{encoding_html}}}</span></p></div></div>
+    <a id="view_file_link" href="{{view_url_html}}" class="btn" target="_blank" rel="noopener"><i class="fa fa-external-link" aria-hidden="true"></i> {{cfg.view_text}}</a>
+  </header>
+  <section class="folio-editor-panel" aria-label="文本编辑工作区">
+    <div class="folio-editor-toolbar">
+      <div class="folio-editor-file-tab"><i class="fa fa-file-text-o" aria-hidden="true"></i><span>{{file_label}}</span><i class="folio-editor-dirty-dot" data-editor-dirty hidden aria-hidden="true"></i></div>
+      <div class="folio-editor-tools">
+        <button type="button" data-editor-find aria-expanded="false" aria-controls="folio-editor-search"><i class="fa fa-search" aria-hidden="true"></i><span>查找</span></button>
+        <button type="button" data-editor-wrap aria-pressed="false"><i class="fa fa-align-left" aria-hidden="true"></i><span>换行</span></button>
+        <label class="folio-editor-font-label" for="folio-editor-font">字号<select id="folio-editor-font" aria-label="编辑器字号"><option value="14">14</option><option value="16">16</option><option value="18">18</option><option value="20">20</option></select></label>
+        <button type="button" id="save_editor" class="btn btn-primary"><i class="fa fa-save" aria-hidden="true"></i><span>{{cfg.save_text}}</span><kbd>Ctrl S</kbd></button>
+      </div>
+    </div>
+    <div class="folio-editor-search" id="folio-editor-search" hidden>
+      <label class="sr-only" for="folio-editor-query">查找文本</label><input type="search" id="folio-editor-query" placeholder="查找当前文件中的文本" autocomplete="off"><span data-editor-matches role="status" aria-live="polite"></span><button type="button" data-editor-previous aria-label="上一个匹配"><i class="fa fa-angle-up" aria-hidden="true"></i></button><button type="button" data-editor-next aria-label="下一个匹配"><i class="fa fa-angle-down" aria-hidden="true"></i></button><button type="button" data-editor-search-close aria-label="关闭查找"><i class="fa fa-times" aria-hidden="true"></i></button>
+    </div>
+    <p class="folio-editor-feedback" data-editor-error role="alert" hidden></p>
+    <input type="hidden" id="file_id" value="{{id}}"><input type="hidden" id="csrf_token" value="{{csrf_html}}">
+    <div class="folio-editor-surface"><div class="folio-editor-gutter" aria-hidden="true"><pre data-editor-lines>1</pre></div><textarea id="file_content" aria-label="文件内容" aria-describedby="folio-editor-help" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off">
+{{{content_html}}}</textarea></div>
+    <footer class="folio-editor-statusbar"><span class="folio-editor-save-state" data-editor-state="clean"><i aria-hidden="true"></i><span data-editor-save-status role="status" aria-live="polite">已载入，尚无修改</span></span><div class="folio-editor-position"><span data-editor-position>行 1，列 1</span><span data-editor-line-count>1 行</span><span data-editor-bytes></span></div></footer>
+  </section>
+  <div class="folio-editor-footnote"><p id="folio-editor-help"><i class="fa fa-info-circle" aria-hidden="true"></i> 支持 Ctrl / ⌘ + S 保存；Tab 键可移出编辑区。单文件上限 <span data-editor-limit>{{max}}</span>。</p>{{#converted}}<p class="folio-editor-encoding-note" data-editor-conversion><i class="fa fa-exchange" aria-hidden="true"></i> 当前内容已转换为可编辑文本，保存后文件编码将变为 UTF-8。</p>{{/converted}}</div>
+</main>

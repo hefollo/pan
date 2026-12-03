@@ -30,6 +30,7 @@ return [
 				'audio' => $ft == 2,
 				'video' => $video_ok,
 				'name_json' => json_encode($d['name'], JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT) ?: '""',
+				'viewurl_json' => json_encode($d['viewurl_all'], JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP) ?: '""',
 				'viewurl_all_html' => $d['viewurl_all'],
 				'hls' => $d['type'] == 'm3u8',
 				'flv' => $d['type'] == 'flv' || $d['type'] == 'f4v',
@@ -37,6 +38,14 @@ return [
 			], $ctx['theme_id']), 10);
 		}
 		return [
+			// 主题查看工作区使用的只读展示字段，不改变预览或下载权限。
+			'type_label' => strtoupper($d['type'] ?: 'FILE'),
+			'addtime' => $row['addtime'],
+			'is_available' => intval($row['block']) === 0,
+			'is_pending' => intval($row['block']) === 2,
+			'has_password' => !empty($row['pwd']),
+			'is_pdf' => strtolower($d['type']) === 'pdf',
+			'embedded_text_url' => (isset($d['previewurl']) ? $d['previewurl'] : $d['texturl']).'&preview=1',
 			'title_html' => $d['title'],
 			//带密码的地址里有 '&'，写进属性必须转义，否则像 &copy 这种会被当成实体解析，图片加载不出来
 			'viewurl' => $d['viewurl'],

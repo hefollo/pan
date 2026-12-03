@@ -24,6 +24,7 @@ return [
 		$row = $d['row'];
 		theme_defer('file.manage', theme_tpl_render('blocks/file/manage_scripts', [], $ctx['theme_id']), 20);
 		return [
+			'file_page_url' => $d['thisurl'],
 			'is_mine' => $d['is_mine'],
 			'is_media' => $d['filetype'] != 0,
 			'is_player' => $d['filetype'] >= 2,

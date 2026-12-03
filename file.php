@@ -84,8 +84,15 @@ if($view_type == 'image'){
     $office_url = 'https://view.officeapps.live.com/op/view.aspx?src='.rawurlencode($downurl_all);
   }
 }
-//设了访问密码又没给对：只弹个输入框，不出页面内容，也没有页脚（和以前一样）
-if(!check_file_pwd($row, $pwd)){ ?>
+// 密码验证仍用原规则；Folio提供页内表单，其它外观保留原弹窗流程。
+if(!check_file_pwd($row, $pwd)){
+  if(in_array('folio', theme_chain($site_theme), true)){
+    echo theme_tpl_render('blocks/file/access', ['hash'=>$hash, 'password_error'=>is_string($pwd) && $pwd !== ''], $site_theme);
+    include SYSTEM_ROOT.'footer.php';
+    echo theme_deferred_html();
+    exit('</body></html>');
+  }
+?>
 <div class="container">
     <div class="row">
   <meta http-equiv="content-type" content="text/html;charset=utf-8"/>

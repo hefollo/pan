@@ -26,6 +26,10 @@ Folio 2.25 的 `front-navigation.js/css` 用于 index/sponsor/violation 和 user
 
 `FolioPageLife.add()` 登记本页持有的释放函数，`guard()` 返回是否允许离页。共享文件脚本只在该对象存在时登记清理，监听器使用自有命名空间；不能清空其它模块的document事件。原PanList保留列表内刷新，并通过owns把跨页历史交给Folio导航。页面HTML不做内存缓存，历史只保存滚动位置；非目标页、认证状态改变、预览和不支持的环境保留完整导航。
 
+Folio 2.26 的 `layouts/file.json`、`blocks/file/*` 与 `file-view.js/css` 提供文件查看工作区。共享 `file.preview`/`file.tabs` 卡片仅补充只读展示字段；原播放器、复制与管理脚本继续使用，Folio播放器模板为资源加载失败提供原生控件降级。文本嵌入现有 `preview.php?preview=1`，保留它的CSP与权限检查；密码表单仍由 `check_file_pwd()` 校验。脚本只移动旧布局的原节点，不写回发布布局。密码未验证时不渲染文件预览、外链或管理内容；非Folio仍走原访问分支。
+
+Folio 2.27 覆盖 `blocks/edit/editor` 与 `blocks/edit/scripts`，使用 `editor.js/css` 提供编辑工作台。原 `#file_content`、`#file_id`、`#csrf_token` 等标记保持；脚本等 DOM 完整后读取页脚配置，再调用原 `saveFileContent`。成功快照取本次发送内容；保存期间新输入继续保持脏状态，失败不清空内容。回包 `hash` 是内容 MD5，不能用它替代查看地址中的分享 token。行号只渲染当前视口；自动换行时隐藏逻辑行号，Tab 保持原生焦点导航。模板在 textarea 开头补一个供 HTML 解析器消费的换行，确保文件本身的首个空行不被吞掉。其它主题继续使用原模板和脚本。
+
 ## 0. 三个概念
 
 | 概念 | 是什么 | 谁来改 |

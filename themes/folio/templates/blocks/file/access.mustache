@@ -1,0 +1,9 @@
+<main class="container folio-file-access">
+  <section class="folio-file-access-card" aria-labelledby="folio-access-title">
+    <a href="./" class="folio-file-access-back"><i class="fa fa-angle-left" aria-hidden="true"></i> 返回文件列表</a>
+    <span class="folio-file-access-icon" aria-hidden="true"><i class="fa fa-lock"></i></span>
+    <span class="folio-file-eyebrow">受保护的文件</span><h1 id="folio-access-title">输入密码，查看文件</h1><p>此文件设置了访问密码，请向分享者获取后继续。</p>
+    <form action="./file.php" method="get"><input type="hidden" name="hash" value="{{hash}}"><label for="folio-file-password">访问密码</label><input id="folio-file-password" name="pwd" type="password" required autocomplete="off" autofocus{{#password_error}} aria-invalid="true" aria-describedby="folio-password-error"{{/password_error}}>{{#password_error}}<p id="folio-password-error" class="folio-file-password-error" role="alert">密码不正确，请确认后重新输入。</p>{{/password_error}}<button type="submit" class="btn btn-primary"><i class="fa fa-unlock-alt" aria-hidden="true"></i> 验证并查看</button></form>
+    <p class="folio-file-access-footnote"><i class="fa fa-shield" aria-hidden="true"></i> 验证通过后可查看预览与下载链接</p>
+  </section>
+</main>

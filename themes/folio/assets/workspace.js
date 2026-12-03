@@ -107,7 +107,7 @@
   }
   body.classList.add('folio-enhanced'); view(storedView()); decorate();
   var path = location.pathname.split('/').pop();
-  var labels = { 'upload.php':'上传工作区', 'user.php':'我的网盘', 'buy.php':'购买套餐', 'api.php':'上传 API', 'sponsor.php':'赞助名单', 'violation.php':'违规公示', 'login.php':'账号登录', 'edit.php':'在线编辑' };
+  var labels = { 'file.php':'文件查看', 'upload.php':'上传工作区', 'user.php':'我的网盘', 'buy.php':'购买套餐', 'api.php':'上传 API', 'sponsor.php':'赞助名单', 'violation.php':'违规公示', 'login.php':'账号登录', 'edit.php':'在线编辑' };
   var label = labels[path] || '文件广场';
   all('[data-folio-location]').forEach(function (el) { el.textContent = label; });
   function onClick(event) {
