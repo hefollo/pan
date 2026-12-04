@@ -82,6 +82,23 @@
     });
   }
   var tabs = tools && tools.querySelector('.folio-file-tabs');
+  var reward = document.querySelector('.folio-file-reward'), panels = tools && tools.querySelector('.folio-file-tab-content');
+  // 后台启用且实际输出奖励时，才添加入口；移动原卡片，不复制二维码或配置。
+  if (tabs && panels && reward && window.jQuery && jQuery.fn.tab && !document.getElementById('folio-reward-tab')) {
+    var rewardItem = document.createElement('li'), rewardTab = document.createElement('a'), rewardIcon = document.createElement('i');
+    rewardTab.id = 'folio-reward-tab'; rewardTab.href = '#folio-reward-panel'; rewardTab.setAttribute('data-toggle', 'tab');
+    rewardTab.setAttribute('role', 'tab'); rewardTab.setAttribute('aria-controls', 'folio-reward-panel'); rewardTab.setAttribute('aria-selected', 'false');
+    rewardTab.setAttribute('aria-label', '扫码领红包'); rewardTab.title = '扫码领红包';
+    rewardIcon.className = 'fa fa-qrcode'; rewardIcon.setAttribute('aria-hidden', 'true');
+    var rewardLabel = document.createElement('span'), rewardShortLabel = document.createElement('span');
+    rewardLabel.className = 'folio-reward-label-full'; rewardLabel.textContent = '扫码领红包';
+    rewardShortLabel.className = 'folio-reward-label-short'; rewardShortLabel.textContent = '领红包';
+    rewardTab.appendChild(rewardIcon); rewardTab.appendChild(rewardLabel); rewardTab.appendChild(rewardShortLabel); rewardItem.appendChild(rewardTab); tabs.appendChild(rewardItem);
+    var rewardPanel = document.createElement('section'); rewardPanel.id = 'folio-reward-panel'; rewardPanel.className = 'tab-pane folio-file-reward-pane';
+    rewardPanel.setAttribute('role', 'tabpanel'); rewardPanel.setAttribute('aria-labelledby', rewardTab.id); rewardPanel.appendChild(reward); panels.appendChild(rewardPanel);
+    if (side) { side.classList.toggle('folio-file-one-support', side.children.length === 1); side.hidden = !side.children.length; }
+  }
+  if (tabs) tabs.style.setProperty('--folio-file-tab-count', tabs.children.length);
   var shareButton = document.querySelector('.folio-file-share-button'), shareField = document.getElementById('folio-share-link');
   // 顶部复制不依赖当前页签是否显示，仍使用原Clipboard与成功反馈。
   if (shareButton && shareField) { shareButton.setAttribute('data-clipboard-text', shareField.value); shareButton.removeAttribute('data-clipboard-target'); }
@@ -98,7 +115,7 @@
     var caption = context.querySelector('.folio-side-label'); if (caption) caption.textContent = '本文件';
     var sections = [{target:stage, label:stage.querySelector('h2').textContent.trim(), icon:'fa-eye'}];
     if (tabs) Array.prototype.forEach.call(tabs.querySelectorAll('a[href]'), function (tab) {
-      var target = document.querySelector(tab.getAttribute('href')); if (target) sections.push({target:target, label:tab.textContent.trim(), icon:'fa-angle-right', tab:tab});
+      var target = document.querySelector(tab.getAttribute('href')); if (target) sections.push({target:target, label:tab.getAttribute('aria-label') || tab.textContent.trim(), icon:'fa-angle-right', tab:tab});
     });
     sections.forEach(function (section, index) {
       if (!section.target.id) section.target.id = 'folio-file-section-' + index;
