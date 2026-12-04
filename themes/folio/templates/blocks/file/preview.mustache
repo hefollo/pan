@@ -2,15 +2,17 @@
   <div class="folio-file-heading">
     <a class="folio-file-back" href="./" aria-label="返回文件列表" title="返回文件列表"><i class="fa fa-angle-left" aria-hidden="true"></i></a>
     <span class="folio-file-type-icon" aria-hidden="true"><i class="fa {{icon}}"></i></span>
-    <div class="folio-file-title"><span class="folio-file-eyebrow">文件查看 <span>/ {{type_label}}</span></span><h1>{{{name_html}}}</h1><p>{{size}}<span aria-hidden="true">·</span>{{addtime}}{{#has_password}}<span class="folio-file-lock"><i class="fa fa-lock" aria-hidden="true"></i> 密码保护</span>{{/has_password}}</p></div>
+    <div class="folio-file-title"><span class="folio-file-eyebrow">云端文件 <span>{{type_label}}</span></span><h1 title="{{name_html}}">{{{name_html}}}</h1><p><span>{{size}}</span><span aria-hidden="true">·</span><span>{{addtime}}</span>{{#has_password}}<span class="folio-file-lock"><i class="fa fa-lock" aria-hidden="true"></i> 密码保护</span>{{/has_password}}</p></div>
   </div>
   <div class="folio-file-primary-actions">
-    {{#is_available}}<a href="{{downurl_html}}" class="btn btn-primary"><i class="fa fa-download" aria-hidden="true"></i> {{cfg.download_text}}</a>{{/is_available}}
+    {{#is_available}}<button type="button" class="copy-btn folio-file-share-button" data-clipboard-target="#folio-share-link" aria-label="复制分享链接" title="复制分享链接"><i class="fa fa-link" aria-hidden="true"></i><span class="folio-file-action-label">复制分享链接</span></button>{{/is_available}}
+    {{#is_available}}<a href="{{downurl_html}}" class="btn btn-primary" aria-label="{{cfg.download_text}}" title="{{cfg.download_text}}"><i class="fa fa-download" aria-hidden="true"></i><span class="folio-file-action-label">{{cfg.download_text}}</span></a>{{/is_available}}
     {{^is_available}}<span class="folio-file-status">{{#is_pending}}待审核{{/is_pending}}{{^is_pending}}已屏蔽{{/is_pending}}</span>{{/is_available}}
   </div>
 </header>
 <section class="folio-file-stage" aria-labelledby="folio-preview-title">
-  <div class="folio-file-stage-bar"><h2 id="folio-preview-title"><i class="fa fa-eye" aria-hidden="true"></i> 文件预览</h2>{{#is_available}}<span>{{type_label}}</span>{{/is_available}}</div>
+  <div class="folio-file-stage-bar"><h2 id="folio-preview-title"><i class="fa fa-eye" aria-hidden="true"></i> 内容预览 {{#is_available}}<span class="folio-file-format">{{type_label}}</span>{{/is_available}}</h2><button type="button" class="folio-file-expand" data-folio-preview-expand aria-pressed="false" hidden><i class="fa fa-expand" aria-hidden="true"></i><span>放大预览</span></button></div>
+  <span class="sr-only" role="status" data-folio-preview-status></span>
   {{#is_available}}
   {{#is_image}}<div class="folio-file-canvas folio-file-image"><a href="{{viewurl}}" target="_blank" rel="noopener" title="在新窗口查看原图"><img alt="{{{name_html}}}" src="{{viewurl}}"></a><span class="folio-file-canvas-hint"><i class="fa fa-expand" aria-hidden="true"></i> 点击图片查看原图</span></div>{{/is_image}}
   {{#is_audio}}<div class="folio-file-canvas folio-file-audio"><span class="folio-file-media-icon" aria-hidden="true"><i class="fa fa-music"></i></span><h3>{{{name_html}}}</h3><p>点击播放，在线收听</p><div id="aplayer"></div></div>{{/is_audio}}

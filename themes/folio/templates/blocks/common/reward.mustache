@@ -1,0 +1,15 @@
+{{#is_file_page}}<section class="folio-file-reward" aria-labelledby="folio-file-reward-title">
+<header{{#bg}} style="background-color:{{bg}}"{{/bg}}><div><h2 id="folio-file-reward-title"><i class="fa fa-qrcode" aria-hidden="true"></i> {{{title_html}}}</h2><p>使用手机扫码</p></div></header>
+<div class="folio-file-reward-content"><a href="{{image}}" target="_blank" rel="noopener" aria-label="查看二维码大图"><img alt="{{alt}}" src="{{image}}" decoding="async"><span>查看大图 <i class="fa fa-external-link" aria-hidden="true"></i></span></a></div>
+</section>{{/is_file_page}}{{^is_file_page}}<div class="panel panel-default hidden-xs">
+<div class="panel-heading"{{#bg}} style="background-color:{{bg}}"{{/bg}}>
+<h3 class="panel-title"><i class="fa fa-qrcode"></i> {{{title_html}}}</h3>
+</div>
+<div class="panel-body text-center">
+{{#cfg.qr_comment}}
+<!--<img alt="浜岀淮鐮? src="//api.qrserver.com/v1/create-qr-code/?size=180x180&margin=10&data={{{thisurl_enc_html}}}">-->
+{{/cfg.qr_comment}}
+<img alt="{{alt}}" src="{{image}}" style="width: 200px; height: 325px; max-width: 100%; object-fit: contain; border-radius: 8px;">
+</div>
+</div>
+{{/is_file_page}}

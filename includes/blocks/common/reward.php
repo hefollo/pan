@@ -19,6 +19,7 @@ return [
 		$image = isset($conf['file_reward_image']) && $conf['file_reward_image'] !== '' ? $conf['file_reward_image'] : 'includes/sponsor/images/zhifubaohb.jpg';
 		if(!$enable || empty($image))return null;
 		return [
+			'is_file_page' => isset($ctx['page']) && $ctx['page'] === 'file',
 			'title_html' => $title,
 			'alt' => strip_tags($title),
 			'image' => $image,

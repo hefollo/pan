@@ -115,7 +115,9 @@ body.theme-folio .folio-browser .table-responsive{border:0;overflow:visible;marg
 body.theme-folio .uc-filelist,body.theme-folio .filelist{width:100%;margin:0;background:none;font-size:12px}
 body.theme-folio .uc-filelist th,body.theme-folio .filelist th{padding:12px 10px;border:0;border-bottom:1px solid var(--line);background:#f8f9fc;color:var(--muted);font-size:10px;font-weight:500}
 body.theme-folio .uc-filelist td,body.theme-folio .filelist td{height:64px;padding:10px;border:0;border-bottom:1px solid #edf0f6;background:none;vertical-align:middle;color:var(--text)}
-body.theme-folio .folio-browser tbody tr{position:relative}.folio-browser tbody tr:focus{outline:2px solid var(--primary);outline-offset:2px}
+body.theme-folio .folio-browser tbody tr{position:relative}
+/* Keep row selection/focus inside its bounds so adjacent hover backgrounds cannot cover it. */
+body.theme-folio .folio-browser tbody>tr.folio-selected,body.theme-folio .folio-browser tbody>tr:focus{outline:2px solid var(--primary)!important;outline-offset:-2px!important}
 body.theme-folio .uc-col-time,body.theme-folio .fl-time{font-size:10px;color:var(--muted)!important}.uc-col-size{font-size:11px}
 body.theme-folio .uc-name{max-width:250px;font-size:12px;font-weight:550;color:var(--text)}
 body.theme-folio .uc-acts,body.theme-folio .file-actions{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
@@ -144,7 +146,8 @@ body.theme-folio.folio-grid .folio-browser table,body.theme-folio.folio-grid .fo
 body.theme-folio.folio-grid .folio-browser thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.theme-folio.folio-grid .folio-browser tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 body.theme-folio.folio-grid .folio-browser tbody>tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;min-width:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
-body.theme-folio.folio-grid .folio-browser tbody>tr:hover,body.theme-folio .folio-selected{border-color:#abbaf0!important;background:#fbfcff!important;box-shadow:0 0 0 1px #b7c5fa}
+body.theme-folio.folio-grid .folio-browser tbody>tr:hover{border-color:#abbaf0!important;background:#fbfcff!important;box-shadow:0 0 0 1px #b7c5fa}
+body.theme-folio .folio-browser tbody>tr.folio-selected{border-color:#abbaf0!important;background:#fbfcff!important;box-shadow:none}
 body.theme-folio.folio-grid .folio-browser tbody>tr>td{display:block;width:auto!important;max-width:none;min-width:0;height:auto;min-height:0;padding:0;border:0;background:none!important}
 body.theme-folio.folio-grid .folio-browser .uc-col-check{position:absolute;top:12px;left:12px;z-index:1;width:20px!important;height:20px}.uc-col-check input{cursor:pointer}
 body.theme-folio.folio-grid .folio-browser .uc-col-name,body.theme-folio.folio-grid .folio-browser .fl-name{display:flex;flex-direction:column;grid-column:1/-1;grid-row:1;min-width:0}

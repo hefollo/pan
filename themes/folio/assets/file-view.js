@@ -4,26 +4,87 @@
   if (!stage || !document.body.classList.contains('theme-folio')) return;
   document.body.classList.add('folio-file-page');
   var tools = document.querySelector('.folio-file-tools'), header = document.querySelector('.folio-file-header');
+  var primaryActions = header && header.querySelector('.folio-file-primary-actions'), topActions = document.querySelector('.folio-topbar-actions');
+  // 只让操作常驻顶栏，文件标题随正文滚动，避免整张标题卡片盖住预览和页签。
+  if (primaryActions && topActions && primaryActions.querySelector('a,button')) topActions.insertBefore(primaryActions, topActions.firstChild);
   var main = stage.parentElement, row = main && main.closest('.row');
-  // 已发布的旧布局仍有效：移动原卡片节点做展示适配，不写回站长布局。
+  // 新旧发布布局都保留原节点：预览/工具并排，常显提示与红包单独通栏。
   if (row && main.parentElement === row) {
-    var side = Array.prototype.find.call(row.children, function (el) { return el !== main && /col-sm-/.test(el.className); });
-    if (!side && tools && tools.parentElement === main) { side = document.createElement('aside'); row.appendChild(side); }
-    if (side) {
-      row.classList.add('folio-file-layout'); main.classList.add('folio-file-main'); side.classList.add('folio-file-side');
-      var workspace = row.parentElement; workspace.classList.add('folio-file-workspace');
-      if (header && header.parentElement === main) workspace.insertBefore(header, row);
-      if (tools && tools.parentElement === main) side.insertBefore(tools, side.firstChild);
-      Array.prototype.forEach.call(side.querySelectorAll('.panel.hidden-xs'), function (panel) {
-        if (panel.closest('.folio-file-reward')) return;
-        var heading = panel.querySelector('.panel-title');
-        var details = document.createElement('details'), summary = document.createElement('summary');
-        details.className = 'folio-file-reward hidden-xs'; summary.textContent = heading ? heading.textContent.trim() : '更多支持';
-        panel.parentElement.insertBefore(details, panel); details.appendChild(summary); details.appendChild(panel);
-      });
+    var workspace = row.parentElement, side = workspace.querySelector('.folio-file-side');
+    if (!side) side = Array.prototype.find.call(row.children, function (el) { return el !== main && /col-sm-/.test(el.className) && el.querySelector('.folio-file-notes,.folio-file-reward,.panel'); });
+    row.classList.add('folio-file-layout'); main.classList.add('folio-file-main'); workspace.classList.add('folio-file-workspace');
+    if (header && header.parentElement === main) workspace.insertBefore(header, row);
+    if (tools) {
+      var oldParent = tools.parentElement; row.appendChild(tools);
+      if (oldParent !== main && oldParent !== side && oldParent !== row && !oldParent.children.length) oldParent.remove();
     }
+    row.classList.toggle('folio-file-no-tools', !tools);
+    if (side) {
+      side.classList.add('folio-file-side', 'folio-file-support'); workspace.appendChild(side);
+      // 兼容站长旧版奖励模板：只识别二维码面板，不把任意侧栏卡片折叠。
+      Array.prototype.forEach.call(side.querySelectorAll('.panel.hidden-xs'), function (panel) {
+        if (panel.querySelector('.panel-title .fa-qrcode')) panel.classList.remove('hidden-xs');
+      });
+      side.classList.toggle('folio-file-one-support', side.children.length === 1);
+      side.hidden = !side.children.length;
+      // 手机保持预览→常显提示/红包→工具的实际DOM顺序。
+      var narrow = matchMedia('(max-width:767px)');
+      function arrangeSupport() { (narrow.matches ? row : workspace).insertBefore(side, narrow.matches ? tools : null); }
+      if (narrow.addEventListener) narrow.addEventListener('change', arrangeSupport); else narrow.addListener(arrangeSupport);
+      arrangeSupport();
+    }
+    function measureChrome() {
+      var topbar = document.querySelector('.folio-topbar'), notice = document.querySelector('.theme-announcement-bar');
+      var top = (topbar ? topbar.getBoundingClientRect().height : 0) + (notice ? notice.getBoundingClientRect().height : 0);
+      workspace.style.setProperty('--folio-view-top', top + 'px');
+    }
+    if (window.ResizeObserver) { var chromeObserver = new ResizeObserver(measureChrome); [document.querySelector('.folio-topbar'), document.querySelector('.theme-announcement-bar')].forEach(function (el) { if (el) chromeObserver.observe(el); }); }
+    else window.addEventListener('resize', measureChrome);
+    // 公告可能由页末脚本稍后插入，不能只测首次渲染时的高度。
+    if (window.MutationObserver) {
+      var chromeMountObserver = new MutationObserver(function () {
+        var notice = document.querySelector('.theme-announcement-bar'); if (notice && chromeObserver) chromeObserver.observe(notice); measureChrome();
+      });
+      chromeMountObserver.observe(document.body, {childList:true});
+    }
+    measureChrome();
+  }
+  var expand = stage.querySelector('[data-folio-preview-expand]');
+  var previewDialog = document.createElement('dialog');
+  if (expand && typeof previewDialog.showModal === 'function') {
+    previewDialog.className = 'folio-file-preview-dialog'; previewDialog.setAttribute('aria-labelledby', 'folio-preview-title');
+    document.body.appendChild(previewDialog);
+    var previewHome = null, previousOverflow = '', previewScroll = {x:0, y:0};
+    function restorePreviewScroll() {
+      var root = document.documentElement, behavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto'; window.scrollTo(previewScroll.x, previewScroll.y); root.style.scrollBehavior = behavior;
+    }
+    function expandedState(open) {
+      expand.setAttribute('aria-pressed', String(open)); expand.querySelector('i').className = 'fa ' + (open ? 'fa-compress' : 'fa-expand');
+      expand.querySelector('span').textContent = open ? '退出放大' : '放大预览';
+    }
+    expand.hidden = false;
+    expand.addEventListener('click', function () {
+      if (previewDialog.open) { previewDialog.close(); return; }
+      previewScroll = {x:window.pageXOffset, y:window.pageYOffset};
+      previewHome = document.createComment('folio-preview-position'); stage.parentElement.insertBefore(previewHome, stage);
+      previewDialog.appendChild(stage);
+      try { previewDialog.showModal(); }
+      catch (error) {
+        previewHome.parentNode.replaceChild(stage, previewHome); previewHome = null; restorePreviewScroll();
+        var status = stage.querySelector('[data-folio-preview-status]'); if (status) status.textContent = '暂时无法放大预览，可在新窗口打开或下载查看。'; return;
+      }
+      previousOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; expandedState(true); expand.focus();
+    });
+    previewDialog.addEventListener('close', function () {
+      if (previewHome && previewHome.parentNode) previewHome.parentNode.replaceChild(stage, previewHome);
+      previewHome = null; document.body.style.overflow = previousOverflow; expandedState(false); expand.focus({preventScroll:true}); restorePreviewScroll();
+    });
   }
   var tabs = tools && tools.querySelector('.folio-file-tabs');
+  var shareButton = document.querySelector('.folio-file-share-button'), shareField = document.getElementById('folio-share-link');
+  // 顶部复制不依赖当前页签是否显示，仍使用原Clipboard与成功反馈。
+  if (shareButton && shareField) { shareButton.setAttribute('data-clipboard-text', shareField.value); shareButton.removeAttribute('data-clipboard-target'); }
   var context = document.querySelector('[data-folio-page-context]'), contextLinks = context && context.querySelector('[data-folio-page-links]');
   function markSection(href) {
     if (!contextLinks) return;

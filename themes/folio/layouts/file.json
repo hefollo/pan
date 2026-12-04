@@ -2,7 +2,8 @@
   "nodes": [{"id":"container","block":"core.box","config":{"class":"container folio-file-workspace"},"children":[
     {"id":"row","block":"core.box","config":{"class":"row folio-file-layout"},"children":[
       {"id":"main","block":"core.box","config":{"class":"col-sm-8 folio-file-main"},"children":[{"id":"preview","block":"file.preview"}]},
-      {"id":"side","block":"core.box","config":{"class":"col-sm-4 folio-file-side"},"children":[{"id":"tabs","block":"file.tabs"},{"id":"tips","block":"file.tips"},{"id":"reward","block":"common.reward","config":{"qr_comment":1}}]}
-    ]}
+      {"id":"tools","block":"core.box","config":{"class":"col-sm-4 folio-file-tool-column"},"children":[{"id":"tabs","block":"file.tabs"}]}
+    ]},
+    {"id":"side","block":"core.box","config":{"class":"folio-file-side folio-file-support"},"children":[{"id":"tips","block":"file.tips"},{"id":"reward","block":"common.reward","config":{"qr_comment":1}}]}
   ]}]
 }
