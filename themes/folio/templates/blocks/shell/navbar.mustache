@@ -27,7 +27,7 @@
   {{/mobile_visible}}
   <header class="folio-topbar">
     <div class="folio-topbar-location"><button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#folio-navigation" aria-controls="folio-navigation" aria-expanded="false" aria-label="打开文件导航"><i class="fa fa-bars" aria-hidden="true"></i></button><span class="folio-topbar-dot" aria-hidden="true"></span><span data-folio-location>云端文件</span><span class="folio-topbar-divider">/</span><span class="folio-topbar-caption">Folio Workspace</span></div>
-    <div class="folio-topbar-actions"><a href="./upload.php" class="folio-upload-shortcut"><i class="fa fa-plus" aria-hidden="true"></i> 上传文件</a>
+    <div class="folio-topbar-actions"><a href="./upload.php" class="folio-upload-shortcut" aria-label="上传文件"><i class="fa fa-cloud-upload" aria-hidden="true"></i><span>上传文件</span></a>
       {{#userlogin}}{{#logged_in}}
       <details class="folio-account-menu" data-folio-account-menu>
         <summary aria-label="{{theme.settings.account_menu_label}}"><span class="folio-account-avatar">{{#has_face}}<img src="{{nav_face}}" alt="">{{/has_face}}{{^has_face}}<i class="fa fa-user-circle" aria-hidden="true"></i>{{/has_face}}</span><span class="folio-account-name">{{{nickname_html}}}</span><i class="fa fa-angle-down folio-account-chevron" aria-hidden="true"></i></summary>

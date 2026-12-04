@@ -6,9 +6,59 @@
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function text(sel, row) { var el = row.querySelector(sel); return el ? el.textContent.trim() : ''; }
   function fill(key, value) { var el = document.querySelector('[data-folio-details-' + key + ']'); if (el) el.textContent = value || '未提供'; }
+  function closeMenus(except) { all('.folio-more[open]').forEach(function (el) { if (el !== except) el.open = false; }); }
+  function positionMenu(details) {
+    var menu = details.querySelector('.folio-more-menu'), trigger = details.querySelector('summary'); if (!menu || !trigger) return;
+    var host = details.closest('.folio-files-main,.folio-browser'), bounds = host && host.getBoundingClientRect();
+    var left = Math.max(12, bounds ? bounds.left + 8 : 12), right = Math.min(innerWidth - 12, bounds ? bounds.right - 8 : innerWidth - 12);
+    var top = 8, bottom = innerHeight - (matchMedia('(max-width:767px)').matches ? 76 : 12);
+    all('.folio-topbar,.theme-announcement-bar').forEach(function (el) { top = Math.max(top, el.getBoundingClientRect().bottom + 8); });
+    menu.style.position = 'fixed'; menu.style.right = 'auto'; menu.style.bottom = 'auto';
+    menu.style.maxWidth = Math.max(1, right - left) + 'px'; menu.style.maxHeight = Math.max(44, bottom - top) + 'px';
+    var anchor = trigger.getBoundingClientRect(), width = menu.offsetWidth, height = menu.offsetHeight;
+    details._folioMenuAnchor = {left:anchor.left, top:anchor.top, width:innerWidth, height:innerHeight};
+    var y = anchor.top - height - 8 >= top ? anchor.top - height - 8 : anchor.bottom + 8;
+    menu.style.left = Math.max(left, Math.min(anchor.right - width, right - width)) + 'px';
+    menu.style.top = Math.max(top, Math.min(y, bottom - height)) + 'px';
+  }
+  function menuToggled() {
+    if (this.open) { closeMenus(this); positionMenu(this); }
+    else { delete this._folioMenuAnchor; var menu = this.querySelector('.folio-more-menu'); if (menu) ['position','left','top','right','bottom','max-width','max-height'].forEach(function (key) { menu.style.removeProperty(key); }); }
+  }
+  function menuScrolled(event) {
+    var insideMenu = event.target.closest && event.target.closest('.folio-more-menu'); if (insideMenu) return;
+    all('.folio-more[open]').forEach(function (el) {
+      var saved = el._folioMenuAnchor, anchor = el.querySelector('summary').getBoundingClientRect();
+      if (saved && (Math.abs(saved.left - anchor.left) > 1 || Math.abs(saved.top - anchor.top) > 1)) el.open = false;
+    });
+  }
+  function menuResized() { all('.folio-more[open]').forEach(function (el) { var saved = el._folioMenuAnchor; if (saved && (saved.width !== innerWidth || saved.height !== innerHeight)) el.open = false; }); }
   function openFolder(row) {
     var link = row && row.querySelector('a.fd-link[href]');
     if (link) link.click();
+  }
+  function actionLabel(action) {
+    if (action.querySelector('.folio-action-label')) return;
+    var title = action.title || '操作', parts = title.match(/^(.+?)[（(]([^）)]+)[）)]$/);
+    action.setAttribute('aria-label', action.getAttribute('aria-label') || title);
+    var label = document.createElement('span'); label.className = 'folio-action-label'; label.textContent = parts ? parts[1] : title;
+    if (parts) { var note = document.createElement('small'); note.className = 'folio-action-note'; note.textContent = parts[2]; label.appendChild(note); }
+    action.appendChild(label);
+  }
+  function responsiveActions() {
+    var compact = body.classList.contains('folio-list') && matchMedia('(max-width:767px)').matches;
+    all('.folio-browser tr[data-folio-ready]').forEach(function (row) {
+      var actions = row._folioActions, acts = row.querySelector('.uc-acts,.file-actions'); if (!actions || !acts) return;
+      if (row._folioCompact === compact) return;
+      row._folioCompact = compact;
+      var details = acts.querySelector('.folio-more'), menu = details.querySelector('.folio-more-menu'), info = row.querySelector('[data-folio-info]');
+      details.open = false; details.hidden = !compact && actions.length <= 2;
+      actions.forEach(function (action, index) {
+        if (compact || index >= 2) menu.appendChild(action);
+        else acts.insertBefore(action, details);
+      });
+      (compact ? menu : acts).appendChild(info);
+    });
   }
   function storedView() {
     var fallback = body.getAttribute('data-folio-default-view') === 'list' ? 'list' : 'grid';
@@ -17,6 +67,7 @@
   }
   function view(mode, remember) {
     body.classList.toggle('folio-grid', mode === 'grid'); body.classList.toggle('folio-list', mode === 'list');
+    responsiveActions();
     all('[data-folio-view]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.dataset.folioView === mode)); });
     if (remember) { try { localStorage.setItem('folio.fileView', mode); } catch (e) {} }
   }
@@ -75,6 +126,12 @@
       var icons = { folder:'fa-folder', image:'fa-file-image-o', archive:'fa-file-archive-o', video:'fa-file-video-o', audio:'fa-file-audio-o', pdf:'fa-file-pdf-o', document:'fa-file-text-o' };
       row.dataset.folioReady = '1'; row.dataset.folioName = name; row.dataset.folioKind = kind; row.dataset.folioExtension = ext; row.dataset.folioIcon = icons[kind];
       row.tabIndex = 0; row.setAttribute('aria-label', name + (protectedFile ? '，需要访问密码' : '') + (folder ? '，双击或按回车打开文件夹' : '，按回车查看详情'));
+      // 公共列表的文件名可能是文本或链接；保留原节点，仅为手机截断建立容器。
+      if (nameCell.classList.contains('fl-name')) {
+        var title = document.createElement('span'); title.className = 'folio-file-title';
+        Array.prototype.slice.call(nameCell.childNodes).forEach(function (node) { if (node.nodeType !== 1 || !node.classList.contains('fa')) title.appendChild(node); });
+        nameCell.appendChild(title);
+      }
       var visual = document.createElement('span'); visual.className = 'folio-file-visual'; visual.setAttribute('aria-hidden', 'true');
       var icon = document.createElement('i'); icon.className = 'fa ' + icons[kind]; visual.appendChild(icon);
       var badge = document.createElement('span'); badge.className = 'folio-file-extension'; badge.textContent = folder ? 'FOLDER' : ext.slice(0, 7).toUpperCase() || 'FILE'; visual.appendChild(badge);
@@ -85,17 +142,25 @@
         lock.appendChild(lockIcon); lock.appendChild(document.createTextNode('需密码'));
         nameCell.insertBefore(lock, visual); row.classList.add('folio-password-ready');
       }
+      var meta = document.createElement('span'); meta.className = 'folio-mobile-meta';
+      var size = document.createElement('span'); size.textContent = text('.uc-col-size,.fl-size', row); meta.appendChild(size);
+      all('.uc-col-state .uc-badge,.fl-type .file-type-badge', row).forEach(function (badge) {
+        if (badge.querySelector('.fa-lock')) return;
+        meta.appendChild(badge.cloneNode(true));
+      });
+      nameCell.appendChild(meta);
       var acts = row.querySelector('.uc-acts,.file-actions');
       if (acts) {
-        var existing = all(':scope > a,:scope > button', acts), extra = existing.slice(2);
-        if (extra.length) {
-          var details = document.createElement('details'); details.className = 'folio-more';
-          var summary = document.createElement('summary'); summary.setAttribute('aria-label', name + '的更多操作'); summary.title = '更多操作'; summary.innerHTML = '<i class="fa fa-ellipsis-h" aria-hidden="true"></i>';
-          var menu = document.createElement('div'); menu.className = 'folio-more-menu';
-          extra.forEach(function (action) { action.setAttribute('aria-label', action.title || '文件操作'); var label = document.createElement('span'); label.className = 'folio-action-label'; label.textContent = action.title || '操作'; action.appendChild(label); menu.appendChild(action); });
-          details.appendChild(summary); details.appendChild(menu); acts.appendChild(details);
-        }
+        var existing = all(':scope > a,:scope > button', acts), extra = existing.slice(2); row._folioActions = existing;
+        existing.forEach(actionLabel);
+        var details = document.createElement('details'); details.className = 'folio-more';
+        var summary = document.createElement('summary'); summary.setAttribute('aria-label', name + '的更多操作'); summary.title = '更多操作'; summary.innerHTML = '<i class="fa fa-ellipsis-h" aria-hidden="true"></i>';
+        var menu = document.createElement('div'); menu.className = 'folio-more-menu';
+        extra.forEach(function (action) { menu.appendChild(action); });
+        details.addEventListener('toggle', menuToggled);
+        details.appendChild(summary); details.appendChild(menu); acts.appendChild(details);
         var info = document.createElement('button'); info.type = 'button'; info.className = 'folio-file-info'; info.dataset.folioInfo = '1'; info.title = '文件详情'; info.setAttribute('aria-label', name + '的详情'); info.innerHTML = '<i class="fa fa-info-circle" aria-hidden="true"></i>'; acts.appendChild(info);
+        actionLabel(info);
       }
     });
     all('[data-folio-row-count]').forEach(function (el) { el.textContent = '本页 ' + rows.length + ' 项'; });
@@ -107,18 +172,22 @@
   }
   body.classList.add('folio-enhanced'); view(storedView()); decorate();
   var path = location.pathname.split('/').pop();
+  body.classList.toggle('folio-upload-page', path === 'upload.php');
   var labels = { 'file.php':'文件查看', 'upload.php':'上传工作区', 'user.php':'我的网盘', 'buy.php':'购买套餐', 'api.php':'上传 API', 'sponsor.php':'赞助名单', 'violation.php':'违规公示', 'login.php':'账号登录', 'edit.php':'在线编辑' };
   var label = labels[path] || '文件广场';
   all('[data-folio-location]').forEach(function (el) { el.textContent = label; });
   function onClick(event) {
     var target = event.target, viewButton = target.closest('[data-folio-view]');
+    var menuAction = target.closest('.folio-more-menu .uc-act,.folio-more-menu .file-action,.folio-more-menu [data-folio-info]');
+    var detailsTrigger = menuAction && menuAction.closest('.folio-more').querySelector('summary');
+    if (menuAction) { var actionMenu = menuAction.closest('.folio-more'); if (actionMenu) actionMenu.open = false; }
     if (viewButton) { view(viewButton.dataset.folioView, true); return; }
     if (target.closest('[data-folio-close-details]')) { closeDetails(true); return; }
     if (target.closest('[data-folio-toggle-details]')) { if (body.classList.contains('folio-inspector-open')) closeDetails(true); else openDetails(target.closest('button')); return; }
     var row = target.closest('.folio-browser tbody tr');
     // 小屏上先弹详情会挡住文件夹的第二次点击；详情仍可用独立按钮打开。
     if (row && row.classList.contains('fd-row') && !target.closest('[data-folio-info]') && matchMedia('(max-width:1279px)').matches) return;
-    if (row && row.dataset.folioReady && (target.closest('[data-folio-info]') || !target.closest('a,button,input,summary,details'))) showDetails(row, target.closest('button') || null);
+    if (row && row.dataset.folioReady && (target.closest('[data-folio-info]') || !target.closest('a,button,input,summary,details'))) showDetails(row, detailsTrigger || target.closest('button') || null);
     all('.folio-more[open]').forEach(function (details) { if (!details.contains(target)) details.open = false; });
   }
   function onDoubleClick(event) {
@@ -129,6 +198,10 @@
     openFolder(row);
   }
   function onKeyDown(event) {
+    if (event.key === 'Escape') {
+      var openMenu = document.querySelector('.folio-more[open]');
+      if (openMenu) { event.preventDefault(); openMenu.open = false; openMenu.querySelector('summary').focus(); return; }
+    }
     if (event.key === 'Escape') { closeDetails(true); all('.folio-more[open]').forEach(function (d) { d.open = false; }); }
     if (event.key === 'Enter' && event.target.matches('.folio-browser tbody tr[data-folio-ready]')) {
       event.preventDefault();
@@ -146,6 +219,9 @@
   document.addEventListener('click', onClick);
   document.addEventListener('dblclick', onDoubleClick);
   document.addEventListener('keydown', onKeyDown);
+  function resized() { menuResized(); responsiveActions(); }
+  window.addEventListener('resize', resized);
+  window.addEventListener('scroll', menuScrolled, true);
   function refreshed() {
     activeRow = null; returnFocus = null;
     var empty = document.querySelector('[data-folio-details-empty]'), content = document.querySelector('[data-folio-details-content]');
@@ -162,6 +238,7 @@
   if (window.jQuery) jQuery(document).on('pan:listrefresh.folio', refreshed);
   if (window.FolioPageLife) window.FolioPageLife.add(function () {
     document.removeEventListener('click', onClick); document.removeEventListener('dblclick', onDoubleClick); document.removeEventListener('keydown', onKeyDown);
+    closeMenus(); window.removeEventListener('resize', resized); window.removeEventListener('scroll', menuScrolled, true);
     if (observer) observer.disconnect(); if (window.jQuery) jQuery(document).off('pan:listrefresh.folio', refreshed);
   });
 })();

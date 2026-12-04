@@ -125,9 +125,12 @@ body.theme-folio .uc-act,body.theme-folio .file-action,body.theme-folio .folio-f
 body.theme-folio .file-action-label{display:none}.folio-file-info{font:inherit}
 body.theme-folio .uc-act:hover,body.theme-folio .file-action:hover,body.theme-folio .folio-file-info:hover{background:var(--tint);color:var(--primary)!important}
 body.theme-folio .folio-more{position:relative;margin:0}.folio-more summary{list-style:none}.folio-more summary::-webkit-details-marker{display:none}
-body.theme-folio .folio-more-menu{position:absolute;bottom:38px;right:0;z-index:30;width:170px;padding:5px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 8px 32px #17243e22}
-body.theme-folio .folio-more-menu .uc-act,body.theme-folio .folio-more-menu .file-action{display:flex;justify-content:flex-start;gap:10px;width:100%;height:36px;padding:7px 10px;border-radius:6px;background:none;font-size:12px}
-body.theme-folio .folio-more-menu .uc-act:hover{background:var(--surface-soft)}.folio-more-menu .folio-action-label{display:inline}
+body.theme-folio .folio-more-menu{position:absolute;bottom:38px;right:0;z-index:1060;width:248px;max-width:calc(100vw - 24px);padding:5px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 8px 32px #17243e22;overflow-y:auto;overscroll-behavior:contain}
+body.theme-folio .folio-more-menu .uc-act,body.theme-folio .folio-more-menu .file-action{display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;width:100%;height:auto;min-height:44px;padding:10px;border-radius:6px;background:none;font-size:12px;line-height:1.6;text-align:left;white-space:normal}
+body.theme-folio .folio-more-menu .uc-act:hover,body.theme-folio .folio-more-menu .file-action:hover{background:var(--surface-soft)}
+body.theme-folio .folio-more-menu .folio-action-label{display:block;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+body.theme-folio .folio-more-menu .folio-action-note{display:block;margin-top:3px;color:var(--muted);font-size:11px;font-weight:400;line-height:1.6}
+body.theme-folio .folio-more-menu .uc-act>i,body.theme-folio .folio-more-menu .file-action>i{flex:none;width:16px;margin-top:3px;text-align:center}
 body.theme-folio .folio-more-menu .uc-act-danger{color:#b14343!important}
 body.theme-folio .uc-badge{padding:2px 5px;border:0;border-radius:4px;background:var(--surface-soft);font-size:10px;color:var(--muted)}
 body.theme-folio .uc-badge-ok{background:#edf5ef;color:#377257}.uc-badge-danger{background:#fff0ed;color:#ab4e43}.uc-badge-warn{background:#fff5df;color:#946b22}
@@ -135,6 +138,14 @@ body.theme-folio .uc-batchbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px;m
 body.theme-folio .filelist-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 0;padding:0}.filelist-summary{color:var(--muted);font-size:11px}
 body.theme-folio .pagination{margin:0}.pagination>li>a{border-color:var(--line);font-size:11px}.pagination>.active>a{background:var(--primary);border-color:var(--primary)}
 body.theme-folio .folio-file-visual{display:none}
+body.theme-folio .folio-file-title{display:contents}
+body.theme-folio .folio-mobile-meta,body.theme-folio .uc-acts>.uc-act>.folio-action-label,body.theme-folio .file-actions>.file-action>.folio-action-label,body.theme-folio .uc-acts>.folio-file-info>.folio-action-label,body.theme-folio .file-actions>.folio-file-info>.folio-action-label,body.theme-folio .folio-more[hidden]{display:none}
+body.theme-folio.folio-upload-page .folio-upload-shortcut{display:none}
+/* Phone list: keep the original action nodes in the row's own menu. */
+body.theme-folio .folio-more-menu .folio-file-info{display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;width:100%;height:auto;min-height:44px;padding:10px;background:none;font-size:12px;line-height:1.6;text-align:left}
+body.theme-folio .folio-more-menu .folio-file-info>i{flex:none;width:16px;margin-top:3px;text-align:center}
+body.theme-folio .folio-more-menu .folio-file-info:hover{background:var(--surface-soft)}
+body.theme-folio .folio-more-menu .file-action-label{display:none}
 /* 密码状态在列表名前固定可见，网格中置于缩略图右上角。 */
 body.theme-folio .folio-password-badge{display:inline-flex;align-items:center;gap:5px;flex:none;vertical-align:middle;margin-right:8px;padding:3px 7px;border:1px solid #ead6a6;border-radius:5px;background:#fff7e5;color:#805719;font-size:12px;font-weight:500;line-height:18px;white-space:nowrap}
 body.theme-folio .folio-password-badge>.fa{font-size:12px}
@@ -272,3 +283,39 @@ body.theme-folio button:disabled,body.theme-folio input:disabled,body.theme-foli
 @media(max-width:1199px){body.theme-folio .folio-upload-panel .folio-upload-settings{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){body.theme-folio{padding-bottom:calc(62px + env(safe-area-inset-bottom))}body.theme-folio .folio-rail{height:calc(58px + env(safe-area-inset-bottom));padding-bottom:calc(5px + env(safe-area-inset-bottom))}body.theme-folio .folio-view-switch button,body.theme-folio .folio-inspector-toggle,body.theme-folio .folio-inspector-heading button{min-width:44px;height:44px}}
 @media(max-width:767px){body.theme-folio .folio-upload-panel .folio-upload-settings{padding:16px}body.theme-folio .folio-upload-panel #fileInput{padding:24px 16px;min-height:300px}body.theme-folio .folio-upload-panel #uploadTitle{font-size:20px}body.theme-folio .folio-upload-settings .form-control{font-size:16px}body.theme-folio .folio-upload-panel #upload_frame .btn{flex:1 1 120px}body.theme-folio .folio-transfer-feedback .upload-message{padding:16px}body.theme-folio .upload-queue-actions{flex-basis:100%;padding-left:0}body.theme-folio .upload-link-btn{min-height:44px}}
+/* Compact phone list; desktop tables and grid cards keep their own layout. */
+@media(max-width:767px){
+  body.theme-folio .folio-upload-shortcut{width:auto;min-height:44px;height:44px;padding:0 12px;gap:7px;font-size:12px}
+  body.theme-folio .folio-topbar-caption{display:none}
+  body.theme-folio.folio-list .folio-browser .table-responsive{overflow:visible;border:0}
+  body.theme-folio.folio-list .folio-browser .uc-filelist,body.theme-folio.folio-list .folio-browser .filelist{display:block;width:100%;min-width:0;margin:0;table-layout:fixed}
+  body.theme-folio.folio-list .folio-browser thead{display:block}
+  body.theme-folio.folio-list .folio-browser thead tr{display:block;border-bottom:1px solid var(--line)}
+  body.theme-folio.folio-list .folio-browser th{display:none}
+  body.theme-folio.folio-list .folio-browser th.uc-col-check{display:flex;align-items:center;gap:12px;width:auto;padding:8px 0;background:none;border:0}
+  body.theme-folio.folio-list .folio-browser th.uc-col-check:after{content:'全选本页';color:var(--muted);font-size:12px}
+  body.theme-folio.folio-list .folio-browser tbody{display:block;width:100%}
+  body.theme-folio.folio-list .folio-browser tbody>tr[data-folio-ready]{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;align-items:center;gap:6px;min-width:0;min-height:76px;padding:12px 0;border-bottom:1px solid var(--line);background:none}
+  body.theme-folio.folio-list .folio-browser .filelist tbody>tr[data-folio-ready]{grid-template-columns:minmax(0,1fr) 44px}
+  body.theme-folio.folio-list .folio-browser tbody>tr[data-folio-ready]>td{display:none;width:auto!important;max-width:100%;min-width:0;height:auto;min-height:0;padding:0;border:0;background:none!important}
+  body.theme-folio.folio-list .folio-browser tbody>tr[data-folio-ready]>.uc-col-check{display:flex;align-items:center;justify-content:center;grid-column:1;grid-row:1;align-self:stretch}
+  body.theme-folio.folio-list .folio-browser .uc-col-check input{width:24px;height:24px;margin:0;appearance:auto;accent-color:var(--primary)}
+  body.theme-folio.folio-list .folio-browser tbody>tr[data-folio-ready]>.uc-col-name,body.theme-folio.folio-list .folio-browser tbody>tr[data-folio-ready]>.fl-name{position:relative!important;display:grid!important;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:3px;grid-column:2;grid-row:1;overflow:visible;line-height:1.5}
+  body.theme-folio.folio-list .folio-browser .filelist tbody>tr[data-folio-ready]>.fl-name{grid-column:1}
+  body.theme-folio.folio-list .folio-browser .folio-file-visual{display:grid;grid-column:1;grid-row:1/3;place-items:center;width:32px;height:38px;margin:0;border-radius:6px;background:var(--surface-soft);color:var(--primary)}
+  body.theme-folio.folio-list .folio-file-visual>i{font-size:24px}
+  body.theme-folio.folio-list [data-folio-kind=folder] .folio-file-visual{background:#fff6df;color:#b58120}
+  body.theme-folio.folio-list .folio-file-extension,body.theme-folio.folio-list .uc-col-name>.fa,body.theme-folio.folio-list .fl-name>.fa,body.theme-folio.folio-list .fd-link>.fd-icon,body.theme-folio.folio-list .uc-col-name>.uc-loc{display:none}
+  body.theme-folio.folio-list .folio-browser .uc-col-name>.uc-name,body.theme-folio.folio-list .folio-browser .fd-link,body.theme-folio.folio-list .folio-file-title{display:block;grid-column:2;grid-row:1;min-width:0;max-width:100%;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;line-height:22px;color:var(--text)}
+  body.theme-folio.folio-list .folio-browser .fd-link .uc-name{display:block;max-width:100%;font-size:14px;line-height:22px}
+  body.theme-folio.folio-list .folio-browser .uc-col-name>.fd-loc{display:block;grid-column:2;grid-row:3;min-width:0;max-width:100%;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:18px;color:var(--muted)}
+  body.theme-folio.folio-list .folio-mobile-meta{display:flex;grid-column:2;grid-row:2;align-items:center;flex-wrap:wrap;gap:3px 6px;min-width:0;color:var(--muted);font-size:12px;line-height:18px}
+  body.theme-folio.folio-list .folio-mobile-meta .uc-badge,body.theme-folio.folio-list .folio-mobile-meta .file-type-badge{margin:0;padding:0 4px;font-size:11px;line-height:18px;white-space:nowrap}
+  body.theme-folio.folio-list .folio-password-badge{position:absolute;z-index:1;top:0;left:21px;right:auto;display:flex;align-items:center;justify-content:center;width:16px;height:16px;margin:0;padding:0;gap:0;border-radius:4px;font-size:0;line-height:1}
+  body.theme-folio.folio-list .folio-password-badge>.fa{font-size:10px}
+  body.theme-folio.folio-list .folio-browser tbody>tr[data-folio-ready]>.uc-col-act,body.theme-folio.folio-list .folio-browser tbody>tr[data-folio-ready]>.filelist-actions-cell{display:block;grid-column:3;grid-row:1}
+  body.theme-folio.folio-list .folio-browser .filelist tbody>tr[data-folio-ready]>.filelist-actions-cell{grid-column:2}
+  body.theme-folio.folio-list .folio-browser .uc-acts,body.theme-folio.folio-list .folio-browser .file-actions{justify-content:flex-end;flex-wrap:nowrap;gap:0}
+  body.theme-folio.folio-list .folio-browser .folio-more>summary{background:none;font-size:18px}
+  body.theme-folio.folio-list .folio-browser .uc-empty,body.theme-folio.folio-list .folio-browser .fl-empty{padding:24px 12px;white-space:normal}
+}
