@@ -5,12 +5,21 @@
 define('IN_ADMIN', true);
 include("../includes/common.php");
 include SYSTEM_ROOT.'script_manager.php';
+include_once SYSTEM_ROOT.'adsense.php';
 
 if($islogin!=1)exit("<script language='javascript'>window.location.href='./login.php';</script>");
 
 $saved = false;
+$adsense_post = null;
+$save_errors = [];
 if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['do']) && $_POST['do'] === 'save'){
 	if(!checkRefererHost())exit('{"code":403}');
+	if(isset($_POST['adsense_settings_present'])){
+		$adsense_post = pan_adsense_post_settings($_POST);
+		$save_errors = $adsense_post['errors'];
+	}
+	// Validate the complete AdSense group before saving any settings in this form.
+	if(!$save_errors){
 
 	$ads_enable = isset($_POST['ads_enable']) && $_POST['ads_enable'] == '1' ? '1' : '0';
 	$ads_notice_text = isset($_POST['ads_notice_text']) ? trim($_POST['ads_notice_text']) : '';
@@ -48,9 +57,13 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['do']) && $_POST['do'] 
 	saveSetting('gg_js_enable', $ads_enable);
 	saveSetting('gg_js_text', $ads_notice_text);
 	saveSetting('gg_ads_json', $ads_json);
+	if($adsense_post !== null){
+		foreach($adsense_post['settings'] as $key=>$value)saveSetting($key, $value);
+	}
 
 	$conf = getAllSetting();
 	$saved = true;
+	}
 }
 
 $title = '&#24191;&#21578;&#20844;&#21578;&#20301;&#35774;&#32622;';
@@ -74,6 +87,10 @@ $ads_per_view = mpimg_ads_per_view($conf);
 $file_reward_enable = isset($conf['file_reward_enable']) ? ((int)$conf['file_reward_enable'] === 1) : true;
 $file_reward_title = isset($conf['file_reward_title']) && $conf['file_reward_title'] !== '' ? $conf['file_reward_title'] : '&#25195;&#30721;&#39046;&#32418;&#21253;';
 $file_reward_image = isset($conf['file_reward_image']) && $conf['file_reward_image'] !== '' ? $conf['file_reward_image'] : 'includes/sponsor/images/zhifubaohb.jpg';
+$adsense_values = $adsense_post !== null && $save_errors ? $adsense_post['settings'] : [];
+if(!$adsense_values){
+	foreach(pan_adsense_defaults() as $key=>$default)$adsense_values[$key] = pan_adsense_value($conf, $key, $default);
+}
 ?>
 <style>
 .script-settings-shell{float:none}
@@ -84,6 +101,7 @@ $file_reward_image = isset($conf['file_reward_image']) && $conf['file_reward_ima
 .script-settings-panel>.panel-heading .panel-title:before{font-family:FontAwesome;font-size:16px}
 .script-settings-panel.script-panel-main>.panel-heading .panel-title:before{content:"\f0a1"}
 .script-settings-panel.script-panel-reward>.panel-heading .panel-title:before{content:"\f029"}
+.script-settings-panel.script-panel-adsense>.panel-heading .panel-title:before{content:"\f0ac"}
 .script-settings-panel.script-panel-action>.panel-body{padding:16px 20px}
 .script-settings-panel>.panel-body{padding:22px}
 .script-settings-panel .form-group{margin-left:0;margin-right:0;padding:18px 0;border-bottom:1px solid rgba(148,163,184,.14)}
@@ -217,9 +235,48 @@ body.admin-theme-onefour.admin-body .script-ad-table-wrap{border-color:rgba(148,
 	<?php if($saved){?>
 	<div class="alert alert-success">&#35774;&#32622;&#20445;&#23384;&#25104;&#21151;&#65292;&#21069;&#21488;&#21047;&#26032;&#21518;&#20250;&#31435;&#21363;&#35835;&#21462;&#26032;&#30340;&#20869;&#23481;&#12290;</div>
 	<?php }?>
+	<?php if($save_errors){?>
+	<div class="alert alert-danger" role="alert"><strong>设置未保存，请检查：</strong><ul><?php foreach($save_errors as $error){?><li><?php echo mpimg_admin_h($error);?></li><?php }?></ul></div>
+	<?php }?>
 
 	<form action="./set_script.php" method="post" class="form-horizontal script-settings-form" role="form">
 	  <input type="hidden" name="do" value="save"/>
+	  <input type="hidden" name="adsense_settings_present" value="1"/>
+
+	  <div class="panel panel-default script-settings-panel script-panel-adsense">
+	    <div class="panel-heading"><h3 class="panel-title">Google AdSense</h3></div>
+	    <div class="panel-body">
+	      <div class="form-group">
+	        <label class="col-sm-2 control-label" for="adsenseEnabled">广告总开关</label>
+	        <div class="col-sm-10"><select class="form-control" id="adsenseEnabled" name="adsense_enabled" aria-describedby="adsenseEnabledHelp">
+	          <option value="0" <?php echo $adsense_values['adsense_enabled'] !== '1'?'selected':null;?>>关闭</option>
+	          <option value="1" <?php echo $adsense_values['adsense_enabled'] === '1'?'selected':null;?>>开启</option>
+	        </select><div class="script-help" id="adsenseEnabledHelp">控制广告脚本和 A 区横幅，默认关闭。填写发布商 ID 后，即使关闭广告也保留网站验证元标记；ID 留空时不输出。登录、注册页始终不加载广告或验证标记。</div></div>
+	      </div>
+	      <div class="form-group">
+	        <label class="col-sm-2 control-label" for="adsenseClient">发布商 ID</label>
+	        <div class="col-sm-10"><input class="form-control" type="text" id="adsenseClient" name="adsense_client" value="<?php echo mpimg_admin_h($adsense_values['adsense_client']);?>" maxlength="23" pattern="ca-pub-[0-9]{16}" placeholder="ca-pub- 后接 16 位数字" autocomplete="off" spellcheck="false" aria-describedby="adsenseClientHelp"><div class="script-help" id="adsenseClientHelp">填写广告代码中 data-ad-client 的值；不需要粘贴整段脚本。更换此项后，验证标签和所有广告会统一使用新账号。</div></div>
+	      </div>
+	      <div class="form-group">
+	        <label class="col-sm-2 control-label" for="adsenseAEnabled">A 区顶部横幅</label>
+	        <div class="col-sm-10"><select class="form-control" id="adsenseAEnabled" name="adsense_a_enabled" aria-describedby="adsenseAHelp">
+	          <option value="1" <?php echo $adsense_values['adsense_a_enabled'] === '1'?'selected':null;?>>开启</option>
+	          <option value="0" <?php echo $adsense_values['adsense_a_enabled'] !== '1'?'selected':null;?>>关闭</option>
+	        </select><div class="script-help" id="adsenseAHelp">在文件列表上方显示独立横幅。使用 AdSense「展示广告」单元；关闭自动广告中的「页内广告」不会关闭这个手动广告位。</div></div>
+	      </div>
+	      <div class="form-group">
+	        <label class="col-sm-2 control-label" for="adsenseSlotA">A 区广告位 ID</label>
+	        <div class="col-sm-10"><input class="form-control" type="text" id="adsenseSlotA" name="adsense_slot_a" value="<?php echo mpimg_admin_h($adsense_values['adsense_slot_a']);?>" maxlength="20" pattern="[0-9]{1,20}" inputmode="numeric" placeholder="广告代码中的 data-ad-slot" autocomplete="off" aria-describedby="adsenseSlotAHelp"><div class="script-help" id="adsenseSlotAHelp">只填写数字。更换广告单元时，在这里替换并保存即可，无需修改代码。</div></div>
+	      </div>
+	      <div class="form-group">
+	        <label class="col-sm-2 control-label" for="adsenseAnchorMode">C 区锚定位置</label>
+	        <div class="col-sm-10"><select class="form-control" id="adsenseAnchorMode" name="adsense_anchor_mode" aria-describedby="adsenseAnchorHelp">
+	          <option value="bottom" <?php echo $adsense_values['adsense_anchor_mode'] !== 'google'?'selected':null;?>>仅底部</option>
+	          <option value="google" <?php echo $adsense_values['adsense_anchor_mode'] === 'google'?'selected':null;?>>跟随 AdSense 设置</option>
+	        </select><div class="script-help" id="adsenseAnchorHelp">「仅底部」使用 Google 支持的底部锚定参数，广告是否填充由 Google 决定。需要 A+B+C 时，在 AdSense 网站设置中保留「页内广告」与「锚定广告」；B 的具体页内位置由 Google 选择。只需要 A+C 时，关闭自动「页内广告」。侧轨、全屏等其它格式也在 AdSense 中管理，此处不代替 Google 的格式设置。</div></div>
+	      </div>
+	    </div>
+	  </div>
 
 	  <div class="panel panel-primary script-settings-panel script-panel-main">
 	    <div class="panel-heading"><h3 class="panel-title">&#24191;&#21578;&#20844;&#21578;&#19982;&#24191;&#21578;&#20301;</h3></div>

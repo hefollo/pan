@@ -77,6 +77,13 @@ function theme_asset_list($id, $key, $base = './'){
  */
 function theme_shell_open($id){
 	global $conf, $title, $is_file;
+	include_once SYSTEM_ROOT.'adsense.php';
+	$adsense = pan_adsense_config($conf);
+	// 布局编辑器只预览内容，不向 Google 请求真实广告。
+	if(layout_preview_active()){
+		$adsense['enabled'] = false;
+		$adsense['a_enabled'] = false;
+	}
 	//首屏底色：自己没有配色表就用继承链上第一个有的（上传主题继承内置外观时）
 	$guard_spec = false;
 	foreach(theme_chain($id) as $tid){
@@ -93,6 +100,9 @@ function theme_shell_open($id){
 		'guard_bg' => $guard_bg,
 		'is_file' => !empty($is_file),
 		'is_auth_page' => !empty($GLOBALS['_theme_auth_page']),
+		'adsense' => $adsense,
+		'adsense_js_ver' => asset_ver('assets/js/adsense.js'),
+		'adsense_css_ver' => asset_ver('assets/css/adsense.css'),
 		'style_ver' => asset_ver('assets/css/style.css'),
 		'style_url' => theme_css_bundle_url($id, 'style', ''),
 		'recolor_html' => theme_recolor_tag($id),

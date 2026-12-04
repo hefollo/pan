@@ -12,7 +12,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="format-detection" content="telephone=no">
-{{^is_auth_page}}  <meta name="google-adsense-account" content="ca-pub-6112564004010114">{{/is_auth_page}}
+{{^is_auth_page}}{{#adsense.client}}
+  <meta name="google-adsense-account" content="{{adsense.client}}">
+{{/adsense.client}}{{#adsense.enabled}}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{adsense.client}}"{{#adsense.bottom_only}} data-overlays="bottom"{{/adsense.bottom_only}} crossorigin="anonymous"></script>
+{{#adsense.a_enabled}}
+  <link href="assets/css/adsense.css?v={{adsense_css_ver}}" rel="stylesheet">
+  <script id="pan-adsense-unit" defer src="assets/js/adsense.js?v={{adsense_js_ver}}" data-ad-client="{{adsense.client}}" data-ad-slot="{{adsense.slot_a}}"></script>
+{{/adsense.a_enabled}}{{/adsense.enabled}}{{/is_auth_page}}
   <style id="css-guard">html{background:{{guard_bg}}}body{visibility:hidden}html.css-fail{background:none}html.css-fail body{visibility:visible}</style>
   <noscript><style>body{visibility:visible}</style></noscript>
   <script>setTimeout(function(){document.documentElement.className+=' css-fail';},15000);</script>
