@@ -4,9 +4,28 @@
   var body = document.body, activeRow = null, returnFocus = null;
   var personalFiles = !!document.querySelector('.usercenter') || new URLSearchParams(location.search).get('m') === 'mine';
   var previewRun = 0, previewAbort = null;
+  var inspectorPanel = document.querySelector('.folio-inspector'), inspectorFrame = 0, inspectorObserver = null;
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function text(sel, row) { var el = row.querySelector(sel); return el ? el.textContent.trim() : ''; }
   function fill(key, value) { var el = document.querySelector('[data-folio-details-' + key + ']'); if (el) el.textContent = value || '未提供'; }
+  function syncInspectorBounds() {
+    inspectorFrame = 0;
+    if (!inspectorPanel) return;
+    if (!matchMedia('(min-width:1280px)').matches) {
+      inspectorPanel.style.removeProperty('--folio-inspector-top'); inspectorPanel.style.removeProperty('--folio-inspector-max-height'); return;
+    }
+    var top = 0;
+    all('.folio-topbar,.theme-announcement-bar').forEach(function (el) {
+      var rect = el.getBoundingClientRect(), style = getComputedStyle(el);
+      if (rect.height && (style.position === 'fixed' || style.position === 'sticky')) top = Math.max(top, (parseFloat(style.top) || 0) + rect.height);
+    });
+    top = Math.ceil(top) + 12;
+    // 限在文件区域与视口内，滚到分页末尾时也不被父区域挤到公告后面。
+    var bottom = Math.min(innerHeight - 16, inspectorPanel.parentElement.getBoundingClientRect().bottom - 1);
+    inspectorPanel.style.setProperty('--folio-inspector-top', top + 'px');
+    inspectorPanel.style.setProperty('--folio-inspector-max-height', Math.max(0, Math.floor(bottom - top)) + 'px');
+  }
+  function scheduleInspector() { if (inspectorPanel && !inspectorFrame) inspectorFrame = requestAnimationFrame(syncInspectorBounds); }
   function closeMenus(except) { all('.folio-more[open]').forEach(function (el) { if (el !== except) el.open = false; }); }
   function positionMenu(details) {
     var menu = details.querySelector('.folio-more-menu'), trigger = details.querySelector('summary'); if (!menu || !trigger) return;
@@ -69,6 +88,7 @@
   function view(mode, remember) {
     body.classList.toggle('folio-grid', mode === 'grid'); body.classList.toggle('folio-list', mode === 'list');
     responsiveActions();
+    scheduleInspector();
     all('[data-folio-view]').forEach(function (el) { el.setAttribute('aria-pressed', String(el.dataset.folioView === mode)); });
     if (remember) { try { localStorage.setItem('folio.fileView', mode); } catch (e) {} }
   }
@@ -84,6 +104,7 @@
     body.classList.remove('folio-inspector-closed'); body.classList.add('folio-inspector-open');
     all('[data-folio-toggle-details]').forEach(function (el) { el.setAttribute('aria-expanded', 'true'); });
     if (activeRow) renderPreview(activeRow);
+    scheduleInspector();
     var panel = document.querySelector('.folio-inspector');
     if (panel && window.matchMedia('(max-width:1279px)').matches) { panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); if (trigger) panel.querySelector('[data-folio-close-details]').focus(); }
   }
@@ -286,8 +307,9 @@
   document.addEventListener('click', onClick);
   document.addEventListener('dblclick', onDoubleClick);
   document.addEventListener('keydown', onKeyDown);
-  function resized() { menuResized(); responsiveActions(); }
+  function resized() { menuResized(); responsiveActions(); scheduleInspector(); }
   window.addEventListener('resize', resized);
+  window.addEventListener('scroll', scheduleInspector, {passive:true});
   window.addEventListener('scroll', menuScrolled, true);
   function refreshed() {
     clearPreview();
@@ -296,16 +318,25 @@
     if (empty) empty.hidden = false; if (content) content.hidden = true;
     if (personalFiles) closeDetails(false);
     decorate();
+    scheduleInspector();
   }
   var table = document.querySelector('.folio-browser .uc-filelist,.folio-browser .filelist');
   if (table) body.classList.add('folio-has-files');
   if (table && personalFiles) closeDetails(false);
   else if (table && window.matchMedia('(min-width:1280px)').matches) openDetails(null);
+  if (inspectorPanel) {
+    scheduleInspector();
+    if (window.ResizeObserver) { inspectorObserver = new ResizeObserver(scheduleInspector); all('.folio-topbar,.theme-announcement-bar').forEach(function (el) { inspectorObserver.observe(el); }); }
+  }
   var observer = table && window.MutationObserver ? new MutationObserver(refreshed) : null;
   if (observer) observer.observe(table, { childList:true });
   if (window.jQuery) jQuery(document).on('pan:listrefresh.folio', refreshed);
   if (window.FolioPageLife) window.FolioPageLife.add(function () {
     clearPreview();
+    if (inspectorFrame) cancelAnimationFrame(inspectorFrame);
+    if (inspectorObserver) inspectorObserver.disconnect();
+    window.removeEventListener('scroll', scheduleInspector);
+    if (inspectorPanel) { inspectorPanel.style.removeProperty('--folio-inspector-top'); inspectorPanel.style.removeProperty('--folio-inspector-max-height'); }
     document.removeEventListener('click', onClick); document.removeEventListener('dblclick', onDoubleClick); document.removeEventListener('keydown', onKeyDown);
     closeMenus(); window.removeEventListener('resize', resized); window.removeEventListener('scroll', menuScrolled, true);
     if (observer) observer.disconnect(); if (window.jQuery) jQuery(document).off('pan:listrefresh.folio', refreshed);

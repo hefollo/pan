@@ -181,6 +181,8 @@ body.theme-folio.folio-grid .folio-file-info{margin-left:auto}
 body.theme-folio.folio-grid .folio-browser .uc-empty,body.theme-folio.folio-grid .folio-browser .fl-empty{grid-column:1/-1}
 /* Detail panel is an independent region; on smaller screens it becomes a keyboard-accessible drawer. */
 body.theme-folio .folio-inspector{display:flex;flex-direction:column;min-width:0;padding:24px 22px;border-left:1px solid var(--line);background:#fbfcfe;border-radius:0 14px 14px 0}
+body.theme-folio .folio-inspector{scrollbar-width:none}
+body.theme-folio .folio-inspector::-webkit-scrollbar{display:none;width:0;height:0}
 body.theme-folio .folio-inspector-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}body.theme-folio .folio-inspector-heading h2{margin:0;font-size:14px}
 body.theme-folio .folio-inspector-empty{padding-top:38px;text-align:center}.folio-empty-art{width:148px;margin:0 auto 24px}.folio-empty-art svg{display:block;width:100%}
 body.theme-folio .folio-inspector-empty h3{font-size:15px;margin:0 0 12px}.folio-inspector-empty p{color:var(--muted);font-size:12px;line-height:1.9}.folio-inspector-empty>span{display:block;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
@@ -202,6 +204,10 @@ body.theme-folio .folio-details-meta{display:grid;grid-template-columns:65px min
 body.theme-folio .folio-details-actions{display:flex;flex-direction:column;gap:10px}.folio-details-actions .uc-btn{width:100%}
 body.theme-folio.folio-inspector-closed .folio-inspector{display:none}body.theme-folio.folio-inspector-closed .folio-browser{grid-template-columns:minmax(0,1fr)}
 body.theme-folio .folio-inspector-backdrop{display:none}
+@media(min-width:1280px){
+  body.theme-folio .folio-inspector{position:sticky;top:var(--folio-inspector-top,88px);align-self:start;max-height:var(--folio-inspector-max-height,calc(100vh - 104px));overflow:auto;overscroll-behavior:contain;scroll-padding:12px;border-radius:12px;box-sizing:border-box}
+  body.theme-folio .folio-inspector .folio-details-icon.is-media,body.theme-folio .folio-inspector .folio-details-icon.is-text{max-height:clamp(44px,calc(var(--folio-inspector-max-height,100vh) - 112px),220px)}
+}
 /* Upload and other system pages. */
 body.theme-folio .folio-section-heading{margin-bottom:24px}.folio-section-heading h2{font-size:28px;margin:6px 0 10px}
 body.theme-folio #app{max-width:1600px;margin:0 auto;padding:0 32px 32px}
