@@ -36,7 +36,6 @@ return [
 		if($d['fd_on'] && !$d['fd_searching'] && $page <= 1){
 			$fd_rows = folder_render_rows($d['fd_all'], $d['fd_cur'], $d['fd_url']);
 		}
-		$layout_text_max = defined('LAYOUT_TEXT_PREVIEW_MAX') ? LAYOUT_TEXT_PREVIEW_MAX : 256 * 1024;
 		$rows = [];
 		$i = 1;
 		while($res = $rs->fetch()){
@@ -55,7 +54,7 @@ return [
 				'size' => size_format($res['size']),
 				'type_text' => $type_text,
 				'addtime' => $res['addtime'],
-			];
+			] + file_list_preview_data($res);
 			if($guest_mine){
 				$blocked = intval($res['block']) === 1;
 				$can_manage = can_manage_file($res);
@@ -80,29 +79,9 @@ return [
 				$rows[] = $row;
 				continue;
 			}
-			//深色工作台风的预览面板要直接显示图片/视频/文本：没有设密码、没被封禁、且是可在线预览的
-			//类型时才给出预览地址，其余情况面板里还是显示文件类型图标
-			$preview_url = '';
-			$preview_kind = '';
-			if(empty($res['pwd']) && intval($res['block']) === 0){
-				if(is_view($res['type'])){
-					$preview_kind = get_view_type($res['type']);
-					if($preview_kind === 'image' || $preview_kind === 'video' || $preview_kind === 'audio'){
-						$preview_url = './view.php/'.$res['token'].'.'.$res['type'].'?preview=1';
-					}else{
-						$preview_kind = '';
-					}
-				}elseif(is_editable_file_type($res['type']) && intval($res['size']) <= $layout_text_max){
-					//txt/json/js 这类文本文件走 text.php 取内容；太大的不自动拉，免得点一下列表就下几 MB
-					$preview_kind = 'text';
-					$preview_url = './text.php?hash='.$res['token'].'&preview=1';
-				}
-			}
 			$row += [
 				'num' => $i++,
 				'group' => layout_type_group($res['type']),
-				'preview_url' => $preview_url,
-				'preview_kind' => $preview_kind,
 				'ip' => preg_replace('/\d+$/', '*', $res['ip']),
 				'has_pwd' => !empty($res['pwd']),
 				'can_edit' => $is_mine && can_show_online_edit_entry($res),

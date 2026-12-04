@@ -3498,6 +3498,22 @@ function get_view_type($type){
 	return false;
 }
 
+//列表详情共用预览元数据；沿用公共列表规则，受限文件不发出自动预览地址。
+function file_list_preview_data($row){
+	$result = ['preview_url'=>'', 'preview_kind'=>''];
+	if(!empty($row['pwd']) || intval($row['block']) !== 0)return $result;
+	$type = $row['type'];
+	if(is_view($type)){
+		$kind = get_view_type($type);
+		if(in_array($kind, ['image', 'video', 'audio'], true)){
+			$result = ['preview_url'=>'./view.php/'.$row['token'].'.'.$type.'?preview=1', 'preview_kind'=>$kind];
+		}
+	}elseif(is_editable_file_type($type) && intval($row['size']) <= (defined('LAYOUT_TEXT_PREVIEW_MAX') ? LAYOUT_TEXT_PREVIEW_MAX : 256 * 1024)){
+		$result = ['preview_url'=>'./text.php?hash='.$row['token'].'&preview=1', 'preview_kind'=>'text'];
+	}
+	return $result;
+}
+
 function get_editable_file_types(){
 	return ['txt','text','log','md','markdown','json','js','mjs','css','less','scss','html','htm','xml','svg','csv','ini','conf','config','yaml','yml','sql','vue','ts','tsx','jsx'];
 }

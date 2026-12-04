@@ -41,7 +41,7 @@ return [
 				'size' => size_format($res['size']),
 				'addtime' => $res['addtime'],
 				'can_edit' => can_show_online_edit_entry($res),
-			];
+			] + file_list_preview_data($res);
 		}
 		$empty_text = '';
 		if(!$rows && $fd_rows === ''){

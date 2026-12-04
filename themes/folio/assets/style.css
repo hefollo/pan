@@ -186,6 +186,17 @@ body.theme-folio .folio-inspector-empty{padding-top:38px;text-align:center}.foli
 body.theme-folio .folio-inspector-empty h3{font-size:15px;margin:0 0 12px}.folio-inspector-empty p{color:var(--muted);font-size:12px;line-height:1.9}.folio-inspector-empty>span{display:block;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
 body.theme-folio .folio-inspector-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:60px;color:var(--muted);font-size:10px}
 body.theme-folio .folio-details-icon{display:grid;place-items:center;height:150px;margin:28px 0;background:var(--tint);border-radius:12px;color:var(--primary);font-size:52px}
+body.theme-folio .folio-details-icon{position:relative;min-width:0;gap:10px;align-content:center;overflow:hidden;margin:20px 0;border:1px solid var(--line)}
+body.theme-folio .folio-preview-message{display:block;max-width:100%;padding:0 12px;color:var(--muted);font-size:12px;line-height:1.6;text-align:center}
+body.theme-folio .folio-details-icon.is-media{display:block;height:190px;background:var(--surface-soft)}
+body.theme-folio .folio-preview-image-link{display:grid;place-items:center;width:100%;height:100%;outline-offset:-3px}
+body.theme-folio .folio-preview-image-link img{display:block;width:100%;height:100%;object-fit:contain}
+body.theme-folio .folio-details-icon.is-media video{display:block;width:100%;height:100%;background:#17243e;object-fit:contain}
+body.theme-folio .folio-details-icon.is-media>.folio-preview-message{position:absolute;inset:0;display:grid;place-items:center;background:var(--surface-soft);pointer-events:none}
+body.theme-folio .folio-details-icon.is-audio{height:auto;min-height:170px;padding:16px 10px;font-size:40px}
+body.theme-folio .folio-details-icon audio{grid-row:2;width:100%;min-width:0;height:44px}
+body.theme-folio .folio-details-icon.is-text{display:block;height:220px;background:var(--surface);color:var(--text);text-align:left}
+body.theme-folio .folio-details-icon pre{width:100%;height:100%;margin:0;padding:14px;border:0;border-radius:0;background:none;color:inherit;font:12px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;overscroll-behavior:contain}
 body.theme-folio .folio-details-name{font-size:16px;line-height:1.6;overflow-wrap:anywhere}
 body.theme-folio .folio-details-meta{display:grid;grid-template-columns:65px minmax(0,1fr);gap:18px 10px;margin:26px 0;font-size:11px}.folio-details-meta dt{color:var(--muted);font-weight:400}.folio-details-meta dd{color:var(--text);overflow-wrap:anywhere}
 body.theme-folio .folio-details-actions{display:flex;flex-direction:column;gap:10px}.folio-details-actions .uc-btn{width:100%}

@@ -21,7 +21,7 @@
             </thead>
             <tbody>
 {{{folder_rows_html}}}{{#rows}}
-                <tr data-id="{{id}}" data-name="{{{name_html}}}" data-hide="{{#hidden}}1{{/hidden}}{{^hidden}}0{{/hidden}}" data-haspwd="{{#haspwd}}1{{/haspwd}}{{^haspwd}}0{{/haspwd}}" data-view="{{viewurl}}" data-down="{{fileurl}}"{{#blocked}} class="is-blocked"{{/blocked}}>
+                <tr data-preview="{{preview_url}}" data-preview-kind="{{preview_kind}}" data-id="{{id}}" data-name="{{{name_html}}}" data-hide="{{#hidden}}1{{/hidden}}{{^hidden}}0{{/hidden}}" data-haspwd="{{#haspwd}}1{{/haspwd}}{{^haspwd}}0{{/haspwd}}" data-view="{{viewurl}}" data-down="{{fileurl}}"{{#blocked}} class="is-blocked"{{/blocked}}>
                     <td class="uc-col-check"><input type="checkbox" class="uc-check"{{#nodelete}} disabled title="{{nodelete}}"{{/nodelete}}></td>
                     <td class="uc-col-name"><i class="fa {{icon}} fa-fw"></i><span class="uc-name">{{{name_html}}}</span>{{{loc_html}}}</td>
                     <td class="uc-col-size">{{size}}</td>
