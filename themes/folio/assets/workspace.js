@@ -4,10 +4,32 @@
   var body = document.body, activeRow = null, returnFocus = null;
   var personalFiles = !!document.querySelector('.usercenter') || new URLSearchParams(location.search).get('m') === 'mine';
   var previewRun = 0, previewAbort = null;
-  var inspectorPanel = document.querySelector('.folio-inspector'), inspectorFrame = 0, inspectorObserver = null;
+  var inspectorPanel = document.querySelector('.folio-inspector'), inspectorFrame = 0, inspectorObserver = null, titleDisclosure = null;
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function text(sel, row) { var el = row.querySelector(sel); return el ? el.textContent.trim() : ''; }
-  function fill(key, value) { var el = document.querySelector('[data-folio-details-' + key + ']'); if (el) el.textContent = value || '未提供'; }
+  function fill(key, value) { var el = document.querySelector('[data-folio-details-' + key + ']'); if (el) { el.textContent = value || '未提供'; if (key === 'name') el.title = value || ''; } }
+  function prepareDetailsTitle() {
+    var name = document.querySelector('[data-folio-details-name]'); if (!name) return;
+    var disclosure = name.closest('.folio-details-title');
+    // 已发布的旧模板也使用同一个可展开标题，保留原名称节点。
+    if (!disclosure) {
+      disclosure = document.createElement('details'); disclosure.className = 'folio-details-title';
+      var summary = document.createElement('summary'), icon = document.createElement('i'); icon.className = 'fa fa-angle-down'; icon.setAttribute('aria-hidden','true');
+      name.parentNode.insertBefore(disclosure, name); summary.appendChild(name); summary.appendChild(icon); disclosure.appendChild(summary);
+    }
+    if (titleDisclosure !== disclosure) {
+      if (titleDisclosure) titleDisclosure.removeEventListener('toggle', scheduleInspector);
+      titleDisclosure = disclosure; titleDisclosure.addEventListener('toggle', scheduleInspector);
+    }
+    titleDisclosure.open = false;
+  }
+  function prepareDetailsBody() {
+    var content = inspectorPanel && inspectorPanel.querySelector('[data-folio-details-content]');
+    if (!content || content.querySelector('.folio-details-body')) return;
+    var scroll = document.createElement('div'); scroll.className = 'folio-details-body';
+    content.insertBefore(scroll, content.firstChild);
+    all(':scope > *', content).forEach(function (el) { if (el !== scroll && !el.classList.contains('folio-details-actions')) scroll.appendChild(el); });
+  }
   function syncInspectorBounds() {
     inspectorFrame = 0;
     if (!inspectorPanel) return;
@@ -110,6 +132,10 @@
   }
   function showDetails(row, trigger) {
     activeRow = row;
+    prepareDetailsTitle();
+    prepareDetailsBody();
+    if (inspectorPanel) { inspectorPanel.scrollTop = 0; var detailsBody = inspectorPanel.querySelector('.folio-details-body'); if (detailsBody) detailsBody.scrollTop = 0; }
+    if (titleDisclosure) titleDisclosure.scrollTop = 0;
     all('.folio-selected').forEach(function (el) { el.classList.remove('folio-selected'); el.removeAttribute('aria-selected'); });
     row.classList.add('folio-selected'); row.setAttribute('aria-selected', 'true');
     var name = row.dataset.folioName, folder = row.classList.contains('fd-row');
@@ -335,6 +361,7 @@
     clearPreview();
     if (inspectorFrame) cancelAnimationFrame(inspectorFrame);
     if (inspectorObserver) inspectorObserver.disconnect();
+    if (titleDisclosure) titleDisclosure.removeEventListener('toggle', scheduleInspector);
     window.removeEventListener('scroll', scheduleInspector);
     if (inspectorPanel) { inspectorPanel.style.removeProperty('--folio-inspector-top'); inspectorPanel.style.removeProperty('--folio-inspector-max-height'); }
     document.removeEventListener('click', onClick); document.removeEventListener('dblclick', onDoubleClick); document.removeEventListener('keydown', onKeyDown);

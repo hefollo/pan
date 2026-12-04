@@ -2,7 +2,7 @@
   "id": "folio",
   "name": "Folio · 序页",
   "description": "网盘式文件工作区：双层导航、文件夹与文件网格、网格/列表切换、文件详情侧栏和独立上传工作区。",
-  "version": "2.32.1",
+  "version": "2.32.2",
   "author": "pan",
   "engine": 1,
   "group": "layout",
