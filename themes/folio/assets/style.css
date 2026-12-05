@@ -112,6 +112,26 @@ body.theme-folio .folio-browser .uc-hint{font-size:11px;color:var(--muted);paddi
 body.theme-folio .fd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:10px 0 15px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--muted);font-size:12px}
 body.theme-folio .fd-bar .uc-btn{margin-left:auto;min-height:34px;padding:6px 10px;font-size:11px}
 body.theme-folio .folio-browser .table-responsive{border:0;overflow:visible;margin:0;background:none}
+/* 表格只占自己的栅格列；长文件名/IP不再改变两栏分配，操作列保留完整点击宽度。 */
+@media(min-width:768px){
+ body.theme-folio.folio-list .folio-browser table[data-folio-columns]{table-layout:fixed}
+ body.theme-folio.folio-list .folio-browser .folio-col-number,body.theme-folio.folio-list .folio-browser .folio-col-check{width:36px}
+ body.theme-folio.folio-list .folio-browser .folio-col-size{width:76px}
+ body.theme-folio.folio-list .folio-browser .folio-col-type{width:60px}
+ body.theme-folio.folio-list .folio-browser .folio-col-state{width:88px}
+ body.theme-folio.folio-list .folio-browser .folio-col-time{width:104px}
+ body.theme-folio.folio-list .folio-browser .folio-col-ip{width:100px}
+ body.theme-folio.folio-list .folio-browser .folio-col-actions{width:120px}
+ body.theme-folio.folio-list .folio-browser table:has(.folio-more:not([hidden])) .folio-col-actions{width:156px}
+ body.theme-folio.folio-list .folio-browser .fl-time,body.theme-folio.folio-list .folio-browser .uc-col-time{white-space:normal;overflow-wrap:anywhere}
+ body.theme-folio.folio-list .folio-browser .fl-name,body.theme-folio.folio-list .folio-browser .uc-col-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.theme-folio.folio-list .folio-browser .uc-name{max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+ body.theme-folio.folio-list .folio-browser .fd-link{display:inline-flex;align-items:center;max-width:100%;vertical-align:middle}
+ body.theme-folio.folio-list .folio-browser .fd-link .uc-name{flex:1;min-width:0;max-width:none}
+}
+@media(min-width:1280px) and (max-width:1399px){
+ body.theme-folio.folio-list:not(.folio-inspector-closed) .folio-browser .fl-ip,body.theme-folio.folio-list:not(.folio-inspector-closed) .folio-browser .folio-col-ip{display:none}
+}
 body.theme-folio .uc-filelist,body.theme-folio .filelist{width:100%;margin:0;background:none;font-size:12px}
 body.theme-folio .uc-filelist th,body.theme-folio .filelist th{padding:12px 10px;border:0;border-bottom:1px solid var(--line);background:#f8f9fc;color:var(--muted);font-size:10px;font-weight:500}
 body.theme-folio .uc-filelist td,body.theme-folio .filelist td{height:64px;padding:10px;border:0;border-bottom:1px solid #edf0f6;background:none;vertical-align:middle;color:var(--text)}

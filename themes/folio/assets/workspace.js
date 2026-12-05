@@ -229,6 +229,19 @@
   function decorate() {
     var table = document.querySelector('.folio-browser .uc-filelist,.folio-browser .filelist'); if (!table) return;
     var rows = all('tbody>tr', table).filter(function (row) { return row.dataset.id || row.dataset.name || row.classList.contains('fd-row'); });
+    // 为原表头标注实际列语义，兼容已发布模板及操作列在左/右的布局。
+    var headings = all('thead tr:first-child > th', table);
+    var sample = rows.find(function (row) { return !row.classList.contains('fd-row') && row.children.length === headings.length; }) || rows.find(function (row) { return row.children.length === headings.length; });
+    if (sample) {
+      var columns = {'fl-num':'number', 'uc-col-check':'check', 'fl-name':'name', 'uc-col-name':'name', 'fl-size':'size', 'uc-col-size':'size', 'fl-type':'type', 'uc-col-state':'state', 'fl-time':'time', 'uc-col-time':'time', 'fl-ip':'ip', 'filelist-actions-cell':'actions', 'uc-col-act':'actions'};
+      headings.forEach(function (heading, index) {
+        Object.keys(columns).some(function (key) {
+          if (!sample.children[index].classList.contains(key)) return false;
+          heading.classList.add('folio-col-' + columns[key]); return true;
+        });
+      });
+      table.setAttribute('data-folio-columns', '');
+    }
     rows.forEach(function (row) {
       if (row.dataset.folioReady) return;
       var nameCell = row.querySelector('.uc-col-name,.fl-name'); if (!nameCell) return;
