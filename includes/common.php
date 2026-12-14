@@ -182,7 +182,7 @@ include_once(SYSTEM_ROOT."vendor/autoload.php");
  * 用 class_exists 而不是 file_exists：目录传了一半、或者 autoload 映射坏掉也能一并查出来。
  * 本地存储、阿里云 OSS 等不依赖 Guzzle，缺了也照常跑，不要误伤。
  */
-if(in_array($conf['storage'], ['qcloud','obs','qiniu'], true) && !class_exists('GuzzleHttp\Client')){
+if(empty($nostorage) && in_array($conf['storage'], ['qcloud','obs','qiniu'], true) && !class_exists('GuzzleHttp\Client')){
 	sysmsg('<h2>缺少依赖目录 includes/vendor/</h2>'
 		.'<p>当前存储方式是<b>'.\lib\StorHelper::name($conf['storage']).'</b>，它需要 <b>includes/vendor/</b> 里的依赖库，但该目录不存在或不完整。</p>'
 		.'<p>处理办法（任选其一）：</p><ul>'
@@ -193,7 +193,7 @@ if(in_array($conf['storage'], ['qcloud','obs','qiniu'], true) && !class_exists('
 }
 
 //加载存储模块
-$stor = \lib\StorHelper::getModel($conf['storage']);
+if(empty($nostorage))$stor = \lib\StorHelper::getModel($conf['storage']);
 
 if (!file_exists(ROOT.'install/install.lock') && file_exists(ROOT.'install/index.php')) {
 	sysmsg('<h2>检测到无 install.lock 文件</h2><ul><li><font size="4">如果您尚未安装本程序，请<a href="./install/">前往安装</a></font></li><li><font size="4">如果您已经安装本程序，请手动放置一个空的 install.lock 文件到 /install 文件夹下，<b>为了您站点安全，在您完成它之前我们不会工作。</b></font></li></ul><br/><h4>为什么必须建立 install.lock 文件？</h4>它是安装保护文件，如果检测不到它，就会认为站点还没安装，此时任何人都可以安装/重装你的网站。<br/><br/>');exit;

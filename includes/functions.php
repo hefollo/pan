@@ -799,6 +799,14 @@ function mail_domain_denied($email, $for_registration = true){
 	return $allow_mode;
 }
 
+// 写入发信记录之前就可能失败。只在 PHP 错误日志里记步骤和数据库错误号，不记录邮箱或验证码。
+function mail_code_db_error($purpose, $step){
+	global $DB;
+	$errno = preg_match('/^\[(\d+)\]/', (string)$DB->error(), $match) ? $match[1] : 'unknown';
+	error_log('[mail-code] purpose='.$purpose.' step='.$step.' db_errno='.$errno);
+	return ['code'=>-1, 'msg'=>'验证码服务暂时不可用，请稍后重试或联系站长'];
+}
+
 /*
  * 发一封验证码邮件。
  *
@@ -821,38 +829,35 @@ function send_mail_code($email, $purpose, $uid = 0){
 	$site_daily = isset($conf['mail_site_daily']) ? intval($conf['mail_site_daily']) : 200;
 
 	if($interval > 0){
-		$last = $DB->getColumn("SELECT addtime FROM pre_mailcode WHERE email=:e ORDER BY id DESC LIMIT 1", [':e'=>$email]);
+		// 子查询没有历史记录时返回 NULL，和查询失败的 false 分开。
+		$last = $DB->getColumn("SELECT (SELECT addtime FROM pre_mailcode WHERE email=:e ORDER BY id DESC LIMIT 1)", [':e'=>$email]);
+		if($last === false)return mail_code_db_error($purpose, 'interval');
 		if($last && strtotime($last) + $interval > time()){
 			$wait = strtotime($last) + $interval - time();
 			return ['code'=>-1, 'msg'=>'验证码刚发过，请 '.$wait.' 秒后再试'];
 		}
 	}
-	if($daily > 0){
-		$num = intval($DB->getColumn("SELECT count(*) FROM pre_mailcode WHERE email=:e AND addtime > DATE_SUB(NOW(), INTERVAL 1 DAY)", [':e'=>$email]));
-		if($num >= $daily)return ['code'=>-1, 'msg'=>'该邮箱今天的验证码次数已用完，请明天再试'];
-	}
-	if($ip_daily > 0){
-		$num = intval($DB->getColumn("SELECT count(*) FROM pre_mailcode WHERE ip=:ip AND addtime > DATE_SUB(NOW(), INTERVAL 1 DAY)", [':ip'=>$ip]));
-		if($num >= $ip_daily)return ['code'=>-1, 'msg'=>'当前网络今天的发送次数已用完，请明天再试'];
-	}
-	/*
-	 * 站点级总量上限：就算有人换着邮箱、换着网络来刷，也烧不掉整个发信额度。
-	 * 这是最后一道保险，正常站点根本碰不到这个数。
-	 */
-	if($hour_limit > 0){
-		$num = intval($DB->getColumn("SELECT count(*) FROM pre_mailcode WHERE addtime > DATE_SUB(NOW(), INTERVAL 1 HOUR)"));
-		if($num >= $hour_limit)return ['code'=>-1, 'msg'=>'当前发信量已达上限，请稍后再试'];
-	}
-	if($site_daily > 0){
-		$num = intval($DB->getColumn("SELECT count(*) FROM pre_mailcode WHERE addtime > DATE_SUB(NOW(), INTERVAL 1 DAY)"));
-		if($num >= $site_daily)return ['code'=>-1, 'msg'=>'今天的发信量已达上限，请明天再试'];
+	// 邮箱、IP 和站点限额合并统计，只查一次最近一天的记录。查询失败不能当做零次放行。
+	if($daily > 0 || $ip_daily > 0 || $hour_limit > 0 || $site_daily > 0){
+		$counts = $DB->getRow("SELECT COUNT(CASE WHEN email=:e THEN 1 END) AS email_count,
+			COUNT(CASE WHEN ip=:ip THEN 1 END) AS ip_count,
+			COUNT(CASE WHEN addtime > DATE_SUB(NOW(), INTERVAL 1 HOUR) THEN 1 END) AS hour_count,
+			COUNT(*) AS day_count FROM pre_mailcode WHERE addtime > DATE_SUB(NOW(), INTERVAL 1 DAY)",
+			[':e'=>$email, ':ip'=>$ip]);
+		if(!$counts)return mail_code_db_error($purpose, 'limits');
+		if($daily > 0 && $counts['email_count'] >= $daily)return ['code'=>-1, 'msg'=>'该邮箱今天的验证码次数已用完，请明天再试'];
+		if($ip_daily > 0 && $counts['ip_count'] >= $ip_daily)return ['code'=>-1, 'msg'=>'当前网络今天的发送次数已用完，请明天再试'];
+		if($hour_limit > 0 && $counts['hour_count'] >= $hour_limit)return ['code'=>-1, 'msg'=>'当前发信量已达上限，请稍后再试'];
+		if($site_daily > 0 && $counts['day_count'] >= $site_daily)return ['code'=>-1, 'msg'=>'今天的发信量已达上限，请明天再试'];
 	}
 
 	$expire = isset($conf['mail_code_expire']) ? max(1, intval($conf['mail_code_expire'])) : 10;
 	$code = str_pad(strval(random_int(0, 999999)), 6, '0', STR_PAD_LEFT);
 
 	//同一用途的旧验证码先作废，避免用户拿着上一封的码来用
-	$DB->exec("UPDATE pre_mailcode SET used=1, status=3 WHERE email=:e AND purpose=:p AND used=0", [':e'=>$email, ':p'=>$purpose]);
+	if($DB->exec("UPDATE pre_mailcode SET used=1, status=3 WHERE email=:e AND purpose=:p AND used=0", [':e'=>$email, ':p'=>$purpose]) === false){
+		return mail_code_db_error($purpose, 'invalidate');
+	}
 
 	$titles = ['register'=>'注册账号', 'reset'=>'找回密码', 'changemail'=>'更换邮箱', 'bindmail'=>'绑定邮箱'];
 	$what = isset($titles[$purpose]) ? $titles[$purpose] : '验证邮箱';
@@ -880,20 +885,20 @@ function send_mail_code($email, $purpose, $uid = 0){
 		'addtime' => 'NOW()',
 		'expiretime' => date('Y-m-d H:i:s', time() + $expire * 60),
 	]);
+	if(!$id)return mail_code_db_error($purpose, 'insert');
 
 	$mailer = mailer();
 	$res = $mailer->send($email, $subject, $html);
 	if(empty($res['ok'])){
 		//没发出去的码直接作废，免得它挡住用户下一次重新获取；失败原因存进记录供后台排查
-		if($id)$DB->exec("UPDATE pre_mailcode SET used=1, status=2, errmsg=:e WHERE id=:id",
+		$DB->exec("UPDATE pre_mailcode SET used=1, status=2, errmsg=:e WHERE id=:id",
 			[':e'=>mb_substr((string)$res['msg'], 0, 250, 'UTF-8'), ':id'=>$id]);
 		//完整的失败详情（含 SMTP 会话）另外写文件，那里面可能带服务器信息，不进数据库
 		log_mail_error($email, $purpose, $res['msg'], $mailer->attempts());
 		return ['code'=>-1, 'msg'=>'验证码发送失败，请稍后重试或联系站长'];
 	}
-	if($id)$DB->exec("UPDATE pre_mailcode SET sender=:s WHERE id=:id",
+	$DB->exec("UPDATE pre_mailcode SET sender=:s WHERE id=:id",
 		[':s'=>isset($res['sender']) ? mb_substr($res['sender'], 0, 20, 'UTF-8') : '', ':id'=>$id]);
-	//顺手清掉三天前的记录，这张表只是临时用的，不用留着
 	//这张表现在兼作发信记录，保留 30 天再清，不然还没来得及查就被删了
 	if(mt_rand(1, 20) === 1){
 		$DB->exec("DELETE FROM pre_mailcode WHERE addtime < DATE_SUB(NOW(), INTERVAL 30 DAY)");

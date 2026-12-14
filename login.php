@@ -1,4 +1,6 @@
 <?php
+// 发码、换题和重置密码不读写网盘，避免存储驱动初始化拖住请求。
+$nostorage = isset($_GET['act']) && in_array($_GET['act'], ['captcha', 'sendcode', 'sendresetcode', 'resetpwd'], true);
 include("./includes/common.php");
 
 if(!$conf['userlogin']){
@@ -68,7 +70,7 @@ if(isset($_GET['logout'])){
 	if(!checkRefererHost())exit('{"code":-1,"msg":"来源校验失败"}');
 	$act = $_GET['act'];
 	/*
-	 * 会话令牌：必须先正常打开登录页拿到令牌，才能调这三个接口。
+	 * 会话令牌：必须先正常打开登录页拿到令牌，才能调这些接口。
 	 * Referer 谁都能伪造，令牌绑在会话上，抓包工具直接重放单个请求会被挡在这里。
 	 */
 	$token = isset($_POST['token']) ? (string)$_POST['token'] : '';
@@ -78,69 +80,20 @@ if(isset($_GET['logout'])){
 	$email = normalize_email(isset($_POST['email']) ? $_POST['email'] : '');
 	if(!filter_var($email, FILTER_VALIDATE_EMAIL))exit('{"code":-1,"msg":"邮箱格式不正确"}');
 
-	if($act === 'sendcode'){
-		//这一支只管注册；找回密码在下面的 sendresetcode 里，两边共用同一组会话配额
-		if(!is_mail_reg_open())exit('{"code":-1,"msg":"站点未开启邮箱注册"}');
-		/*
-		 * 会话级频率：令牌逼着调用方维持会话，这两道限制才真正拦得住。
-		 * 间隔那道顺便也管住了下面"这个邮箱注册过没有"的查询——它不消耗发信配额，
-		 * 不限速的话可以拿来无成本地枚举站里有哪些邮箱。
-		 */
-		if(isset($_SESSION['sendcode_time']) && $_SESSION['sendcode_time'] + 60 > time()){
-			$wait = $_SESSION['sendcode_time'] + 60 - time();
-			exit(json_encode(['code'=>-1, 'msg'=>'操作太频繁了，请 '.$wait.' 秒后再试']));
+	if($act === 'sendcode' || $act === 'sendresetcode'){
+		$reset = $act === 'sendresetcode';
+		$purpose = $reset ? 'reset' : 'register';
+		// 只限制本次发码连接的表锁和行锁等待。后台测试不查账号和验证码表。
+		if($DB->exec('SET SESSION lock_wait_timeout=3, SESSION innodb_lock_wait_timeout=3') === false){
+			exit(json_encode(mail_code_db_error($purpose, 'lock_timeout'), JSON_UNESCAPED_UNICODE));
 		}
-		$today = date('Y-m-d');
-		if(!isset($_SESSION['sendcode_day']) || $_SESSION['sendcode_day'] !== $today){
-			$_SESSION['sendcode_day'] = $today;
-			$_SESSION['sendcode_num'] = 0;
+		if($reset){
+			if(!is_mail_reset_open())exit('{"code":-1,"msg":"站点暂时无法使用找回密码"}');
+		}elseif(!is_mail_reg_open()){
+			exit('{"code":-1,"msg":"站点未开启邮箱注册"}');
 		}
-		if(intval($_SESSION['sendcode_num']) >= 5){
-			exit('{"code":-1,"msg":"今天获取验证码的次数已用完，请明天再试"}');
-		}
-		/*
-		 * 算术题放在发信之前、也放在会话计数之后：
-		 * 答错不消耗发信配额，但要占掉一次会话间隔，脚本没法零成本地一直试。
-		 */
-		if(is_captcha_open()){
-			$err = check_captcha(isset($_POST['captcha']) ? $_POST['captcha'] : '');
-			if($err !== ''){
-				exit(json_encode(['code'=>-1, 'msg'=>$err, 'question'=>make_captcha()], JSON_UNESCAPED_UNICODE));
-			}
-		}
-		$_SESSION['sendcode_time'] = time();
-		$_SESSION['sendcode_num'] = intval($_SESSION['sendcode_num']) + 1;
-		if(mail_domain_denied($email))exit('{"code":-1,"msg":"该邮箱域名不被支持，请换一个邮箱"}');
-		//主身份和绑定表都要查：邮箱也可能是某个快捷登录账号后来绑上去的，
-		//只查 pre_user 会让同一个邮箱落到两个账号上，被绑的那个就再也用邮箱登不进来了
-		if(identity_owner_uid('mail', $email)){
-			exit(json_encode(['code'=>-1, 'msg'=>'该邮箱已经注册过了，请直接登录']));
-		}
-		$res = send_mail_code($email, 'register');
-		//每次都换一个令牌：抓到的旧令牌用不了第二次
-		$_SESSION['mail_token'] = md5(uniqid('', true).mt_rand());
-		exit(json_encode([
-			'code' => $res['code'],
-			'msg' => $res['msg'],
-			'token' => $_SESSION['mail_token'],
-			'question' => is_captcha_open() ? make_captcha() : '',
-		], JSON_UNESCAPED_UNICODE));
-	}
 
-
-	/*
-	 * 找回密码：发验证码。
-	 *
-	 * 口径是「不泄露这个邮箱在不在站里」（DEC-20260919-003 方案 A1）：不管账号存不存在，
-	 * 都消耗同一份会话配额、返回同一句话，只有真存在的账号才会收到信。
-	 * 未登录状态下能改密码的入口只有这一个，下面每一道限制都不能省。
-	 */
-	if($act === 'sendresetcode'){
-		if(!is_mail_reset_open())exit('{"code":-1,"msg":"站点暂时无法使用找回密码"}');
-		/*
-		 * 会话级频率：和注册**共用**同一组计数键。各记各的话，同一个会话在注册接口刷 5 次、
-		 * 再来这边刷 5 次，等于把每天的配额翻倍。
-		 */
+		// 注册和找回密码共用间隔、每日配额和一次性算术题。
 		if(isset($_SESSION['sendcode_time']) && $_SESSION['sendcode_time'] + 60 > time()){
 			$wait = $_SESSION['sendcode_time'] + 60 - time();
 			exit(json_encode(['code'=>-1, 'msg'=>'操作太频繁了，请 '.$wait.' 秒后再试']));
@@ -162,36 +115,30 @@ if(isset($_GET['logout'])){
 		//配额在查账号之前就扣掉：存在和不存在两条路消耗一样，免得靠"哪次没扣配额"反推
 		$_SESSION['sendcode_time'] = time();
 		$_SESSION['sendcode_num'] = intval($_SESSION['sendcode_num']) + 1;
-		//找回密码保留原黑名单限制，但不受新注册白名单影响。
-		if(mail_domain_denied($email, false))exit('{"code":-1,"msg":"该邮箱域名不被支持，请换一个邮箱"}');
+		// 旧账号找回仍遵守黑名单，不受新注册白名单影响。
+		if(mail_domain_denied($email, !$reset))exit('{"code":-1,"msg":"该邮箱域名不被支持，请换一个邮箱"}');
 
+		// 先保存配额、新令牌和题目，再释放会话锁。慢查询或慢发信不能挡住同一浏览器的其他请求。
 		$_SESSION['mail_token'] = md5(uniqid('', true).mt_rand());
-		$sent_msg = '如果该邮箱已注册，验证码已经发出，请查收（也看一下垃圾箱）。';
-		$row = find_user_by_identity('mail', $email);
-		/*
-		 * 没这个账号、或者账号根本没设过密码（纯 QQ/微信登录）时：什么都不做，
-		 * 但要返回和成功完全一样的那句话。
-		 */
-		if(!$row || $row['password'] === ''){
-			exit(json_encode([
-				'code' => 0,
-				'msg' => $sent_msg,
-				'token' => $_SESSION['mail_token'],
-				'question' => is_captcha_open() ? make_captcha() : '',
-			], JSON_UNESCAPED_UNICODE));
-		}
-		$res = send_mail_code($email, 'reset', $row['uid']);
-		/*
-		 * 发信本身失败或撞上站点级限额时，照实回报。
-		 * 这一处严格说会泄露"账号存在"，但要触发它，攻击者得先把某个邮箱的发信额度打满，
-		 * 而上面的会话配额每天只有 5 次，根本够不到；换来的是正常用户能看懂为什么没收到信。
-		 */
-		exit(json_encode([
-			'code' => $res['code'],
-			'msg' => $res['code'] === 0 ? $sent_msg : $res['msg'],
+		$next = [
 			'token' => $_SESSION['mail_token'],
 			'question' => is_captcha_open() ? make_captcha() : '',
-		], JSON_UNESCAPED_UNICODE));
+		];
+		if(session_status() === PHP_SESSION_ACTIVE)session_write_close();
+
+		$row = find_user_by_identity('mail', $email);
+		if(!$row && $DB->error()){
+			$res = mail_code_db_error($purpose, 'account');
+		}elseif($reset){
+			// 不存在或未设密码的账号不发信，提示与成功一致。
+			$res = $row && $row['password'] !== '' ? send_mail_code($email, 'reset', $row['uid']) : ['code'=>0];
+			if($res['code'] === 0)$res['msg'] = '如果该邮箱已注册，验证码已经发出，请查收（也看一下垃圾箱）。';
+		}elseif($row){
+			$res = ['code'=>-1, 'msg'=>'该邮箱已经注册过了，请直接登录'];
+		}else{
+			$res = send_mail_code($email, 'register');
+		}
+		exit(json_encode($res + $next, JSON_UNESCAPED_UNICODE));
 	}
 
 	/*

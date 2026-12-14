@@ -1,10 +1,18 @@
 <link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/layer/3.1.1/theme/default/layer.css">
 <script src="https://s4.zstatic.net/ajax/libs/layer/3.1.1/layer.js"></script>
 <script>
-//邮箱登录/注册的三个接口。Accept 必须显式带上：
+//邮箱登录、注册和找回密码。Accept 必须显式带上：
 //txprotect.php 会把「手机 UA + Accept 恰好是 */*」的请求当机器人拦掉
 var mailToken = '{{{mail_token_html}}}';
+// 发码时只让按钮显示进度。注册和找回共用题目和令牌，返回前不要并发提交。
+var mailCodePending = false;
 function mailPost(act, data, done){
+	if(mailCodePending){
+		done({code:-1, msg:'正在发送验证码，请稍候'});
+		return;
+	}
+	var sending = act === 'sendcode' || act === 'sendresetcode';
+	if(sending)mailCodePending = true;
 	data.token = mailToken;
 	$.ajax({
 		type : 'POST',
@@ -14,13 +22,21 @@ function mailPost(act, data, done){
 		headers : {'Accept': 'application/json, text/javascript, */*; q=0.01'},
 		timeout : 60000,
 		success : function(res){
+			if(sending)mailCodePending = false;
 			//服务端每次发码都会换令牌，这里跟着更新，否则下一次请求会被判成失效
 			if(res && res.token)mailToken = res.token;
 			//算术题不管对错都会换一道，跟着更新题面
 			if(res && res.question)setCaptcha(res.question);
-			done(res);
+			done(res || {code:-1, msg:'服务器未返回结果，请刷新页面后重试'});
 		},
 		error : function(xhr, status){
+			if(sending){
+				mailCodePending = false;
+				// 响应丢失时服务器可能已换令牌并发信，不要自动重发。
+				var reason = status === 'timeout' || xhr.status === 504 ? '请求超时' : '请求中断';
+				done({code:-1, msg:reason + '，无法确认验证码是否发出。请先查看邮箱，刷新登录页后再操作。'});
+				return;
+			}
 			done({code:-1, msg: status === 'timeout' ? '请求超时，请稍后重试' : '请求失败，请稍后重试'});
 		}
 	});
@@ -47,6 +63,7 @@ function setCaptcha(q){
 	$('#reg_captcha,#forget_captcha').val('');
 }
 function refreshCaptcha(){
+	if(mailCodePending)return;
 	$.ajax({
 		type : 'POST',
 		url : 'login.php?act=captcha',
@@ -64,9 +81,7 @@ function sendCode(){
 	var btn = $('#sendCodeBtn');
 	if(btn.prop('disabled')) return;
 	btn.prop('disabled', true).text('发送中…');
-	var ii = layer.load(2, {shade:[0.1,'#fff']});
 	mailPost('sendcode', {email:email, captcha:$('#reg_captcha').val()}, function(res){
-		layer.close(ii);
 		if(res.code !== 0){
 			btn.prop('disabled', false).text('获取验证码');
 			layer.alert(res.msg || '发送失败', {icon:2});
@@ -111,9 +126,7 @@ function sendResetCode(){
 	var btn = $('#sendResetBtn');
 	if(btn.prop('disabled')) return;
 	btn.prop('disabled', true).text('发送中…');
-	var ii = layer.load(2, {shade:[0.1,'#fff']});
 	mailPost('sendresetcode', {email:email, captcha:$('#forget_captcha').val()}, function(res){
-		layer.close(ii);
 		if(res.code !== 0){
 			btn.prop('disabled', false).text('获取验证码');
 			layer.alert(res.msg || '发送失败', {icon:2});
