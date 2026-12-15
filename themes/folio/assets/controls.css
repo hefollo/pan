@@ -1,0 +1,82 @@
+/* 单选仍由浏览器负责表单、键盘和触屏交互。上传存储已有独立图标，多选列表保留系统外观。 */
+body:is(.theme-folio,.admin-theme-folio){
+  --folio-accent:var(--theme-primary,#3456d6);
+  --folio-control-hover:#8899b7;
+  --folio-ring:color-mix(in srgb,var(--folio-accent) 15%,transparent);
+}
+body:is(.theme-folio,.admin-theme-folio) select:not([multiple],[size]:not([size="1"]),[id="storage_select"]){
+  -webkit-appearance:none;
+  appearance:none;
+  /* 旧搜索栏按 ID 给所有表单控件写了四向 padding，箭头区域须单独留出。 */
+  padding-right:var(--folio-select-padding,36px)!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%2350607c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right var(--folio-arrow-offset,12px) center;
+  background-size:var(--folio-arrow-size,16px);
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+body.theme-folio .folio-editor-font-label select,
+body.admin-theme-folio .folio-storage-settings-adapter .download-speed-control select,
+body.admin-theme-folio .folio-replace-records #searchToolbar select{
+  --folio-select-padding:24px;
+  --folio-arrow-offset:6px;
+  --folio-arrow-size:14px;
+}
+body.theme-folio .folio-editor-font-label select{width:56px;padding-left:6px}
+body:is(.theme-folio,.admin-theme-folio) select:disabled{cursor:not-allowed}
+body:is(.theme-folio,.admin-theme-folio) select:enabled:hover{border-color:var(--folio-control-hover)}
+body:is(.theme-folio,.admin-theme-folio) select:enabled:focus{
+  border-color:var(--folio-accent);
+  box-shadow:0 0 0 3px var(--folio-ring);
+}
+
+/* 支持原生自定义下拉的浏览器可显示多行设置说明。其余浏览器沿用系统菜单。 */
+@supports (appearance:base-select) and selector(select::picker(select)){
+  @media (forced-colors:none){
+    body:is(.theme-folio,.admin-theme-folio) :is(.folio-settings-workspace,.folio-admin-users,.folio-user-editor,.share-search) select:not([multiple],[size]),
+    body:is(.theme-folio,.admin-theme-folio) :is(.folio-settings-workspace,.folio-admin-users,.folio-user-editor,.share-search) select:not([multiple],[size])::picker(select){
+      appearance:base-select;
+      align-content:center;
+    }
+    body.admin-theme-folio .folio-settings-body select.form-control:not([multiple],[size]),
+    body.admin-theme-folio #modal-store.folio-user-editor #form-store select.form-control:not([multiple],[size]){
+      white-space:normal;
+      overflow-wrap:anywhere;
+      height:auto;
+    }
+    body:is(.theme-folio,.admin-theme-folio) select::picker-icon{display:none}
+    body:is(.theme-folio,.admin-theme-folio) select::picker(select){
+      max-width:calc(100vw - 24px);
+      max-height:min(340px,48dvh);
+      margin-block:5px;
+      padding:5px;
+      border:1px solid #d8dfec;
+      border-radius:10px;
+      background:white;
+      box-shadow:0 10px 30px #18243e1a,0 2px 5px #18243e0a;
+      color:#202b45;
+      font:inherit;
+      overscroll-behavior:contain;
+    }
+    body:is(.theme-folio,.admin-theme-folio) :is(.folio-settings-workspace,.folio-admin-users,.folio-user-editor,.share-search) select:not([multiple],[size]) option{
+      padding:9px 12px;
+      border-radius:6px;
+      white-space:normal;
+      overflow-wrap:anywhere;
+      line-height:1.5;
+      cursor:pointer;
+    }
+    body:is(.theme-folio,.admin-theme-folio) select:not([multiple],[size]) option:checked{color:var(--folio-accent);background:#edf1ff;font-weight:600}
+    body:is(.theme-folio,.admin-theme-folio) select:not([multiple],[size]) option:enabled:is(:hover,:focus-visible){background:#f0f3f9;outline:1px solid #c3cee1;outline-offset:-1px}
+    body:is(.theme-folio,.admin-theme-folio) select:not([multiple],[size]) option:disabled{color:#737e93;cursor:not-allowed}
+  }
+}
+@media (pointer:coarse), (max-width:767px){
+  body:is(.theme-folio,.admin-theme-folio) :is(.folio-settings-workspace,.folio-admin-users,.folio-user-editor,.share-search) select:not([multiple],[size]) option{min-height:44px}
+}
+@media (forced-colors:active){
+  body:is(.theme-folio,.admin-theme-folio) select:not([multiple],[size]:not([size="1"]),[id="storage_select"]){
+    appearance:auto;background-image:none;--folio-select-padding:6px;
+  }
+}

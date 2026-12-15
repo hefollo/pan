@@ -62,7 +62,7 @@ body.admin-theme-folio .folio-settings-savebar{position:fixed;bottom:16px;z-inde
 body.admin-theme-folio .folio-settings-save-meta{flex:1;min-width:0}
 body.admin-theme-folio .folio-settings-save-meta>strong{display:block;font-size:12px;line-height:1.6}
 body.admin-theme-folio .folio-settings-save-meta .folio-settings-save-hint{max-width:none;margin:2px 0 0;padding:0;border:0;font-size:11px;line-height:1.5}
-body.admin-theme-folio .folio-settings-save-meta .form-control{max-width:100%;min-height:36px;padding:5px 9px;font-size:12px}
+body.admin-theme-folio .folio-settings-save-meta .form-control{max-width:100%;min-height:36px;padding:5px 9px;font-size:12px;--folio-select-padding:28px;--folio-arrow-offset:8px}
 body.admin-theme-folio .folio-settings-savebar>.btn{flex-shrink:0;min-width:112px;white-space:normal}
 body.admin-theme-folio .folio-settings-has-save .folio-settings-docked-submit,body.admin-theme-folio .folio-settings-has-save .folio-settings-docked-actions{display:none!important}
 /* 分组已使用grid gap，标题不再叠加一层底部留白。 */
@@ -90,5 +90,5 @@ body.admin-theme-folio.modal-open .folio-settings-savebar,body.admin-theme-folio
  body.admin-theme-folio .folio-settings-violation #searchToolbar .btn{flex:1 1 auto;width:auto}
  body.admin-theme-folio .folio-settings-savebar{bottom:calc(76px + env(safe-area-inset-bottom));gap:10px;padding:10px 12px}
  body.admin-theme-folio .folio-settings-savebar>.btn{min-width:96px;max-width:44%;padding:8px 12px}
- body.admin-theme-folio .folio-settings-save-meta .form-control{font-size:16px}
+ body.admin-theme-folio .folio-settings-save-meta .form-control{min-height:44px;font-size:16px}
 }

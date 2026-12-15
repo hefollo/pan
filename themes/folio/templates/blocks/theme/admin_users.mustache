@@ -29,9 +29,15 @@
       </details>
     </div>
   </header>
+  <div class="folio-users-status" role="group" aria-label="{{cfg.status_nav}}" hidden>
+    <button type="button" data-folio-user-status="-1">{{cfg.all_users}}</button>
+    <button type="button" data-folio-user-status="1">{{cfg.normal}}</button>
+    <button type="button" data-folio-user-status="0">{{cfg.blocked}}</button>
+  </div>
   <div class="folio-users-results-heading" data-folio-users-results-heading>
+    <h2>{{cfg.results_title}}</h2>
     <p data-folio-users-result-count role="status" aria-live="polite">{{cfg.loading}}</p>
-    <button type="button" class="folio-users-detail-toggle" data-folio-user-fields aria-pressed="false">{{cfg.fields_label}}</button>
+    <button type="button" class="folio-users-detail-toggle" data-folio-user-fields aria-pressed="false" aria-controls="listTable"><i class="fa fa-columns" aria-hidden="true"></i>{{cfg.fields_label}}</button>
   </div>
   <div class="folio-users-load-error" data-folio-users-error role="alert" hidden>
     <span>{{cfg.error_text}}</span><button type="button" data-folio-users-retry>{{cfg.retry}}</button>

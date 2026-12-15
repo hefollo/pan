@@ -62,9 +62,7 @@
   function configureApi(ctx, form) {
     var accessNote = noteGroup(form, '访问权限', 'api-access-note');
     arrange(ctx, form, [['api', 'basic_api', ['api_open', accessNote, 'api_key_limit', 'api_key_expire_days', 'api_referer']]]);
-    if (accessNote) wideField(form, accessNote);
     wideField(form, '[name=api_referer]');
-    wideField(form, '[name=api_key_limit]');
   }
   function configureUser(ctx, form) {
     var styleGroup = groupSelector(form, '.login-btn-set', 'login-style');

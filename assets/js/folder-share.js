@@ -3,7 +3,8 @@
   'use strict';
   if (!window.fetch || !window.AbortController || !window.URLSearchParams || !Element.prototype.replaceWith) return;
   var pending;
-  function navigate(url, push) {
+  var statusTimer;
+  function navigate(url, push, origin) {
     if (pending) pending.abort();
     var controller = new AbortController();
     pending = controller;
@@ -19,6 +20,12 @@
         main.replaceWith(next);
         document.title = next.getAttribute('data-title') + ' · 文件夹分享';
         if (push) history.pushState({}, '', url);
+        // 翻页、目录和搜索从新内容开始阅读。历史回退和管理操作刷新沿用原位置。
+        var start = origin && next.querySelector('[data-share-start]');
+        if (start) {
+          start.focus({ preventScroll: true });
+          if (start.getBoundingClientRect().top < 0) start.scrollIntoView({ block: 'start' });
+        }
       }).catch(function (error) {
         if (error.name !== 'AbortError') location.assign(url);
       }).finally(function () {
@@ -36,6 +43,10 @@
       document.getElementById('share-main').prepend(status);
     }
     status.textContent = text;
+    if (status.dataset && status.dataset.shareToast != null) {
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () { status.textContent = ''; }, 4000);
+    }
   }
   function jsonRequest(url, data) {
     return fetch(url, { method: 'POST', credentials: 'same-origin', body: data })
@@ -158,12 +169,12 @@
     var link = event.target.closest('a[data-share-nav]');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    navigate(link.href, true);
+    navigate(link.href, true, link);
   });
   document.addEventListener('submit', function (event) {
     if (!event.target.matches('[data-share-search]')) return;
     event.preventDefault();
-    navigate(event.target.action + '?' + new URLSearchParams(new FormData(event.target)).toString(), true);
+    navigate(event.target.action + '?' + new URLSearchParams(new FormData(event.target)).toString(), true, event.target);
   });
   window.addEventListener('popstate', function () { navigate(location.href, false); });
 })();

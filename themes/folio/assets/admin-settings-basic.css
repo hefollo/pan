@@ -34,8 +34,17 @@ body.admin-theme-folio .folio-settings-basic .login-btn-pick input[type=color]{d
 body.admin-theme-folio .folio-settings-basic .api-config-form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
 /* Bootstrap 的 clearfix 伪元素不能作为网格单元参与密钥字段排版。 */
 body.admin-theme-folio .folio-settings-basic .api-config-form .row:before,body.admin-theme-folio .folio-settings-basic .api-config-form .row:after{display:none}
-body.admin-theme-folio .folio-settings-basic .api-config-form{max-width:none}
-body.admin-theme-folio .folio-settings-basic .api-config-form .folio-basic-section{grid-template-columns:minmax(0,1fr)}
+/* 接口状态及密钥值在左，权限说明在右。窄容器按表单原顺序逐项阅读。 */
+body.admin-theme-folio .folio-settings-basic .api-config-form{max-width:none;container-type:inline-size}
+body.admin-theme-folio .folio-settings-basic .api-config-form .folio-basic-section{grid-template-columns:minmax(0,1fr);gap:18px 24px}
+body.admin-theme-folio .folio-settings-basic .api-config-form .control-label{font-size:13px}
+body.admin-theme-folio .folio-settings-basic .api-config-form .input-group input{border-radius:7px 0 0 7px}
+body.admin-theme-folio .folio-settings-basic .api-config-form .input-group-addon{border-radius:0 7px 7px 0}
+@container (min-width:800px){
+ body.admin-theme-folio .folio-settings-basic .api-config-form .folio-basic-section{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ body.admin-theme-folio .folio-settings-basic .api-config-form #folio-basic-api-access-note{grid-column:2;grid-row:2/span 2;align-self:stretch;padding:16px 18px;border-radius:10px;background:var(--admin-soft)}
+ body.admin-theme-folio .folio-settings-basic .api-config-form .form-control-static{font-size:13px}
+}
 body.admin-theme-folio .folio-settings-basic .api-config-form .row>[class*=col-sm-]{float:none;width:auto;padding:0;min-width:0}
 body.admin-theme-folio .folio-settings-basic .api-endpoint-value{min-width:0}
 body.admin-theme-folio .folio-settings-basic .api-endpoint-value code{min-width:0;white-space:normal;overflow-wrap:anywhere}

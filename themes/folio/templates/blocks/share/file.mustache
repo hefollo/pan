@@ -1,0 +1,25 @@
+<section class="share-card share-file">
+  <nav class="share-breadcrumb" aria-label="文件导航" data-share-start tabindex="-1">
+    <a data-share-nav href="{{back}}">
+      <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+      {{cfg.back_text}}
+    </a>
+  </nav>
+  <div class="share-file-heading">
+    <div><h2>{{{name_html}}}</h2><p>{{meta}}</p></div>
+    {{{actions_html}}}
+  </div>
+  <div class="share-stage">
+    {{#image}}<img class="share-preview" src="{{src}}" alt="{{{name_html}}}">{{/image}}
+    {{#media}}<{{tag}} class="share-preview" controls preload="metadata" src="{{src}}"></{{tag}}>{{/media}}
+    {{#text_src}}<iframe class="share-text" sandbox title="文本预览" src="{{text_src}}"></iframe>{{/text_src}}
+    {{#pdf}}<iframe class="share-text" title="PDF 预览" src="{{src}}"></iframe>{{/pdf}}
+    {{#none}}
+    <div class="share-empty">
+      <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h4"/></svg>
+      <strong>{{cfg.none_text}}</strong>
+    </div>
+    {{/none}}
+  </div>
+  {{#media}}{{#cfg.media_note}}<p class="share-note">{{cfg.media_note}}</p>{{/cfg.media_note}}{{/media}}
+</section>

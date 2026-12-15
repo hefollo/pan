@@ -100,12 +100,18 @@
       chosen = entries.find(function (entry) { var r = entry.form.getBoundingClientRect(); return r.bottom > offset && r.top < window.innerHeight; }) || entries[entries.length - 1];
     }
     ctx.selectedSave = chosen;
+    var scopes = new Map();
     entries.forEach(function (entry) {
       var panel = entry.form.closest('.panel'), heading = panel && panel.querySelector('.panel-title');
       if (heading) entry.scope = heading.textContent.trim();
+      scopes.set(entry.scope, (scopes.get(entry.scope) || 0) + 1);
       var label = entry.source.textContent.trim() || entry.source.value;
       entry.caption = entry.scope + (entry.scope === label ? '' : ' · ' + label);
-      if (entry.option.textContent !== entry.caption) entry.option.textContent = entry.caption;
+    });
+    entries.forEach(function (entry) {
+      // 右侧按钮已经显示动作。范围重名时再补充动作，避免窄屏把实际保存对象挤掉。
+      var caption = scopes.get(entry.scope) > 1 ? entry.caption : entry.scope;
+      if (entry.option.textContent !== caption) entry.option.textContent = caption;
     });
     ctx.saveEntries.forEach(function (entry) { entry.option.hidden = entries.indexOf(entry) < 0; entry.option.disabled = entry.option.hidden; });
     ctx.saveSelect.hidden = entries.length < 2;

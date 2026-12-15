@@ -1,0 +1,103 @@
+<section class="share-card share-library">
+  <div class="share-controls">
+    <nav class="share-tabs" aria-label="浏览方式">
+      <a data-share-nav {{#mode_folder}}class="active" aria-current="page"{{/mode_folder}} href="{{folder_href}}">
+        <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0-8h18"/></svg>
+        {{cfg.tab_folder}}
+      </a>
+      <a data-share-nav {{#mode_all}}class="active" aria-current="page"{{/mode_all}} href="{{all_href}}">
+        <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>
+        {{cfg.tab_all}}
+      </a>
+    </nav>
+    <span class="share-note">共 <strong>{{total}}</strong> 个文件{{#folder_count}} · <strong>{{folder_count}}</strong> 个子文件夹{{/folder_count}}</span>
+  </div>
+  <form class="share-search" method="get" action="./share.php" data-share-search role="search">
+    <input type="hidden" name="token" value="{{token}}">
+    <input type="hidden" name="folder" value="{{root}}">
+    <input type="hidden" name="mode" value="all">
+    <div class="share-query">
+      <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input type="search" name="q" aria-label="搜索分享内全部文件" placeholder="搜索分享内全部文件" maxlength="100" value="{{q}}">
+    </div>
+    <select name="type" aria-label="文件类型">{{#types}}<option value="{{key}}"{{#selected}} selected{{/selected}}>{{label}}{{^key}}类型{{/key}}</option>{{/types}}</select>
+    <select name="sort" aria-label="排序">{{#sorts}}<option value="{{key}}"{{#selected}} selected{{/selected}}>{{label}}</option>{{/sorts}}</select>
+    <button class="share-button primary" type="submit" aria-label="搜索全部文件">搜索</button>
+  </form>
+  <div class="share-location">
+    <nav class="share-breadcrumb" aria-label="分享内路径" data-share-start tabindex="-1">
+      {{#recursive}}<svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>分享内全部文件{{/recursive}}
+      {{^recursive}}
+        {{#crumbs}}
+          {{^sep}}
+          <a data-share-nav href="{{href}}" title="{{name}}">
+            <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3Z"/></svg>
+            分享根目录
+          </a>
+          {{/sep}}
+          {{#sep}}
+          <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          <a data-share-nav href="{{href}}">{{name}}</a>
+          {{/sep}}
+        {{/crumbs}}
+      {{/recursive}}
+    </nav>
+    {{#filtered}}<a data-share-nav class="share-clear" href="{{clear_href}}">清除筛选</a>{{/filtered}}
+  </div>
+  {{^empty}}
+  <div class="share-table-wrap">
+    <table class="share-table" aria-label="分享内容">
+      <thead><tr><th scope="col">名称</th><th scope="col">大小</th><th scope="col">上传时间</th><th scope="col">操作</th></tr></thead>
+      <tbody>
+        {{#folders}}
+        <tr class="share-folder-row">
+          <td>
+            <a data-share-nav class="share-entry" href="{{href}}">
+              <svg class="share-folder-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8a3 3 0 0 1 3-3h7l4 4h11a3 3 0 0 1 3 3v11H2Z" fill="#db8824"/><path d="M1 14a2 2 0 0 1 2-2h26a2 2 0 0 1 2 2l-2 11a3 3 0 0 1-3 2H6a3 3 0 0 1-3-2Z" fill="#f8bb4f"/></svg>
+              <span>{{name}}</span>
+            </a>
+          </td>
+          <td>文件夹</td><td>—</td>
+          <td><a data-share-nav class="share-open" href="{{href}}">打开<svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></td>
+        </tr>
+        {{/folders}}
+        {{#files}}
+        <tr>
+          <td>
+            <a data-share-nav class="share-entry" href="{{href}}">
+              <svg class="share-file-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6a3 3 0 0 1 3-3h11l8 8v15a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z" fill="#eaf0ff" stroke="#95afe7" stroke-width="1.5"/><path d="M19 3v6a2 2 0 0 0 2 2h6M11 17h10m-10 5h7" stroke="#5073cb" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>{{{name_html}}}{{#locked}} <small class="share-lock">有密码</small>{{/locked}}</span>
+            </a>
+            {{#recursive}}<span class="share-path">{{path}}</span>{{/recursive}}
+          </td>
+          <td>{{size}}</td><td>{{addtime}}</td><td>{{{actions_html}}}</td>
+        </tr>
+        {{/files}}
+      </tbody>
+    </table>
+  </div>
+  {{/empty}}
+  {{#empty}}
+  <div class="share-empty" role="status">
+    <svg class="share-empty-art" viewBox="0 0 160 108" fill="none" aria-hidden="true">
+      <ellipse cx="80" cy="95" rx="59" ry="5" fill="#eaf0fc"/>
+      <path d="M24 40a7 7 0 0 1 7-7h23l8 8h59a6 6 0 0 1 6 6v40H24Z" fill="#bbcdfa"/>
+      <g stroke-linecap="round" stroke-width="2">
+        <rect x="45" y="15" width="61" height="67" rx="5" fill="#fff" stroke="#adc3f5" transform="rotate(-9 76 48)"/>
+        <path d="m57 33 28-5m-26 15 37-6m-35 16 25-4" stroke="#cfddfa" stroke-width="3"/>
+        <path d="M20 56a5 5 0 0 1 5-6h101a5 5 0 0 1 5 6l-6 31a7 7 0 0 1-7 6H33a7 7 0 0 1-7-6Z" fill="#e4edff" stroke="#abc1f2"/>
+        <path d="M64 64h23" stroke="#9db8f3" stroke-width="4"/>
+        {{#filtered}}<circle cx="115" cy="73" r="16" fill="#fff" stroke="#5478d7" stroke-width="4"/><path d="m127 85 12 12" stroke="#5478d7" stroke-width="6"/>{{/filtered}}
+        {{^filtered}}<path d="M124 11v16m-8-8h16M14 17v10M9 22h10m119 21v6m-3-3h6" stroke="#82a3f5"/>{{/filtered}}
+      </g>
+    </svg>
+    <strong>{{#filtered}}{{cfg.empty_filtered}}{{/filtered}}{{^filtered}}{{cfg.empty_folder}}{{/filtered}}</strong>
+    {{#filtered}}<p>换个关键词或文件类型再试试。</p>{{/filtered}}
+  </div>
+  {{/empty}}
+  <nav class="share-pagination" aria-label="分页"{{^prev_href}}{{^next_href}} hidden{{/next_href}}{{/prev_href}}>
+    {{#prev_href}}<a data-share-nav class="share-button" href="{{prev_href}}">上一页</a>{{/prev_href}}
+    <span>第 {{page}} / {{pages}} 页</span>
+    {{#next_href}}<a data-share-nav class="share-button" href="{{next_href}}">下一页</a>{{/next_href}}
+  </nav>
+</section>

@@ -147,6 +147,19 @@
       meta.appendChild(owner);
       info.appendChild(meta);
     }
+    // 精简视图和完整字段各有一份缩略图。加载失败时保留原按钮，仍可尝试查看原图。
+    tr.querySelectorAll('.admin-file-thumb img').forEach(function (image) {
+      function fallback() {
+        var button = image.parentElement;
+        if (!button) return;
+        var icon = textNode('i', 'fa fa-file-image-o', '');
+        icon.setAttribute('aria-hidden', 'true');
+        button.setAttribute('aria-label', button.title + ' ' + image.alt);
+        image.replaceWith(icon);
+      }
+      if (image.complete && !image.naturalWidth) fallback();
+      else image.addEventListener('error', fallback, {once:true});
+    });
     var timeIndex = fields.indexOf('addtime');
     if (timeIndex >= 0) {
       var time = textNode('div', 'folio-file-time', '');

@@ -1,0 +1,191 @@
+/* 内容检测页的四个区域也会由 AJAX 单独替换。选择器从原容器定位，兼容已发布的面板布局。 */
+body.admin-theme-folio .panel:has(#greenlogStats,#greenlogPager){
+  --log-muted:#556580;
+  --log-soft:#f5f7fc;
+  --log-ok:#236648;
+  --log-bad:#a73539;
+  --log-warn:#885511;
+  --log-target:36px;
+  margin-bottom:16px;
+  color:var(--admin-text);
+  font-variant-numeric:tabular-nums;
+}
+body.admin-theme-folio .panel:has(#greenlogStats,#greenlogPager)>.panel-heading{padding:16px 20px 0;border:0}
+body.admin-theme-folio .panel:has(#greenlogStats,#greenlogPager)>.panel-body{padding:14px 20px 18px}
+body.admin-theme-folio .panel:has(#greenlogPager) .panel-title{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+body.admin-theme-folio .panel:has(#greenlogPager) .panel-title>.btn{
+  margin:0;padding:6px 12px;border:1px solid var(--admin-line);color:var(--log-muted);background:#fff;font-weight:500;
+}
+body.admin-theme-folio .panel:has(#greenlogPager) .panel-title>.btn:hover{color:var(--log-bad);border-color:#eac4c6;background:#fff7f7}
+
+/* 同一组指标共用底色与分隔线，着色只标记需要留意的数字。 */
+#greenlogStats .greenlog-stats{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 0;margin:0 0 14px;
+  padding:16px 0;border-radius:10px;background:var(--log-soft);
+}
+#greenlogStats .greenlog-stats::before,#greenlogStats .greenlog-stats::after{display:none}
+#greenlogStats .greenlog-stats>div{float:none;width:auto;min-width:0;padding:0}
+#greenlogStats .greenlog-stat{display:flex;flex-direction:column-reverse;gap:6px;padding:0 6px;border:0;border-radius:0;background:none;overflow-wrap:anywhere}
+#greenlogStats .greenlog-stats>div+div{border-left:1px solid #dfe5f0}
+#greenlogStats .greenlog-stat span{margin:0;color:var(--log-muted);font-size:12px;line-height:1.5}
+#greenlogStats .greenlog-stat strong{font-size:22px;font-weight:650}
+#greenlogStats .greenlog-stat.is-bad strong{color:var(--log-bad)}
+#greenlogStats .greenlog-stat.is-warn strong{color:var(--log-warn)}
+#greenlogStats .greenlog-line{margin:5px 0 0;color:var(--log-muted);line-height:1.75;overflow-wrap:anywhere}
+body.admin-theme-folio .folio-log-help{margin-top:6px}
+body.admin-theme-folio .folio-log-help summary{display:list-item;width:fit-content;padding:5px 0;color:var(--admin-primary);font-size:13px;cursor:pointer}
+body.admin-theme-folio .folio-log-help .alert-info{margin:5px 0 0!important;padding:14px 16px;border:0;border-radius:8px;background:var(--log-soft);color:var(--log-muted);font-size:13px;line-height:1.85}
+
+/* 结果、类型和搜索各自成组，不让单个选项或搜索按钮落到下一行。 */
+#greenlogFilter .greenlog-filter{gap:12px;margin:0}
+#greenlogFilter .greenlog-sep{display:none}
+#greenlogFilter .folio-log-group{display:flex;align-items:center;gap:3px;padding:3px;border-radius:9px;background:#f0f3f9}
+#greenlogFilter .btn,#greenlogPager .btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:var(--log-target);
+  margin:0;padding:6px 12px;border:1px solid transparent;border-radius:7px;
+  background:none;color:var(--log-muted);font-size:13px;font-weight:500;line-height:1.5;
+}
+#greenlogFilter .btn:hover{color:var(--admin-primary);background:#ffffffa6}
+#greenlogFilter .folio-log-group [aria-pressed=true]{
+  color:var(--admin-primary-dark)!important;background:#fff;border-color:#dfe6f4;box-shadow:0 1px 2px #18243e0a!important;font-weight:600;
+}
+#greenlogFilter .folio-log-search{display:flex;align-items:center;flex:1 1 248px;gap:8px;min-width:0}
+#greenlogFilter .greenlog-search{flex:1;min-width:0;max-width:none;width:100%;height:42px;margin:0;border-color:#c2ccdf;font-size:14px}
+#greenlogFilter .greenlog-search::placeholder{color:var(--admin-muted)}
+#greenlogFilter .btn[type=submit]{flex:none;min-height:42px;padding-inline:18px;background:var(--admin-primary);color:#fff}
+#greenlogFilter .btn[type=submit]:hover{background:var(--admin-primary-dark)}
+
+/* 固定短字段列，明细和来源允许按字符断行，不让长模型输出或 IPv6 撑宽整个表格。 */
+body.admin-theme-folio .table-responsive:has(.greenlog-table){container-type:inline-size;margin-bottom:0;border:0}
+body.admin-theme-folio .greenlog-table{width:100%;margin:0;table-layout:fixed}
+body.admin-theme-folio .greenlog-table>thead>tr>th,
+body.admin-theme-folio .greenlog-table>tbody>tr>td{
+  padding:12px 8px;border-color:var(--admin-line);color:var(--admin-text);vertical-align:middle;white-space:normal;overflow-wrap:anywhere;
+}
+body.admin-theme-folio .greenlog-table>thead>tr>th{background:var(--log-soft)!important;color:var(--log-muted);font-size:13px;font-weight:600;white-space:nowrap}
+body.admin-theme-folio .greenlog-table>tbody>tr{background:var(--admin-surface)}
+body.admin-theme-folio .greenlog-table>tbody>tr:hover{background:#f9faff}
+body.admin-theme-folio .greenlog-table tr>:first-child{padding-left:18px}
+body.admin-theme-folio .greenlog-table tr>:last-child{padding-right:18px}
+.greenlog-table th:nth-child(1){width:106px}
+.greenlog-table th:nth-child(2){width:16%}
+.greenlog-table th:nth-child(3){width:64px}
+.greenlog-table th:nth-child(4){width:60px}
+.greenlog-table th:nth-child(5){width:76px}
+.greenlog-table th:nth-child(6){width:138px}
+.greenlog-table th:nth-child(7){width:78px}
+.greenlog-table th:nth-child(9){width:102px}
+.greenlog-table th:nth-child(10){width:14%}
+body.admin-theme-folio .greenlog-table td[colspan]{padding:48px 16px;color:var(--log-muted);text-align:center}
+body.admin-theme-folio .greenlog-table small{color:var(--log-muted);font-size:12px;line-height:1.6}
+body.admin-theme-folio .greenlog-table .greenlog-name{display:block;max-width:none;white-space:normal;font-size:14px;font-weight:550;line-height:1.5}
+body.admin-theme-folio .greenlog-table td:nth-child(8)>small{display:block}
+body.admin-theme-folio .greenlog-table .greenlog-score{min-width:0;max-width:96px}
+body.admin-theme-folio .greenlog-score i{height:4px;margin-top:5px;border-radius:4px;opacity:.8}
+body.admin-theme-folio .greenlog-table .greenlog-jump{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:var(--log-target);font-size:13px;border-radius:6px}
+body.admin-theme-folio .greenlog-jump:hover{background:#edf1ff}
+body.admin-theme-folio .folio-log-value summary{display:flex;align-items:center;gap:6px;cursor:pointer}
+body.admin-theme-folio .folio-log-value summary>*{min-width:0}
+body.admin-theme-folio .folio-log-value summary::-webkit-details-marker{display:none}
+body.admin-theme-folio .folio-log-value summary::after,
+body.admin-theme-folio .greenlog-table .admin-block-cur::after{
+  content:"";display:inline-block;flex:none;width:7px;height:7px;margin:-3px 3px 0 auto;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+body.admin-theme-folio .folio-log-value[open] summary::after{transform:rotate(225deg);margin-top:3px}
+body.admin-theme-folio .folio-log-value summary:hover{color:var(--admin-primary)}
+body.admin-theme-folio .greenlog-table .folio-log-value:not([open]) summary>*{
+  display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+}
+body.admin-theme-folio .greenlog-table .admin-tag,
+body.admin-theme-folio .greenlog-table .admin-block-cur{
+  min-width:0;padding:4px 6px;border:0;border-radius:6px;background:#f0f3f8;color:var(--log-muted);
+  font-size:12px;font-weight:550;line-height:18px;white-space:nowrap;
+}
+body.admin-theme-folio .greenlog-table .t-ok{background:#eaf6ef;color:var(--log-ok)}
+body.admin-theme-folio .greenlog-table .t-bad{background:#ffeded;color:var(--log-bad)}
+body.admin-theme-folio .greenlog-table .t-warn{background:#fff3d9;color:var(--log-warn)}
+body.admin-theme-folio .greenlog-table .admin-block-pick{min-width:0}
+body.admin-theme-folio .greenlog-table .admin-block-pick:not(.is-open) .admin-block-cur{
+  display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:5px 10px;
+  background:#fff;border:1px solid #d6deed;color:var(--admin-text);font-size:13px;
+}
+body.admin-theme-folio .greenlog-table .admin-block-pick .admin-block-cur.v1{color:var(--log-bad)}
+body.admin-theme-folio .greenlog-table .admin-block-pick .admin-block-cur.v2{color:var(--log-warn)}
+body.admin-theme-folio .greenlog-table .admin-block-pick .admin-block-cur:hover{border-color:var(--admin-primary);color:var(--admin-primary);filter:none}
+body.admin-theme-folio .greenlog-table .admin-block-opts>a{display:grid;place-items:center;min-height:32px;outline-offset:-3px}
+
+/* 页脚参与正常文档流，只有一页、首末页和双按钮状态都按内容确定高度。 */
+#greenlogPager{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;
+  min-height:54px;padding:12px 18px;background:var(--admin-surface);color:var(--log-muted);font-size:13px;line-height:1.6;
+}
+#greenlogPager .pull-right{display:flex;float:none!important;align-items:center;gap:8px;margin-left:auto}
+#greenlogPager .btn{border-color:#cdd7e8;color:var(--admin-text);background:#fff}
+#greenlogPager .btn:hover{color:var(--admin-primary);border-color:var(--admin-primary);background:#f4f7ff}
+
+/* 根据表格实际可用宽度切换，兼顾侧栏收放和后台布局编辑器。 */
+@container (max-width:1030px){
+  body.admin-theme-folio .greenlog-table{display:block;background:var(--log-soft)}
+  body.admin-theme-folio .greenlog-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #greenlogTbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr));gap:12px;padding:12px}
+  #greenlogTbody>tr{
+    display:grid;grid-template-columns:1fr 1fr minmax(128px,1.8fr);
+    grid-template-areas:"time time result" "name name name" "shot preview state" "score score engine" "detail detail detail" "source source source";
+    align-content:start;align-items:center;gap:9px 6px;min-width:0;padding:14px;border:1px solid var(--admin-line);border-radius:10px;
+  }
+  #greenlogTbody>tr>td{min-width:0;padding:0;border:0!important;text-align:left}
+  #greenlogTbody>tr>td[colspan]{grid-area:1/1/2/-1;padding:24px 0;text-align:center}
+  #greenlogTbody td:nth-child(1){grid-area:time}
+  #greenlogTbody td:nth-child(2){grid-area:name}
+  #greenlogTbody td:nth-child(3){grid-area:shot}
+  #greenlogTbody td:nth-child(4){grid-area:preview}
+  #greenlogTbody td:nth-child(5){grid-area:result;justify-self:end}
+  #greenlogTbody td:nth-child(6){grid-area:state;justify-self:end}
+  #greenlogTbody td:nth-child(7){grid-area:score}
+  #greenlogTbody td:nth-child(8){grid-area:detail}
+  #greenlogTbody td:nth-child(9){grid-area:engine;text-align:right}
+  #greenlogTbody td:nth-child(10){grid-area:source;padding-top:8px;border-top:1px solid var(--admin-line)!important}
+  #greenlogTbody td:is(:nth-child(3),:nth-child(4),:nth-child(6),:nth-child(7)):before{content:attr(data-label);display:block;margin-bottom:3px;color:var(--log-muted);font-size:12px;white-space:nowrap}
+  #greenlogTbody td:nth-child(6){text-align:right}
+  #greenlogTbody td:is(:nth-child(3),:nth-child(4),:nth-child(6)){align-self:start}
+  #greenlogTbody td:nth-child(10) br{display:none}
+  #greenlogTbody td:nth-child(10) a{margin-left:10px;white-space:nowrap}
+  #greenlogTbody .greenlog-jump{background:#edf1ff}
+  #greenlogTbody .greenlog-gone{display:inline-flex;align-items:center;min-height:var(--log-target)}
+  #greenlogTbody .folio-log-value summary{min-height:32px}
+}
+@media(max-width:1199px){
+  #greenlogStats .greenlog-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #greenlogStats .greenlog-stats>div:nth-child(4){border:0}
+}
+@media(max-width:767px){
+  body.admin-theme-folio .panel:has(#greenlogStats,#greenlogPager){--log-target:44px}
+  body.admin-theme-folio .panel:has(#greenlogStats,#greenlogPager)>.panel-heading{padding:14px 14px 0}
+  body.admin-theme-folio .panel:has(#greenlogStats,#greenlogPager)>.panel-body{padding:12px 14px 16px}
+  body.admin-theme-folio .folio-log-help summary{padding:12px 0}
+  #greenlogFilter .greenlog-filter{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  #greenlogFilter .folio-log-group{flex-wrap:wrap}
+  #greenlogFilter .folio-log-group .btn{flex:1 0 auto;padding:6px 5px;font-size:12px}
+  #greenlogFilter .greenlog-search{min-height:44px;font-size:16px}
+  #greenlogFilter .btn[type=submit]{min-height:44px}
+  #greenlogPager{padding:12px 14px}
+  #greenlogTbody>tr{padding:12px}
+  #greenlogTbody .admin-block-pick:not(.is-open) .admin-block-cur,#greenlogTbody .admin-block-opts>a{min-height:44px}
+  #greenlogTbody .admin-block-opts>a{width:42px}
+}
+@media(max-width:460px){
+  #greenlogStats .greenlog-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #greenlogStats .greenlog-stats>div:nth-child(odd){border:0}
+  #greenlogStats .greenlog-stats>div:nth-child(even){border-left:1px solid #dfe5f0}
+}
+@media(max-width:374px){
+  #greenlogFilter .folio-log-group{gap:1px;padding-inline:1px}
+  #greenlogFilter .folio-log-group .btn{padding-inline:2px}
+  #greenlogTbody{padding:8px}
+  #greenlogTbody>tr{grid-template-columns:1fr 1fr 128px}
+  #greenlogPager .pull-right:has(.btn+.btn){width:100%}
+  #greenlogPager .btn{flex:1}
+}

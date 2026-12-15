@@ -1,0 +1,24 @@
+{{#error_view}}
+<section class="share-card share-message">
+  <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5m0 3.5v.1"/></svg>
+  <h1 data-share-start tabindex="-1">{{cfg.error_title}}</h1>
+  <p>{{error}}</p>
+  <a class="share-button primary" href="./">{{cfg.home_text}}</a>
+</section>
+{{/error_view}}
+{{#unlock_view}}
+<section class="share-card share-message">
+  <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V8a5 5 0 0 1 10 0v2m-5 4v3"/></svg>
+  <span class="share-eyebrow">{{cfg.lock_eyebrow}}</span>
+  <h1>{{h1}}</h1>
+  <p>{{p}}</p>
+  <form method="post" action="{{action}}">
+    <input type="hidden" name="csrf_token" value="{{csrf}}">
+    <label for="share-password">{{cfg.pwd_label}}</label>
+    <input id="share-password" data-share-start type="password" name="password" required maxlength="255" autocomplete="current-password" autofocus{{#error}} aria-invalid="true" aria-describedby="share-password-error"{{/error}}>
+    {{#error}}<p class="share-error" id="share-password-error" role="alert">{{error}}</p>{{/error}}
+    <button class="share-button primary" type="submit">{{cfg.unlock_btn}}</button>
+  </form>
+  {{#is_file}}<a data-share-nav href="{{back}}">{{cfg.back_text}}</a>{{/is_file}}
+</section>
+{{/unlock_view}}

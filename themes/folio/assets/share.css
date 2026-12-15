@@ -1,0 +1,195 @@
+/* 分享页是独立文档，局部切换会连同 #share-main 一起替换。 */
+body.theme-folio.folio-share{
+  --share-blue:var(--primary);
+  --share-muted:#596882;
+  --share-border:#dce3ef;
+  --share-width:1120px;
+  --share-gutter:clamp(12px,3vw,32px);
+  --share-inset:24px;
+  margin:0;
+  padding:0;
+  background:linear-gradient(180deg,#edf2ff 0,transparent 330px),var(--theme-canvas,#f5f7fb);
+}
+.folio-share .share-icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.folio-share .share-header{height:66px;padding:0 max(var(--share-gutter),calc((100% - var(--share-width))/2))}
+.folio-share .share-header>a,.folio-share .share-header>span{display:inline-flex;align-items:center;gap:9px;min-height:44px}
+.folio-share .share-header>a{color:var(--text);font-size:18px}
+.folio-share .share-header>a svg{width:34px;height:34px;padding:5px;border-radius:9px;color:#fff;background:var(--primary)}
+.folio-share .share-header>span{font-size:13px;gap:6px}
+.folio-share #share-main{width:calc(100% - 2 * var(--share-gutter));max-width:var(--share-width);min-height:0;margin:0 auto;padding:0}
+.folio-share .share-heading{display:flex;align-items:center;gap:22px;padding:32px 0 26px;margin:0;overflow-wrap:anywhere}
+.folio-share .share-cover{flex:none;width:86px;filter:drop-shadow(0 6px 6px #2249b31a)}
+.folio-share .share-heading>div{min-width:0}
+.folio-share .share-eyebrow{display:block;letter-spacing:.06em;color:var(--primary-dark)}
+.folio-share .share-heading h1{margin:2px 0 4px;line-height:1.35;font-size:clamp(23px,2.2vw,30px)}
+.folio-share .share-heading p,.folio-share .share-file-heading p{margin:0;font-size:13px}
+.folio-share .share-card{border-color:var(--share-border);border-radius:16px;padding:0 var(--share-inset);box-shadow:0 8px 30px #23345607}
+.folio-share .share-footer{font-size:13px;padding:28px var(--share-gutter) calc(28px + env(safe-area-inset-bottom))}
+.folio-share [data-share-start]{scroll-margin-top:20px}
+
+/* 目录范围、搜索条件与当前位置分行，让路径和文件名都能自然换行。 */
+.folio-share .share-controls{border-bottom:1px solid var(--line);gap:8px 16px}
+.folio-share .share-tabs{gap:26px;padding:0;border-radius:0;background:none;min-width:0}
+.folio-share .share-tabs a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px;padding:10px 0;overflow-wrap:anywhere;color:var(--share-muted);font-weight:550}
+.folio-share .share-tabs a.active{color:var(--primary);box-shadow:none}
+.folio-share .share-tabs a.active:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:3px 3px 0 0;background:currentColor}
+.folio-share .share-note{font-size:13px;font-variant-numeric:tabular-nums}
+.folio-share .share-note strong{color:var(--text);font-weight:600}
+.folio-share .share-search{display:grid;grid-template-columns:minmax(0,1fr) 128px 128px 88px;gap:10px;margin:20px 0 0}
+.folio-share .share-query{position:relative;min-width:0}
+.folio-share .share-query svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--share-muted);pointer-events:none}
+.folio-share .share-search input,.folio-share .share-search select,.folio-share .share-message input{width:100%;min-width:0;min-height:44px;padding:8px 13px;border-color:#c7d1e2;color:var(--text);background-color:#fff}
+.folio-share .share-query input{padding-left:42px}
+.folio-share .share-query input::placeholder{color:var(--share-muted);opacity:1}
+.folio-share .share-search select{cursor:pointer}
+.folio-share .share-search input:hover,.folio-share .share-message input:hover{border-color:#8899b7}
+.folio-share .share-search input:focus,.folio-share .share-message input:focus{border-color:var(--primary)}
+.folio-share .share-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;font-weight:550;color:var(--text);border-color:#cbd5e5}
+.folio-share .share-button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.folio-share .share-button.primary:hover{background:var(--primary-dark);border-color:var(--primary-dark);color:#fff}
+.folio-share .share-location{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:8px 0}
+.folio-share .share-breadcrumb{align-items:center;gap:0 6px;min-width:0;min-height:44px;margin:0;color:var(--text);font-size:13px}
+.folio-share .share-breadcrumb .share-icon{width:15px;height:15px;color:var(--share-muted)}
+.folio-share .share-breadcrumb a,.folio-share .share-clear,.folio-share .share-open{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:0}
+.folio-share .share-location .share-breadcrumb a:last-child{color:var(--text);font-weight:600}
+.folio-share .share-location a:hover,.folio-share .share-file .share-breadcrumb a:hover{text-decoration:underline;text-underline-offset:4px}
+.folio-share .share-clear{font-size:13px}
+
+/* 所有者有 8 个操作，访客只有 3 个。宽度由当前响应的身份决定，不能沿用上个文档的状态。 */
+.folio-share #share-main{--share-actions-width:200px;--share-action-cols:3}
+.folio-share #share-main[data-manage-csrf]:not([data-manage-csrf=""]){--share-actions-width:440px;--share-action-cols:4}
+.folio-share .share-table-wrap{overflow:visible}
+.folio-share .share-table{table-layout:fixed}
+.folio-share .share-table th{padding:10px 12px;font-size:13px;background:var(--surface-soft);color:var(--share-muted)}
+.folio-share .share-table th:first-child{width:auto;border-radius:8px 0 0 8px}
+.folio-share .share-table th:nth-child(2){width:108px}
+.folio-share .share-table th:nth-child(3){width:174px}
+.folio-share .share-table th:last-child{width:var(--share-actions-width);border-radius:0 8px 8px 0;text-align:right;padding-right:20px}
+.folio-share .share-table td{padding:10px 12px;border-color:var(--line);vertical-align:middle}
+.folio-share .share-table td:not(:first-child){color:var(--share-muted);font-size:13px;font-variant-numeric:tabular-nums}
+.folio-share .share-table td:last-child{text-align:right}
+.folio-share .share-table tbody tr:last-child td{border-bottom:0}
+.folio-share .share-table tbody tr:hover,.folio-share .share-table tbody tr:focus-within{background:#f8faff}
+.folio-share .share-entry{color:var(--text);font-weight:550;min-height:44px;gap:12px}
+.folio-share .share-entry:hover{color:var(--primary)}
+.folio-share .share-entry svg{flex:none;width:30px;height:30px}
+.folio-share .share-entry>span{min-width:0}
+.folio-share .share-lock{display:inline-block;vertical-align:middle;padding:1px 6px;color:#89550d;background:#fff3d8;font-size:12px}
+.folio-share .share-path{padding-left:42px}
+.folio-share .share-open{padding:0 6px;gap:4px}
+.folio-share .share-open svg{width:15px;height:15px}
+.folio-share .share-actions{justify-content:flex-end;min-width:0;gap:4px}
+.folio-share .share-act{width:44px;height:44px;gap:6px;padding:0;background:transparent;color:#53627d;font:inherit}
+.folio-share .share-act svg{width:18px;height:18px}
+.folio-share .share-act:first-child{width:auto;min-width:44px;padding:0 10px;color:var(--primary);background:var(--tint);font-size:13px;font-weight:550}
+.folio-share .share-act:first-child:after{content:attr(aria-label)}
+.folio-share .share-act:hover{color:var(--primary-dark);background:#e5ecff}
+.folio-share .share-act.danger:hover{background:#ffeaec;color:#b72b3b}
+.folio-share .share-pagination{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.folio-share .share-pagination span{grid-column:2}
+.folio-share .share-pagination a:first-child{justify-self:end}
+.folio-share .share-pagination a:last-child{justify-self:start}
+.folio-share .share-empty{display:grid;justify-items:center;align-content:center;min-height:265px;gap:8px;padding:38px 12px 52px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.folio-share .share-empty-art{width:134px;max-width:100%}
+.folio-share .share-empty strong{font-size:16px;font-weight:600;color:var(--text)}
+.folio-share .share-empty p{margin:0}
+
+/* 单文件、密码和失效状态都复用同一导航和控件。 */
+.folio-share .share-file{padding-top:6px;padding-bottom:var(--share-inset)}
+.folio-share .share-file .share-breadcrumb{margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.folio-share .share-file-heading{gap:12px;margin:0 0 18px}
+.folio-share .share-file-heading>div:first-child{min-width:0;overflow-wrap:anywhere}
+.folio-share .share-file-heading h2{margin:0 0 4px;font-size:19px;line-height:1.45}
+.folio-share .share-file-heading .share-actions{flex:none;max-width:100%}
+.folio-share .share-stage{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;border-radius:10px;background:var(--surface-soft)}
+.folio-share .share-stage .share-empty{border:0}
+.folio-share audio.share-preview{width:min(90%,620px);margin:40px auto}
+.folio-share video.share-preview{width:100%;background:#152038;border-radius:10px}
+.folio-share .share-text{background:#fff}
+.folio-share .share-file .share-note{margin:12px 0 0;overflow-wrap:anywhere}
+.folio-share .share-message{margin:clamp(32px,12vh,120px) auto;padding:clamp(22px,5vw,40px);overflow-wrap:anywhere}
+.folio-share .share-message>.share-icon,.folio-share .share-empty>.share-icon{display:block;width:60px;height:60px;padding:14px;margin:0 auto 14px;border-radius:18px;background:var(--tint);color:var(--primary)}
+.folio-share .share-message h1{margin:6px 0;font-size:23px}
+.folio-share .share-message p{margin:8px 0;color:var(--share-muted)}
+.folio-share .share-message form{min-width:0;grid-template-columns:minmax(0,1fr);gap:8px;margin:24px 0 0}
+.folio-share .share-message .share-button{white-space:normal;overflow-wrap:anywhere}
+.folio-share .share-message>a{display:inline-flex;align-items:center;min-height:44px;margin-top:16px}
+.folio-share .share-message input[aria-invalid]{border-color:#ba3d49}
+.folio-share .share-message .share-error{margin:0;color:#ae2837;font-size:13px}
+.folio-share .share-status{
+  position:fixed;z-index:10;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  margin:0;max-width:min(440px,90vw);width:max-content;overflow-wrap:anywhere;padding:10px 18px;border-radius:10px;
+  background:#202b45;color:white;box-shadow:0 5px 20px #18243e26;pointer-events:none;
+}
+.folio-share .share-status:empty{padding:0;box-shadow:none}
+
+@media(max-width:1023px){
+  .folio-share #share-main[data-manage-csrf]:not([data-manage-csrf=""]){--share-actions-width:216px}
+  .folio-share .share-table th:nth-child(2){width:90px}
+  .folio-share .share-table th:nth-child(3){width:162px}
+  .folio-share .share-table td,.folio-share .share-table th{padding-left:8px;padding-right:8px}
+}
+@media(min-width:541px) and (max-width:1023px){
+  .folio-share .share-table .share-actions{display:grid;grid-template-columns:repeat(var(--share-action-cols),44px)}
+  .folio-share .share-table .share-act:first-child:after{content:none}
+}
+@media(max-width:767px){
+  body.theme-folio.folio-share{--share-inset:16px}
+  .folio-share .share-header{height:58px}
+  .folio-share .share-header>a{font-size:16px}
+  .folio-share .share-header>a svg{width:30px;height:30px}
+  .folio-share .share-heading{align-items:flex-start;gap:12px;padding:24px 4px 20px}
+  .folio-share .share-cover{width:54px;margin-top:9px}
+  .folio-share .share-heading h1{font-size:clamp(20px,5.35vw,23px);text-wrap:balance}
+  .folio-share .share-search{grid-template-columns:1fr 1fr minmax(64px,.65fr);margin-top:16px;gap:8px}
+  .folio-share .share-query{grid-column:1/-1}
+  .folio-share .share-search input,.folio-share .share-search select,.folio-share .share-message input{font-size:16px}
+  .folio-share .share-search select{padding-left:10px}
+  .folio-share .share-search .share-button{padding:8px}
+  .folio-share .share-table,.folio-share .share-table tbody{display:block}
+  .folio-share .share-table{border-top:1px solid var(--line)}
+  .folio-share .share-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .folio-share .share-table tbody tr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;padding:12px 0}
+  .folio-share .share-table tr+tr{border-top:1px solid var(--line)}
+  .folio-share .share-table td,.folio-share .share-table td:nth-child(3){display:block;border:0;min-width:0;padding:0}
+  .folio-share .share-table td:first-child{grid-column:1/3}
+  .folio-share .share-table td:not(:first-child){font-size:12px}
+  .folio-share .share-table td:last-child{grid-row:1/3;grid-column:3}
+  .folio-share .share-table td:nth-child(2){padding-left:42px}
+  .folio-share .share-table tbody tr.share-folder-row{grid-template-columns:minmax(0,1fr) auto}
+  .folio-share .share-folder-row td:nth-child(2),.folio-share .share-folder-row td:nth-child(3){display:none}
+  .folio-share .share-table .share-folder-row td:first-child,.folio-share .share-table .share-folder-row td:last-child{grid-column:auto;grid-row:auto}
+  .folio-share .share-file-heading{align-items:flex-start;flex-direction:column}
+  .folio-share .share-file-heading .share-actions{justify-content:flex-start}
+  .folio-share .share-empty{min-height:230px;padding:30px 0 42px}
+  .folio-share .share-empty-art{width:114px}
+  .folio-share .share-pagination{gap:6px}
+  .folio-share .share-pagination .share-button{padding:6px 10px}
+}
+@media(max-width:540px){
+  .folio-share .share-controls{display:block;border-bottom:0;margin:0}
+  .folio-share .share-tabs{gap:16px;border-bottom:1px solid var(--line)}
+  .folio-share .share-tabs a{flex:1;gap:6px;min-height:54px}
+  .folio-share .share-controls .share-note{display:block;margin-top:12px}
+  .folio-share .share-search{margin-top:10px}
+  .folio-share .share-search select{padding-left:8px}
+  .folio-share .share-location{margin:4px 0}
+  .folio-share .share-table tbody tr{grid-template-columns:auto minmax(0,1fr);padding:10px 0;gap:4px 12px}
+  .folio-share .share-table td:last-child{grid-column:1/-1;grid-row:auto}
+  .folio-share .share-actions{display:grid;grid-template-columns:repeat(var(--share-action-cols),minmax(0,1fr));gap:6px;width:100%;margin-top:6px}
+  .folio-share .share-act,.folio-share .share-act:first-child{width:100%;height:auto;min-height:44px;padding:6px 2px;gap:4px;font-size:12px}
+  .folio-share .share-act{background:var(--surface-soft)}
+  .folio-share .share-act:after{content:attr(aria-label)}
+  .folio-share .share-act[data-share-action="replace"]:after{content:"上传替换"}
+  .folio-share #share-main[data-manage-csrf]:not([data-manage-csrf=""]) .share-act{flex-direction:column;white-space:normal;line-height:1.3}
+  .folio-share .share-pagination{font-size:12px}
+}
+@media(max-width:365px){
+  .folio-share .share-search{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .folio-share .share-search .share-button{grid-column:1/-1}
+  .folio-share .share-tabs{gap:8px}
+  .folio-share .share-tabs a{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .folio-share :is(.share-button,.share-act,.share-entry,.share-tabs a,.share-query input){transition:background-color .16s,color .16s,border-color .16s}
+}

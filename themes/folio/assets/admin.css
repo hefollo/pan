@@ -22,10 +22,10 @@ body.admin-theme-folio .folio-admin-separator{color:#a0abc1}
 body.admin-theme-folio .folio-admin-menu-toggle,body.admin-theme-folio .folio-admin-backdrop{display:none}
 body.admin-theme-folio.admin-body .navbar.navbar-default{position:fixed;inset:0 auto 0 72px;z-index:1045;width:212px;height:100%;max-height:none;margin:0;padding:28px 16px 18px;border:0;border-right:1px solid var(--admin-line);border-radius:0;background:#fff;box-shadow:none;overflow-y:auto;overflow-x:hidden}
 body.admin-theme-folio .navbar>.container{width:100%;padding:0;margin:0}
-body.admin-theme-folio .navbar-header{float:none;margin:0 0 26px;padding:0 10px}
-body.admin-theme-folio .navbar-brand{float:none;display:block;height:auto;padding:0!important;color:var(--admin-text)!important;font-size:18px;font-weight:700;line-height:1.6;overflow-wrap:anywhere;white-space:normal}
+body.admin-theme-folio .navbar>.container>.navbar-header{float:none;margin:0 0 22px;padding:0 8px}
+body.admin-theme-folio .navbar>.container .navbar-brand{float:none;display:block;height:auto;margin:0;padding:0!important;color:var(--admin-text)!important;font-size:16px;font-weight:700;line-height:1.5;overflow-wrap:anywhere;white-space:normal;text-wrap:balance}
 body.admin-theme-folio .navbar-brand:before{display:none}
-body.admin-theme-folio .folio-admin-sidebar-caption{margin:6px 0 0;font-size:11px;color:var(--admin-muted)}
+body.admin-theme-folio .folio-admin-sidebar-caption{margin:6px 0 0;font-size:12px;color:var(--admin-muted)}
 body.admin-theme-folio .navbar-collapse{display:block!important;height:auto!important;max-height:none;margin:0!important;padding:0!important;border:0;box-shadow:none;overflow:visible}
 body.admin-theme-folio .navbar-nav{float:none!important;width:100%;margin:0!important}
 body.admin-theme-folio .navbar-nav>li{float:none}
@@ -45,9 +45,47 @@ body.admin-theme-folio .panel-title{font-size:15px;color:var(--admin-text)}
 body.admin-theme-folio .panel-body{padding:22px}
 body.admin-theme-folio .form-control{min-height:42px;border:1px solid #a6b2ca;border-radius:7px;background:#fff;color:var(--admin-text);box-shadow:none}
 body.admin-theme-folio .btn{min-height:40px;border-radius:7px;box-shadow:none;text-transform:none;letter-spacing:0}
+/* Bootstrap 的小链接按钮仅改变内边距，固定最小高度会使文字贴上沿。 */
+body.admin-theme-folio .btn.btn-xs{min-height:32px;padding:6px 10px;font-size:12px;line-height:20px}
+body.admin-theme-folio .btn.btn-sm{min-height:36px;padding:7px 12px;line-height:20px}
+body.admin-theme-folio .btn:focus:not(:focus-visible){outline:none}
+body.admin-theme-folio .btn:focus-visible{outline:2px solid var(--admin-primary)!important;outline-offset:2px}
 body.admin-theme-folio .btn-primary{background:var(--admin-primary);border-color:var(--admin-primary);color:#fff}
 body.admin-theme-folio .table>thead>tr>th{padding:13px 12px;border-bottom:1px solid var(--admin-line);background:#f8f9fc;color:var(--admin-muted);font-size:12px;font-weight:500}
 body.admin-theme-folio .table>tbody>tr>td{padding:13px 12px;border-color:#edf0f6;vertical-align:middle}
+/* 用户、文件和覆盖记录共用 Bootstrap Table。页码、每页条数与跳页插件以同一行高排列。 */
+body.admin-theme-folio .bootstrap-table .fixed-table-pagination{
+  --page-size:36px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-width:0;
+  color:var(--admin-muted);font-variant-numeric:tabular-nums;
+}
+body.admin-theme-folio .bootstrap-table .fixed-table-pagination::after{display:none}
+body.admin-theme-folio .bootstrap-table .fixed-table-pagination>:is(.pagination-detail,.pagination){
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px;max-width:100%;min-width:0;margin-block:0;white-space:normal;
+}
+body.admin-theme-folio .bootstrap-table .fixed-table-pagination .pagination-info{line-height:1.6}
+body.admin-theme-folio .fixed-table-pagination .page-list{display:inline-flex;align-items:center;gap:6px}
+body.admin-theme-folio .fixed-table-pagination ul.pagination{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+body.admin-theme-folio .fixed-table-pagination ul.pagination>li>a,
+body.admin-theme-folio .fixed-table-pagination .page-list .btn,
+body.admin-theme-folio .fixed-table-pagination .page-jump-to .btn{
+  display:inline-flex;justify-content:center;align-items:center;gap:6px;min-width:var(--page-size);min-height:var(--page-size);
+  margin:0;padding:5px 10px;border:1px solid #d8dfec;border-radius:7px!important;
+  background:#fff;color:var(--admin-text);font-size:13px;font-weight:500;line-height:20px;
+}
+body.admin-theme-folio .fixed-table-pagination ul.pagination>li:not(.disabled)>a:hover,
+body.admin-theme-folio .fixed-table-pagination :is(.page-list,.page-jump-to) .btn:hover{background:#edf1ff;color:var(--admin-primary);border-color:#bdcaf3}
+body.admin-theme-folio .fixed-table-pagination ul.pagination>.active>a,
+body.admin-theme-folio .fixed-table-pagination ul.pagination>.active:not(.disabled)>a:hover{border-color:var(--admin-primary);background:var(--admin-primary);color:white}
+body.admin-theme-folio .fixed-table-pagination ul.pagination>.disabled>a{background:var(--admin-soft);color:var(--admin-muted);border-color:var(--admin-line)}
+body.admin-theme-folio .bootstrap-table.bootstrap3 .fixed-table-pagination>.pagination .page-jump-to{gap:6px;margin:0}
+body.admin-theme-folio .bootstrap-table.bootstrap3 .fixed-table-pagination>.pagination .page-jump-to :is(input,.btn){
+  min-height:var(--page-size);height:var(--page-size)!important;line-height:20px!important;border-radius:7px;
+}
+body.admin-theme-folio .fixed-table-pagination .page-jump-to input{padding:0 6px;text-align:center;border-color:#c2ccdf}
+body.admin-theme-folio .fixed-table-pagination .page-list .dropdown-menu{min-width:90px;padding:4px;border:1px solid var(--admin-line);border-radius:9px;box-shadow:0 8px 24px #18243e1a}
+body.admin-theme-folio .fixed-table-pagination .page-list .dropdown-menu a{display:flex;justify-content:center;align-items:center;min-height:var(--page-size);padding:5px 12px;border-radius:6px;font-size:13px}
+body.admin-theme-folio .fixed-table-pagination .page-list .dropdown-menu .active a{background:#edf1ff;color:var(--admin-primary-dark);font-weight:600}
 body.admin-theme-folio .admin-settings-section{scroll-margin-top:0}
 body.admin-theme-folio :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--admin-primary)!important;outline-offset:3px}
 /* 浮层统一高于固定导航；全屏表格也不能挡住编辑和确认操作。 */
@@ -80,7 +118,13 @@ body.admin-theme-folio.modal-open #panPreviewBar,body.admin-theme-folio:has(.lay
  body.admin-theme-folio .navbar-collapse.collapse:not(.in){display:none!important}
  body.admin-theme-folio:has(#navbar.in) .folio-admin-backdrop{position:fixed;inset:76px 0 0;z-index:1042;display:block;width:100%;border:0;background:#17243e40}
 }
+/* 小屏长分页保留前后页、当前页和总页数。跳页仍由原插件处理。 */
+@media(max-width:600px){
+ body.admin-theme-folio .fixed-table-pagination ul.pagination:has([data-folio-pages])>li.page-item:not(.page-pre,.page-next,.active){display:none}
+ body.admin-theme-folio .fixed-table-pagination ul.pagination .active>[data-folio-pages]::after{content:"/ " attr(data-folio-pages)}
+}
 @media(max-width:767px){
+ body.admin-theme-folio .bootstrap-table .fixed-table-pagination{--page-size:44px}
  body.admin-theme-folio #panPreviewBar{bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:calc(100% - 24px);font-size:11px!important}
  body.admin-theme-folio.admin-body{padding:88px 16px calc(90px + env(safe-area-inset-bottom))!important}
  body.admin-theme-folio .folio-admin-rail{inset:auto 0 0;width:100%;height:calc(64px + env(safe-area-inset-bottom));flex-direction:row;justify-content:space-around;gap:2px;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
@@ -94,7 +138,8 @@ body.admin-theme-folio.modal-open #panPreviewBar,body.admin-theme-folio:has(.lay
  body.admin-theme-folio.admin-body .navbar.navbar-default{left:0;top:64px;bottom:calc(64px + env(safe-area-inset-bottom));width:252px;height:calc(100dvh - 128px - env(safe-area-inset-bottom));padding:24px 16px}
  body.admin-theme-folio:has(#navbar.in) .folio-admin-backdrop{top:64px;bottom:calc(64px + env(safe-area-inset-bottom))}
  body.admin-theme-folio .panel-body{padding:16px}
- body.admin-theme-folio .btn{min-height:44px}
+ body.admin-theme-folio .btn,body.admin-theme-folio .btn:is(.btn-sm,.btn-xs){min-height:44px}
+ body.admin-theme-folio .btn:is(.btn-sm,.btn-xs){padding-block:11px}
  body.admin-theme-folio .form-control{font-size:16px}
  body.admin-theme-folio .admin-settings-section{scroll-margin-top:80px}
 }

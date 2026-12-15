@@ -1,3 +1,26 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{title}} · 文件夹分享</title><link rel="stylesheet" href="./assets/css/folder-share.css?v={{version}}">{{#theme_styles}}<link rel="stylesheet" href="{{url}}">{{/theme_styles}}<script src="./assets/js/folder-share.js?v={{version}}" defer></script>{{#owner}}<script src="https://s4.zstatic.net/ajax/libs/spark-md5/3.0.2/spark-md5.min.js" defer></script>{{/owner}}</head><body class="theme-folio folio-share">
-<header class="share-header"><a href="./">文件分享</a><span>{{#owner}}所有者管理{{/owner}}{{^owner}}只读访问{{/owner}}</span></header>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{title}} · 文件夹分享</title>
+  <link rel="stylesheet" href="./assets/css/folder-share.css?v={{version}}">
+  {{#theme_styles}}<link rel="stylesheet" href="{{url}}">{{/theme_styles}}
+  <script src="./assets/js/folder-share.js?v={{version}}-2" defer></script>
+  {{#owner}}<script src="https://s4.zstatic.net/ajax/libs/spark-md5/3.0.2/spark-md5.min.js" defer></script>{{/owner}}
+</head>
+<body class="theme-folio folio-share">
+<header class="share-header">
+  <a href="./" aria-label="文件分享，返回首页">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4h11l5 5v15H6V4Z"/><path d="M17 4v6h5M10 15h8M10 19h5"/></svg>
+    文件分享
+  </a>
+  <span>
+    <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true">
+      {{#owner}}<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>{{/owner}}
+      {{^owner}}<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{{/owner}}
+    </svg>
+    {{#owner}}所有者管理{{/owner}}{{^owner}}只读访问{{/owner}}
+  </span>
+</header>
+<p id="share-status" class="share-status" role="status" aria-atomic="true" data-share-toast></p>

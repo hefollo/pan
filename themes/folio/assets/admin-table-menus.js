@@ -3,6 +3,42 @@
   if (!window.jQuery || window.FolioTableMenus) return;
   window.FolioTableMenus = true;
   var $ = window.jQuery, opened = null, frame = 0;
+  // 翻页与改变每页条数都会重新创建跳页控件，保留插件绑定的输入框和按钮。
+  function labelPagination(table) {
+    var group = table.querySelector('.fixed-table-pagination .page-jump-to');
+    if (!group) return;
+    var input = group.querySelector('input'), button = group.querySelector('button');
+    var pages = group.parentElement.querySelector('ul.pagination');
+    if (input) input.setAttribute('aria-label', '跳转到第几页');
+    if (button && button.textContent.trim() === 'GO') button.textContent = '跳转';
+    if (!pages) return;
+    pages.querySelectorAll('li>a').forEach(function (link) {
+      var item = link.parentElement;
+      if (item.classList.contains('page-pre')) link.setAttribute('aria-label', '上一页');
+      else if (item.classList.contains('page-next')) link.setAttribute('aria-label', '下一页');
+      else if (/^\d+$/.test(link.textContent.trim())) link.setAttribute('aria-label', '第 ' + link.textContent.trim() + ' 页');
+      if (item.classList.contains('active')) {
+        link.setAttribute('aria-current', 'page');
+        if (input && Number(input.max) > 3) link.dataset.folioPages = input.max;
+      }
+    });
+  }
+  $(document).on('post-body.bs.table.folioTableMenus page-change.bs.table.folioTableMenus', 'body.admin-theme-folio .bootstrap-table table', function (event) {
+    var list = this, table = list.closest('.bootstrap-table');
+    requestAnimationFrame(function () {
+      if (!table || !table.isConnected) return;
+      labelPagination(table);
+      // 长列表翻页后从首行继续浏览。全屏模式的滚动容器是表格外框。
+      if (event.type !== 'page-change') return;
+      if (table.classList.contains('fullscreen')) table.scrollTop = 0;
+      else if (table.getBoundingClientRect().top < 0) table.scrollIntoView({block:'start', inline:'nearest'});
+      if (document.activeElement === document.body || document.activeElement.closest('.fixed-table-pagination')) {
+        if (!list.hasAttribute('tabindex')) list.tabIndex = -1;
+        list.focus({preventScroll:true});
+      }
+    });
+  });
+  document.querySelectorAll('body.admin-theme-folio .bootstrap-table').forEach(labelPagination);
   function clear() {
     if (!opened) return;
     opened.menu.classList.remove('folio-table-column-menu');

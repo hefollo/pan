@@ -67,9 +67,13 @@
     var days = groupFor('expire_days'), dayHelp = label('editor_days_help');
     if (days && dayHelp) {
       var dayControl = days.querySelector('#expire_days');
+      dayControl.placeholder = '例如 30';
       var explanation = element('p', 'help-block folio-editor-days-help', dayHelp); explanation.id = 'folio-editor-days-help';
       dayControl.parentElement.appendChild(explanation); dayControl.setAttribute('aria-describedby', explanation.id);
     }
+    var expiry = groupFor('expiretime'), expiryHelp = label('editor_expiry_help');
+    var expiryNote = expiry && expiry.querySelector('.help-block');
+    if (expiryNote && expiryHelp) expiryNote.textContent = expiryHelp;
     adjust.classList.add('folio-editor-adjustments'); shortSummary(adjust, 'editor_adjustment_title');
     var adjustments = element('div', 'folio-editor-adjustment-fields');
     ['upload_size', 'upload_limit', 'down_speed', 'space'].forEach(function (id) { moveGroup(id, adjustments); });
@@ -112,7 +116,8 @@
     function syncContext() {
       var uid = Number(form.querySelector('#uid').value);
       var row = window.userRows && window.userRows[uid];
-      context.textContent = (row && row.nickname ? String(row.nickname) + ' · ' : '') + (uid > 0 ? 'UID ' + uid : '');
+      context.textContent = (uid > 0 ? 'UID ' + uid : '') + (row && row.nickname ? ' · ' + String(row.nickname) : '');
+      context.scrollTop = 0;
     }
     if (window.jQuery) {
       window.jQuery(modal).on('show.bs.modal.folioUserEditor', function () {
@@ -130,6 +135,12 @@
         }
       });
     }
+    // 自定义原生菜单会把 Escape 传给 Bootstrap，先让浏览器收起菜单，保留未保存的编辑。
+    modal.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && window.CSS && CSS.supports('selector(select:open)') && modal.querySelector('select:open')) {
+        event.stopPropagation();
+      }
+    }, true);
     modal.addEventListener('keydown', function (event) {
       if (event.key !== 'Tab') return;
       var fields = Array.prototype.filter.call(modal.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]'), function (control) {

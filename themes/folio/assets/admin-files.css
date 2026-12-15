@@ -22,7 +22,7 @@ body.admin-theme-folio .folio-admin-files .folio-files-query-row{display:grid;gr
 body.admin-theme-folio .folio-admin-files .folio-files-filter-row{display:grid;grid-template-columns:minmax(100px,160px) minmax(140px,190px) minmax(140px,190px);gap:14px;padding-top:17px;border-top:1px solid var(--admin-line);align-items:end}
 body.admin-theme-folio .folio-admin-files #searchToolbar .form-group{display:block;float:none;margin:0!important;width:auto;min-width:0}
 body.admin-theme-folio .folio-admin-files #searchToolbar label{display:block;width:auto;margin:0 0 7px;padding:0;color:var(--admin-muted);font-size:12px;font-weight:500;line-height:18px;text-align:left}
-body.admin-theme-folio .folio-admin-files #searchToolbar .form-control{display:block!important;width:100%!important;max-width:100%;height:44px!important;min-height:44px;margin:0!important;padding:10px 12px;border-color:#c4ccdc;border-radius:8px;background:#fff;font-size:13px;line-height:22px;box-sizing:border-box}
+body.admin-theme-folio .folio-admin-files #searchToolbar .form-control{display:block!important;width:100%!important;max-width:100%;height:44px!important;min-height:44px;margin:0!important;padding:10px 12px;border-color:#c4ccdc;border-radius:8px;background-color:#fff;font-size:13px;line-height:22px;box-sizing:border-box}
 body.admin-theme-folio .folio-admin-files .folio-files-search-actions{display:flex!important;gap:8px;align-items:center}
 body.admin-theme-folio .folio-admin-files #searchToolbar .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;height:44px;margin:0;padding:10px 16px;font-size:13px;white-space:nowrap}
 body.admin-theme-folio .folio-admin-files #searchToolbar .folio-files-original-batch{display:none!important}
@@ -69,6 +69,7 @@ body.admin-theme-folio .folio-admin-files .folio-file-identity{display:flex;alig
 body.admin-theme-folio .folio-admin-files .folio-file-visual{display:grid;place-items:center;flex:0 0 46px;width:46px;height:52px;color:var(--admin-primary)}
 body.admin-theme-folio .folio-admin-files .folio-file-visual .admin-file-thumb{display:block;width:46px;height:46px;padding:0;border:1px solid var(--admin-line);border-radius:9px;background:#f5f7fb;overflow:hidden}
 body.admin-theme-folio .folio-admin-files .folio-file-visual .admin-file-thumb img{width:100%;height:100%;object-fit:cover}
+body.admin-theme-folio .folio-admin-files .admin-file-thumb .fa-file-image-o{font-size:18px;color:var(--admin-muted)}
 body.admin-theme-folio .folio-admin-files .folio-file-visual .admin-file-icon{display:grid;place-items:center;width:46px;height:52px;border:1px solid #e0e8fb;border-radius:9px;background:#f0f4ff;color:var(--admin-primary);font-size:23px}
 body.admin-theme-folio .folio-admin-files .folio-file-identity>.admin-file-info{min-width:0;flex:1}
 body.admin-theme-folio .folio-admin-files .admin-file-name{display:block;max-width:100%;margin:0 0 5px;overflow:visible;overflow-wrap:anywhere;white-space:normal;text-overflow:clip;color:var(--admin-text)!important;font-size:13px;font-weight:600;line-height:1.5;text-decoration:none}

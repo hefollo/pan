@@ -2,7 +2,7 @@
   "id": "folio",
   "name": "Folio · 序页",
   "description": "网盘式文件工作区：双层导航、文件夹与文件网格、网格/列表切换、文件详情侧栏和独立上传工作区。",
-  "version": "2.34.0",
+  "version": "2.35.0",
   "author": "pan",
   "engine": 1,
   "group": "layout",
@@ -23,7 +23,9 @@
     "assets/purchase-workspace.css",
     "assets/front-navigation.css",
     "assets/file-view.css",
-    "assets/editor.css"
+    "assets/editor.css",
+    "assets/share.css",
+    "assets/controls.css"
   ],
   "admin_styles": [
     "assets/admin.css",
@@ -32,6 +34,7 @@
     "assets/admin-files.css",
     "assets/admin-orders.css",
     "assets/admin-mail.css",
+    "assets/admin-green-log.css",
     "assets/admin-users.css",
     "assets/admin-user-editor.css",
     "assets/admin-settings.css",
@@ -45,7 +48,8 @@
     "assets/admin-shortcuts.css",
     "assets/admin-levels.css",
     "assets/admin-plans.css",
-    "assets/admin-appearance.css"
+    "assets/admin-appearance.css",
+    "assets/controls.css"
   ],
   "preview": "preview.svg",
   "sort": 25,
@@ -1827,7 +1831,7 @@
           "key": "editor_main_help",
           "type": "text",
           "label": "用户编辑：先选择会员等级，再设置有效期",
-          "default": "先选择会员等级，再设置有效期。有效天数优先；到期时间留空表示永久。"
+          "default": "选择会员等级后，可按天数或指定日期设置有效期。"
         },
         {
           "key": "editor_adjustment_title",
@@ -1875,7 +1879,13 @@
           "key": "editor_days_help",
           "type": "text",
           "label": "用户编辑：按当前时间重新计算，优先于到期时间",
-          "default": "按当前时间重新计算，优先于到期时间。"
+          "default": "正整数天数从现在起算，优先于指定日期。"
+        },
+        {
+          "key": "editor_expiry_help",
+          "type": "text",
+          "label": "用户编辑：到期时间提示",
+          "default": "按日期设置时请留空天数。两项都留空表示永久有效。"
         }
       ]
     },
@@ -2721,6 +2731,7 @@
     "assets/admin-replace.js",
     "assets/admin-orders.js",
     "assets/admin-mail.js",
+    "assets/admin-green-log.js",
     "assets/admin-users.js",
     "assets/admin-user-editor.js",
     "assets/admin-settings.js",
