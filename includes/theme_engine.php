@@ -996,6 +996,13 @@ function layout_preview_active(){
 	return theme_preview_theme() !== '';
 }
 
+// 布局页和独立教程共用相同的正文边界；只替换两条注释之间的内容。
+function theme_front_region($html, $id, $preview){
+	if($id !== 'folio' || $preview)return $html;
+	$GLOBALS['_folio_dynamic_page'] = true;
+	return '<!--folio-page:start-->'.$html.'<!--folio-page:end-->';
+}
+
 /**
  * 渲染某个页面（或外壳）的布局，返回 HTML。
  * $data 是页面控制器准备好的共享数据，卡片的 data 回调从 $ctx['data'] 里取。
@@ -1015,9 +1022,8 @@ function theme_render_layout($page, array $data = [], $scope = 'front', $id = nu
 	];
 	$html = block_render_nodes(layout_load($page, $id, $preview), $ctx);
 	// 只给Folio可动态切换的页面标出正文边界，不增加包裹层，保留原主题CSS与列表DOM。
-	if(!$preview && $scope === 'front' && $id === 'folio' && (in_array($page, ['index','sponsor','violation'], true) || ($page === 'user' && isset($data['tab']) && $data['tab'] === 'files'))){
-		$GLOBALS['_folio_dynamic_page'] = true;
-		$html = '<!--folio-page:start-->'.$html.'<!--folio-page:end-->';
+	if($scope === 'front' && (in_array($page, ['index','sponsor','violation'], true) || ($page === 'user' && ($data['tab'] ?? '') === 'files'))){
+		$html = theme_front_region($html, $id, $preview);
 	}
 	//预览时把这一页捕获到的后台面板（编号 => 名称）交给 layout-preview.js，编辑器拿它列「可添加的面板」
 	if($preview && $scope === 'admin' && ($panels = theme_panel_list())){
@@ -1598,6 +1604,7 @@ function nav_menu_builtins(){
 	return [
 		'files' => ['文件列表', 'fa-list', './'],
 		'upload' => ['上传文件', 'fa-upload', './upload.php'],
+		'help' => ['帮助中心', 'fa-book', './help.php'],
 		'sponsor' => ['赞助名单', 'fa-money', './sponsor.php'],
 		'buy' => ['购买权限', 'fa-shopping-cart', './buy.php'],
 		'violation' => ['违规公示', 'fa-gavel', './violation.php'],

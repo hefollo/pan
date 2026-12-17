@@ -11,6 +11,6 @@ return [
 	'description' => '加载广告位脚本（includes/ads.php），没有可见内容',
 	'data' => function($cfg, &$ctx){
 		if(!empty($GLOBALS['_theme_auth_page']))return null;
-		return ['version' => VERSION];
+		return ['version'=>VERSION, 'notice_only'=>!theme_banner_allowed()];
 	},
 ];

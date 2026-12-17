@@ -12,12 +12,9 @@
     if (sizeObserver) { sizeObserver.disconnect(); sizeObserver = null; }
     pending = null;
     if (document.querySelector('#panPreviewBar') || document.body.classList.contains('folio-share')) return;
-    var name = location.pathname.split('/').pop();
-    if (name && name !== 'index.php' && name !== 'user.php') return;
-    if (name === 'user.php' && new URLSearchParams(location.search).get('tab') !== 'files') return;
-    var browser = document.querySelector('.folio-browser'), list = document.querySelector('.uc-filelist,.filelist');
-    var host = browser || (list && (list.closest('.table-responsive') || list));
-    if (!host || !host.parentNode) return;
+    // 仅在教程模板指定的正文末尾挂载，绝不根据文件列表或 URL 参数推断广告位置。
+    var host = document.querySelector('[data-pan-guide-ad]');
+    if (!host) return;
     if (!host.getClientRects().length) {
       if (window.ResizeObserver) {
         sizeObserver = new ResizeObserver(function () { if (host.isConnected && host.getClientRects().length) mount(); });
@@ -25,8 +22,7 @@
       }
       return;
     }
-    // Google 页内广告可能插入 A 与列表之间，不移动已初始化的广告 iframe。
-    var banner = Array.prototype.find.call(host.parentNode.children, function (node) { return node.hasAttribute('data-pan-adsense-banner'); });
+    var banner = host.querySelector('[data-pan-adsense-banner]');
     var unit = banner && banner.querySelector('.adsbygoogle');
     if (!banner || !unit) {
       banner = document.createElement('section');
@@ -35,10 +31,13 @@
       unit = document.createElement('ins'); unit.className = 'adsbygoogle'; unit.style.display = 'block';
       unit.setAttribute('data-ad-client', client); unit.setAttribute('data-ad-slot', slot);
       unit.setAttribute('data-ad-format', 'auto'); unit.setAttribute('data-full-width-responsive', 'true');
-      banner.appendChild(label); banner.appendChild(unit); host.parentNode.insertBefore(banner, host);
+      banner.appendChild(label); banner.appendChild(unit); host.appendChild(banner);
     }
     pending = {banner:banner, unit:unit};
-    function updateFill() { banner.hidden = unit.getAttribute('data-ad-status') === 'unfilled'; }
+    function updateFill() {
+      var status = unit.getAttribute('data-ad-status');
+      if (status) banner.hidden = status === 'unfilled';
+    }
     if (window.MutationObserver) { observer = new MutationObserver(updateFill); observer.observe(unit, {attributes:true, attributeFilter:['data-ad-status']}); }
     updateFill();
     if (unit.hasAttribute('data-pan-ad-requested')) pending = null;

@@ -16,3 +16,22 @@ body.theme-folio .folio-page-context.is-public-list .folio-context-summary{margi
 body.theme-folio .folio-page-context.is-public-list .folio-context-summary>span{display:none}
 body.theme-folio .folio-page-context.is-public-list .folio-context-summary p{margin:0;font-size:10px;line-height:1.7;color:var(--muted)}
 @media(max-width:767px){body.theme-folio .folio-site-link,body.theme-folio .folio-context-link{min-height:44px}}
+/* 教程和服务共用站点链接样式。小节目录随正文更新，长标题可以换行。 */
+html:has(body.theme-folio .pan-help):not(:has(.theme-announcement-bar)){scroll-padding-top:88px}
+body.theme-folio .folio-help-navigation{flex:none}
+body.theme-folio .folio-help-navigation .folio-side-label{margin:14px 10px 6px}
+body.theme-folio .folio-help-navigation .folio-site-link{position:relative;min-height:44px}
+body.theme-folio .folio-help-navigation .folio-site-link[aria-current]::after{content:"";position:absolute;left:0;width:3px;height:17px;background:currentColor;border-radius:3px}
+body.theme-folio .folio-page-context.is-help-outline{flex:none}
+body.theme-folio .is-help-outline [data-folio-page-links]{position:relative;padding:0 0 0 10px}
+body.theme-folio .is-help-outline .folio-context-link{position:relative;border-radius:0 6px 6px 0;border-left:2px solid var(--line);padding:8px 6px 8px 14px;line-height:1.6;text-wrap:pretty}
+body.theme-folio .is-help-outline .folio-context-link[aria-current]{border-color:var(--primary);color:var(--primary);font-weight:650}
+body.theme-folio :is(.folio-help-navigation,.is-help-outline) a:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+body.theme-folio.folio-notice-only .mpimg-link-band[data-mpimg-dynamic="ads"]{display:none!important}
+@media(min-width:1024px){
+  body.theme-folio:has(.folio-help-navigation) .pan-help .pan-help-menu{display:none}
+  body.theme-folio:has(.folio-help-navigation) .pan-help .pan-help-top{border-bottom:1px solid var(--line);padding-bottom:14px}
+}
+@media(max-width:1023px){
+  body.theme-folio .is-help-outline .folio-context-link{min-height:44px}
+}

@@ -8,6 +8,63 @@
     return;
   }
   var path = location.pathname.split('/').pop() || 'index.php';
+  if (path === 'help.php') {
+    var headings = Array.prototype.slice.call(document.querySelectorAll('.pan-help-article h2'));
+    var outline = context.querySelector('[data-folio-page-links]');
+    if (!headings.length || !outline) return;
+    context.classList.add('is-help-outline');
+    var links = headings.map(function (heading, index) {
+      if (!heading.id) heading.id = 'help-section-' + (index + 1);
+      heading.tabIndex = -1;
+      var entry = document.createElement('a');
+      entry.className = 'folio-context-link';
+      entry.href = '#' + heading.id;
+      entry.textContent = heading.textContent.trim();
+      entry.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (window.jQuery && jQuery.fn.collapse) jQuery('#folio-navigation.in').collapse('hide');
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView({block:'start', behavior:'instant'});
+        // 最后几个标题可能会落在同一页底位置。用户滚动前保留其明确选择。
+        selectedAt = window.scrollY;
+        select(index);
+      });
+      outline.appendChild(entry);
+      return entry;
+    });
+    context.hidden = false;
+    var frame = 0, current = -1, selectedAt = null;
+    function select(index) {
+      if (current === index) return;
+      if (current >= 0) links[current].removeAttribute('aria-current');
+      links[index].setAttribute('aria-current', 'location');
+      current = index;
+    }
+    function update() {
+      frame = 0;
+      if (selectedAt === window.scrollY) return;
+      selectedAt = null;
+      var offset = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 2;
+      var index = 0;
+      for (var i = 1; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top > offset) break;
+        index = i;
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = headings.length - 1;
+      select(index);
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+    update();
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    if (window.FolioPageLife) window.FolioPageLife.add(function () {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    });
+    return;
+  }
   if (['index.php', 'upload.php', 'buy.php', 'sponsor.php', 'violation.php'].indexOf(path) === -1) return;
   site.hidden = !site.querySelector('a[href]');
   if (path === 'buy.php') return; // 套餐分类由购买工作区同步，保留原站点入口。

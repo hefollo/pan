@@ -1,0 +1,93 @@
+/* 保留当前主题的顶栏、侧栏和页面边距，正文独立控制行宽和阅读对比度。 */
+.pan-help-wrap{
+  --help-accent:var(--primary-dark,#254aac);
+  max-width:900px;
+  margin:0 auto;
+  padding:0 clamp(16px,4vw,52px);
+  color:#34425a;
+  background:#fff;
+  border:1px solid #dfe5ef;
+  border-radius:var(--folio-radius,12px);
+  font-size:16px;
+  line-height:1.9;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+.pan-help-wrap *{box-sizing:border-box}
+.pan-help .pan-help-wrap a{color:var(--help-accent);text-decoration:underline;text-underline-offset:.2em}
+.pan-help .pan-help-wrap a:hover{color:#162c67}
+.pan-help .pan-help-wrap a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pan-help .pan-help-top,.pan-help .pan-help-bottom,.pan-help .pan-help-top>div{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 22px;
+  flex-wrap:wrap;
+}
+.pan-help .pan-help-top{padding:18px 0 10px}
+.pan-help .pan-help-top>a{font-size:19px;font-weight:700;color:#1b2c48}
+.pan-help-top .fa-book{margin-right:4px;color:var(--help-accent)}
+.pan-help .pan-help-top a,.pan-help .pan-help-bottom a,.pan-help .pan-help-menu a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+}
+.pan-help .pan-help-top>a:first-child{font-size:19px}
+.pan-help .pan-help-menu{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  border-bottom:1px solid #e1e7ef;
+  padding-bottom:14px;
+}
+.pan-help .pan-help-menu a{padding:0 12px;color:#425574;border-radius:7px}
+.pan-help .pan-help-menu a:hover{background:#f5f7fb}
+.pan-help .pan-help-menu a[aria-current]{background:#eaf0ff;color:#2044a8;font-weight:700}
+.pan-help .pan-help-article{padding:32px 0}
+.pan-help .pan-help-article h1,.pan-help .pan-help-article h2,.pan-help .pan-help-article h3{
+  color:#1a2c47;
+  line-height:1.45;
+  font-weight:700;
+  margin:0 0 .55em;
+}
+.pan-help .pan-help-article h1{font-size:clamp(24px,3vw,32px)}
+.pan-help .pan-help-article h2{font-size:21px;margin-top:1.55em}
+.pan-help .pan-help-article h3{font-size:17px;margin-top:1.3em}
+.pan-help .pan-help-article p,.pan-help-article dl,.pan-help-article ul,.pan-help-article ol{margin:0 0 .85em}
+.pan-help .pan-help-article>:last-child{margin-bottom:0}
+.pan-help-article .pan-help-intro{color:#586980}
+.pan-help-article ul,.pan-help-article ol{padding-left:1.55em}
+.pan-help-article li+li,.pan-help-article dd+dt{margin-top:.65em}
+.pan-help-article li::marker{color:var(--help-accent);font-weight:700}
+.pan-help-article dt,.pan-help-article dd,.pan-help-article li{line-height:inherit}
+.pan-help-article dt,.pan-help-article strong{color:#1a2c47;font-weight:650}
+.pan-help-article dd{margin:0}
+.pan-help-article .pan-help-note,.pan-help-article .pan-help-contact{
+  background:#f0f5ff;
+  border-left:3px solid #4565c6;
+  padding:12px 16px;
+}
+.pan-help-article .pan-help-contact{white-space:pre-line;user-select:text}
+.pan-help-article code,.pan-help-article pre{font-size:.91em;color:#214388;background:#f3f6fb}
+.pan-help-article pre{padding:14px 16px;border:1px solid #e2e8f1;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pan-help-article pre code{font-size:inherit;white-space:inherit;padding:0}
+.pan-help .pan-help-bottom{border-top:1px solid #e1e7ef;padding:12px 0}
+.pan-help .pan-help-bottom a:last-child{margin-left:auto}
+@media(max-width:840px){
+  .pan-help .pan-help-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pan-help .pan-help-menu a{padding:0 2px}
+}
+@media(max-width:520px){
+  .pan-help .pan-help-top,.pan-help .pan-help-top>div,.pan-help .pan-help-bottom{gap:8px 12px}
+  .pan-help .pan-help-top{padding:8px 0}
+  .pan-help .pan-help-article{padding:22px 0}
+  .pan-help .pan-help-article h2{font-size:19px}
+  .pan-help .pan-help-menu{gap:3px;padding-bottom:10px}
+  .pan-help .pan-help-top>a:first-child{font-size:16px}
+  .pan-help .pan-help-menu a{font-size:13px}
+}

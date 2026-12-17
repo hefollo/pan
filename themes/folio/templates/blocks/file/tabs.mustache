@@ -14,6 +14,7 @@
       <div class="folio-file-field"><label for="link2">下载链接</label><div class="folio-file-input"><input id="link2" type="text" readonly value="{{downurl_all_html}}"><button class="copy-btn" type="button" data-clipboard-target="#link2" aria-label="复制下载链接"><i class="fa fa-copy" aria-hidden="true"></i></button></div></div>
       {{#text_viewable}}<div class="folio-file-field"><label for="link3">查看链接</label><div class="folio-file-input"><input id="link3" type="text" readonly value="{{texturl_all_html}}"><button class="copy-btn" type="button" data-clipboard-target="#link3" aria-label="复制查看链接"><i class="fa fa-copy" aria-hidden="true"></i></button></div></div>{{/text_viewable}}
       <p class="folio-file-share-note"><i class="fa fa-info-circle" aria-hidden="true"></i> 分享前请确认链接内容，带密码的直链可直接访问文件。</p>
+      {{#cfg.report_text}}<div><a href="./help.php?topic=report&amp;file={{id}}" referrerpolicy="no-referrer"><i class="fa fa-flag-o" aria-hidden="true"></i> {{cfg.report_text}}</a></div>{{/cfg.report_text}}
     </section>
     {{#cfg.show_code}}<section class="tab-pane" id="code" role="tabpanel" aria-labelledby="folio-code-tab"><h2>嵌入到网站</h2><p class="folio-file-panel-note">复制代码，用于网页或论坛。</p>
       {{#is_player}}<div class="folio-file-field"><label for="code1">播放器代码</label><textarea id="code1" readonly rows="3">{{{htmlcode2_html}}}</textarea><button class="copy-btn folio-file-copy-code" type="button" data-clipboard-target="#code1"><i class="fa fa-copy" aria-hidden="true"></i> 复制播放器代码</button></div>{{/is_player}}

@@ -98,8 +98,20 @@ function theme_tpl_render($name, $data, $id){
 	return $engine->render(file_get_contents(ROOT.$path), $data);
 }
 $conf = $valid; $title = 'AdSense regression';
-$html = theme_shell_open('folio');
-verify_adsense(strpos($html, 'data-ad-slot="1234567890"') !== false, 'Real shell passes saved A configuration');
+// 只有教程页本身可以开启脚本，列表参数或任意查询参数均不能让操作页投放广告。
+foreach(['folio', 'cloud'] as $theme){
+	foreach(['index.php', 'user.php', 'file.php', 'upload.php', 'buy.php', 'help.php'] as $path){
+		$_SERVER['SCRIPT_NAME'] = '/pan/'.$path;
+		$_GET = ['topic'=>'guide', '_pan_editorial_page'=>'1'];
+		$html = theme_shell_open($theme);
+		verify_adsense(strpos($html, 'google-adsense-account') !== false && strpos($html, 'adsbygoogle') === false && strpos($html, 'pan-adsense-unit') === false, $theme.' '.$path.' verification only');
+	}
+	$GLOBALS['_pan_editorial_page'] = true;
+	$html = theme_shell_open($theme);
+	verify_adsense(strpos($html, 'data-ad-slot="1234567890"') !== false && substr_count($html, 'adsbygoogle.js') === 1, $theme.' guide uses saved settings');
+	unset($GLOBALS['_pan_editorial_page']);
+}
+$GLOBALS['_pan_editorial_page'] = true;
 $preview = true;
 $html = theme_shell_open('folio');
 verify_adsense(strpos($html, 'adsbygoogle') === false && strpos($html, 'pan-adsense-unit') === false, 'Real shell preview suppresses Google and manual requests');

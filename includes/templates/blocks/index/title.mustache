@@ -1,4 +1,4 @@
-        <h2>{{{htext_html}}}
+        <h2>{{{htext_html}}}{{#cfg.help_text}} <small><a href="./help.php">{{cfg.help_text}}</a></small>{{/cfg.help_text}}
         {{#search}}<span class="searchbox">
             <form class="form-inline" action="./" method="GET">
                 {{#m_set}}<input name="m" type="hidden" value="{{m}}">{{/m_set}}

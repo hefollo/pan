@@ -6,7 +6,7 @@
     </a>
   </nav>
   <div class="share-file-heading">
-    <div><h2>{{{name_html}}}</h2><p>{{meta}}</p></div>
+    <div><h2>{{{name_html}}}</h2><p>{{meta}}{{#cfg.report_text}} · <a href="./help.php?topic=report&amp;file={{id}}" referrerpolicy="no-referrer">{{cfg.report_text}}</a>{{/cfg.report_text}}</p></div>
     {{{actions_html}}}
   </div>
   <div class="share-stage">

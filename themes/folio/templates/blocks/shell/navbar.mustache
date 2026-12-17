@@ -41,6 +41,15 @@
   </header>
   <div id="folio-navigation" class="navbar-collapse collapse navbar-responsive-collapse folio-sidebar">
     <a class="folio-brand" href="./">{{{brand_html}}}</a><p class="folio-workspace-label">{{theme.settings.workspace_label}}</p>
+    {{#help_nav}}
+    <nav class="folio-help-navigation" aria-label="{{cfg.sidebar_help_label}}">
+      {{#items}}
+      {{#start_guides}}<p class="folio-side-label">{{cfg.sidebar_guides_label}}</p>{{/start_guides}}
+      {{#start_support}}<p class="folio-side-label">{{cfg.sidebar_support_label}}</p>{{/start_support}}
+      <a data-folio-help-link class="folio-site-link{{#current}} active{{/current}}" href="{{href}}"{{#current}} aria-current="page"{{/current}}><i class="fa {{icon}}" aria-hidden="true"></i><span>{{label}}</span></a>
+      {{/items}}
+    </nav>
+    {{/help_nav}}
     <nav class="folio-site-navigation" data-folio-site-section aria-label="{{theme.settings.navigation_label}}" hidden>
       <p class="folio-side-label">{{theme.settings.navigation_label}}</p>
       {{#nav_left}}{{#href}}<a class="folio-site-link {{cls}}" href="{{href}}"{{#cls}} aria-current="page"{{/cls}}{{#blank}} target="_blank" rel="noopener"{{/blank}}><i class="fa {{icon}}" aria-hidden="true"></i><span>{{label}}</span></a>{{/href}}{{/nav_left}}

@@ -36,6 +36,11 @@ if($mod=='site'){
 	  <span class="help-block">显示在首页的浏览器标签上，接在网站标题后面，即「网站标题 - 副标题」。不填就只显示网站标题；其它页面不受影响。</span></div>
 	</div><br/>
 	<div class="form-group">
+	  <label class="col-sm-2 control-label" for="public_contact">公开联系方式</label>
+	  <div class="col-sm-10"><input type="text" id="public_contact" name="public_contact" value="<?php echo htmlspecialchars($conf['public_contact'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" class="form-control" placeholder="用于举报、版权投诉和隐私咨询的邮箱或 QQ"/>
+	  <span class="help-block">任何访客都能在<a href="../help.php?topic=report" target="_blank" rel="noopener">举报与联系页面</a>看到这项信息。留空时引导访客查看首页公告。</span></div>
+	</div><br/>
+	<div class="form-group">
 	  <label class="col-sm-2 control-label">关键字</label>
 	  <div class="col-sm-10"><input type="text" name="keywords" value="<?php echo $conf['keywords']; ?>" class="form-control"/></div>
 	</div><br/>

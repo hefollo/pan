@@ -21,8 +21,8 @@ main{max-width:1000px;margin:auto}.folio-browser{background:white;border:1px sol
 .filelist{padding:10px}.filelist div{padding:18px;border-bottom:1px solid #e5e9f2}
 .adsbygoogle[data-ad-status=filled]{background:#edf1ff;min-height:100px}
 h1{font-size:22px}#result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}button{font:inherit}
-</style><body class="theme-folio"><main><h1>文件列表 · 广告位隔离验证</h1>
-<div id="canvas"><div class="folio-browser"><div class="filelist"><div>旅行照片.jpg</div><div>项目说明.pdf</div></div></div></div>
+</style><body class="theme-folio"><main><h1>使用帮助 · 广告位隔离验证</h1>
+<div id="canvas"><article>上传与分享操作指南</article><div data-pan-guide-ad></div></div>
 <pre id="result">Running…</pre></main>
 <script id="pan-adsense-unit" data-ad-client="ca-pub-1234567890123456" data-ad-slot="1234567890"></script>
 <script>window.adRequests=0;window.adsbygoogle={push:function(){window.adRequests++}};</script>
@@ -36,52 +36,52 @@ h1{font-size:22px}#result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:
   const unit=()=>document.querySelector('[data-pan-adsense-banner] ins');
   function route(path,html){history.replaceState({},'',path);canvas.innerHTML=html;document.dispatchEvent(new CustomEvent('folio:navigated'))}
   const list='<div class="folio-browser"><div class="filelist"><div>旅行照片.jpg</div><div>项目说明.pdf</div></div></div>';
+  const guide='<article>分享与权限</article><div data-pan-guide-ad></div>';
   try{
     await wait();
-    check(banners().length===1&&adRequests===1,'Initial list creates exactly one A request');
-    check(banners()[0].nextElementSibling.classList.contains('folio-browser'),'A is outside and above file controls');
+    check(banners().length===1&&adRequests===1,'Initial guide creates exactly one A request');
+    check(banners()[0].parentElement.hasAttribute('data-pan-guide-ad'),'A stays inside the designated guide slot');
     check(unit().dataset.adClient==='ca-pub-1234567890123456'&&unit().dataset.adSlot==='1234567890','A uses backend config');
     const first=banners()[0];
     window.PanAdSense.mount();window.PanAdSense.mount();await wait();
     check(banners().length===1&&banners()[0]===first&&adRequests===1,'Repeated mount preserves initialized ad');
     const auto=document.createElement('div');auto.textContent='模拟 Google 页内广告 B';auto.dataset.autoAd='';
-    canvas.insertBefore(auto,canvas.querySelector('.folio-browser'));
+    canvas.insertBefore(auto,canvas.querySelector('[data-pan-guide-ad]'));
     window.PanAdSense.mount();await wait();
     check(banners().length===1&&banners()[0]===first&&adRequests===1,'Automatic B insertion does not duplicate or move A');
     unit().setAttribute('data-ad-status','unfilled');await wait();
     check(first.hidden,'Unfilled A collapses the whole region');
     window.PanAdSense.mount();await wait();unit().setAttribute('data-ad-status','filled');await wait();
     check(!first.hidden,'Fill observer remains active after remount');
-    canvas.querySelector('.filelist').innerHTML='<div>刷新后的文件</div>';
+    canvas.querySelector('article').textContent='更新后的使用说明';
     window.dispatchEvent(new Event('resize'));await wait();
-    check(adRequests===1&&banners()[0]===first,'List refresh and resize do not refresh ads');
-    route('/sponsor.php','<div>赞助名单</div>');await wait();
-    check(banners().length===0&&adRequests===1,'Non-list pages do not add manual A');
-    route('/user.php?tab=files',list);await wait();
-    check(banners().length===1&&adRequests===2,'Dynamic navigation mounts A on personal files');
-    route('/user.php?tab=account',list);await wait();
-    check(banners().length===0&&adRequests===2,'Account settings are excluded');
-    route('/index.php','<div id="panPreviewBar">预览</div>'+list);await wait();
-    check(banners().length===0&&adRequests===2,'Layout preview requests no manual ads');
-    document.body.classList.add('folio-share');route('/index.php',list);await wait();
-    check(banners().length===0&&adRequests===2,'File share view is excluded');
+    check(adRequests===1&&banners()[0]===first,'Content update and resize do not refresh ads');
+    for(const path of ['/index.php','/index.php?m=mine','/user.php?tab=files','/user.php?tab=account','/file.php','/upload.php','/sponsor.php']){
+      route(path, list);await wait();
+      check(banners().length===0&&adRequests===1,path+' has no manual A');
+    }
+    route('/help.php?topic=privacy','<article>隐私政策</article>');await wait();
+    check(banners().length===0&&adRequests===1,'No ads without an article slot');
+    route('/help.php','<div id="panPreviewBar">预览</div>'+guide);await wait();
+    check(banners().length===0&&adRequests===1,'Layout preview requests no manual ads');
+    document.body.classList.add('folio-share');route('/help.php',guide);await wait();
+    check(banners().length===0&&adRequests===1,'File share view is excluded');
     document.body.classList.remove('folio-share');
-    route('/index.php','<div id="pane" style="display:none">'+list+'</div>');await wait();
-    check(banners().length===0&&adRequests===2,'Hidden containers do not request ads');
+    route('/help.php?topic=links','<div id="pane" style="display:none">'+guide+'</div>');await wait();
+    check(banners().length===0&&adRequests===1,'Hidden containers do not request ads');
     document.getElementById('pane').style.display='block';await wait();await wait();
-    check(banners().length===1&&adRequests===3,'Hidden container becoming visible mounts without resize');
-    route('/index.php','<div id="pane" style="width:0">'+list+'</div>');await wait();
+    check(banners().length===1&&adRequests===2,'Visible guide requests exactly once');
+    route('/help.php?topic=sharing','<div id="pane" style="width:0">'+guide+'</div>');await wait();
     window.PanAdSense.mount();await wait();
-    check(adRequests===3,'Zero-width containers wait through repeated mounts');
+    check(adRequests===2,'Zero-width containers wait through repeated mounts');
     document.getElementById('pane').style.width='100%';await wait();await wait();
-    check(banners().length===1&&adRequests===4,'Container width restoration requests exactly once');
+    check(banners().length===1&&adRequests===3,'Container width restoration requests exactly once');
     window.adsbygoogle={push:function(){throw new Error('Simulated blocked loader')}};
-    route('/index.php',list);await wait();
-    check(banners().length===1&&banners()[0].hidden,'Queue errors do not break files or leave empty box');
+    route('/help.php',guide);await wait();
+    check(banners().length===1&&banners()[0].hidden,'Queue errors do not leave an empty box');
     window.adsbygoogle={push:function(){window.adRequests++}};
-    route('/index.php','<div class="table-responsive"><div class="filelist"><div>兼容其他主题</div></div></div>');await wait();
-    check(banners().length===1&&adRequests===5&&banners()[0].nextElementSibling.classList.contains('table-responsive'),'Legacy file container receives A outside the table');
-    route('/index.php',list);await wait();unit().setAttribute('data-ad-status','filled');await wait();
+    route('/pan/help.php',guide);await wait();unit().setAttribute('data-ad-status','filled');await wait();
+    check(banners().length===1&&adRequests===4,'Works in a subdirectory');
     check(document.documentElement.scrollWidth<=innerWidth,'Layout has no horizontal overflow');
     document.getElementById('result').textContent='PASS: '+count+' browser checks\n'+labels.join('\n');
     document.body.dataset.tests='passed';document.body.dataset.count=count;
@@ -96,7 +96,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ('/assets/css/adsense.css', '/assets/js/adsense.js'):
             content = (ROOT / path.lstrip('/')).read_bytes()
             kind = 'text/css' if path.endswith('.css') else 'application/javascript'
-        elif path in ('/', '/index.php', '/user.php', '/sponsor.php'):
+        elif path == '/help.php':
             content, kind = PAGE.encode('utf-8'), 'text/html'
         else:
             self.send_error(404)
@@ -122,7 +122,7 @@ def main():
     try:
         # Windows browser launchers can detach: wait for CDP, rather than launcher stdout.
         with tempfile.TemporaryDirectory(prefix='pan-adsense-regression-', ignore_cleanup_errors=True) as profile:
-            command = [args.chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--remote-debugging-port=0', f'--user-data-dir={profile}', f'--window-size={args.width},1200', f'http://127.0.0.1:{server.server_port}/index.php']
+            command = [args.chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--disable-background-timer-throttling', '--remote-debugging-port=0', f'--user-data-dir={profile}', f'--window-size={args.width},1200', f'http://127.0.0.1:{server.server_port}/help.php']
             process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             connection = None
             try:

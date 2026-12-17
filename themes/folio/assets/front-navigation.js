@@ -35,7 +35,7 @@
       var u; try { u = new URL(value, location.href); } catch (_) { return false; }
       if (u.origin !== base.origin || u.pathname.slice(0, base.pathname.length) !== base.pathname || u.searchParams.has('act') || u.searchParams.has('logout')) return false;
       var file = u.pathname.slice(base.pathname.length);
-      return ['', 'index.php', 'sponsor.php', 'violation.php'].indexOf(file) >= 0 || (file === 'user.php' && u.searchParams.get('tab') === 'files');
+      return ['', 'index.php', 'sponsor.php', 'violation.php', 'help.php'].indexOf(file) >= 0 || (file === 'user.php' && u.searchParams.get('tab') === 'files');
     }
     function noHash(value) { return String(value).split('#')[0]; }
     function state() { return Object.assign({}, history.state || {}, {folioFront: {scroll: [window.scrollX, window.scrollY]}}); }
@@ -79,7 +79,8 @@
       if (Array.prototype.some.call(document.querySelectorAll('link[rel="stylesheet"]'), function (n) { return n.href === url; })) return Promise.resolve();
       if (!styleCache.has(url)) styleCache.set(url, new Promise(function (resolve, reject) {
         var n = document.createElement('link'), timer = setTimeout(function () { n.remove(); reject(new Error('页面样式加载超时')); }, 12000);
-        n.rel = 'stylesheet'; n.href = url; n.onload = function () { clearTimeout(timer); resolve(); }; n.onerror = function () { clearTimeout(timer); n.remove(); reject(new Error('页面样式加载失败')); };
+        n.rel = 'stylesheet'; n.href = url;
+        if (link.hasAttribute('data-pan-help-style')) n.setAttribute('data-pan-help-style', ''); n.onload = function () { clearTimeout(timer); resolve(); }; n.onerror = function () { clearTimeout(timer); n.remove(); reject(new Error('页面样式加载失败')); };
         document.head.appendChild(n);
       }).catch(function (e) { styleCache.delete(url); throw e; }));
       return styleCache.get(url);
@@ -94,7 +95,7 @@
     }
     async function prepare(doc) {
       var scripts = [], tasks = [], wrapper = doc.querySelector('[data-folio-page-scripts]');
-      wrapper.querySelectorAll('link[rel="stylesheet"]').forEach(function (n) { tasks.push(stylesheet(n)); });
+      doc.querySelectorAll('link[data-pan-help-style], [data-folio-page-scripts] link[rel="stylesheet"]').forEach(function (n) { tasks.push(stylesheet(n)); });
       wrapper.querySelectorAll('script').forEach(function (n) {
         if (n.type && !/^(text|application)\/javascript$/.test(n.type)) return;
         if (!n.src) { new Function(n.textContent); scripts.push(Promise.resolve(n.textContent)); return; }
@@ -110,11 +111,28 @@
       });
       var result = await Promise.all(scripts); await Promise.all(tasks); return result;
     }
+    // Google 自动广告绑定整个文档，跨投放范围时不能把它留在文件或隐私页。
+    function googleSource(doc) {
+      var script = doc.head.querySelector('script[src^="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="]');
+      return script ? script.getAttribute('src') : '';
+    }
     function syncShell(doc) {
       var oldSide = document.querySelector('.folio-sidebar'), newSide = doc.querySelector('.folio-sidebar');
       if (!oldSide || !newSide) throw new Error('页面导航不完整');
+      // 此时正文已经移入当前文档，侧栏尚未替换。
+      var wasHelp = !!oldSide.querySelector('.folio-help-navigation'), isHelp = !!document.querySelector('main.pan-help');
       window.jQuery(oldSide).empty().append(document.importNode(newSide, true).childNodes);
-      ['.folio-rail-menu a','.folio-mobile-tabs>.folio-mobile-tab'].forEach(function (selector) {
+      if (isHelp || wasHelp) {
+        if (isHelp !== wasHelp) oldSide.scrollTop = 0;
+        // 直达帮助页时的 no-referrer 不能跟随用户返回文件列表，否则同源操作会丢失来源。
+        var policy = document.head.querySelector('meta[name="referrer"]') || document.createElement('meta');
+        policy.name = 'referrer'; policy.content = isHelp ? 'no-referrer' : 'strict-origin';
+        if (!policy.parentNode) document.head.appendChild(policy);
+        var desc = document.head.querySelector('meta[name="description"]'), nextDesc = doc.head.querySelector('meta[name="description"]');
+        if (desc && nextDesc) desc.content = nextDesc.content;
+      }
+      document.body.classList.toggle('folio-notice-only', !!doc.querySelector('script[src*="includes/ads.php?"][src*="notice_only=1"]'));
+      ['.folio-rail-menu a','.folio-mobile-nav > a.folio-mobile-tab','.folio-mobile-more-links a'].forEach(function (selector) {
         var incoming = doc.querySelectorAll(selector);
         document.querySelectorAll(selector).forEach(function (n, i) {
           if (!incoming[i] || n.getAttribute('href') !== incoming[i].getAttribute('href')) return;
@@ -146,9 +164,15 @@
         var finalURL = new URL(response.url || target.href);
         finalURL.hash = target.hash;
         if (!owns(finalURL.href)) { location.assign(finalURL.href); return false; }
-        var html = await response.text(), doc = new DOMParser().parseFromString(html, 'text/html'), next = region(doc);
+        var html = await response.text();
+        if (mine !== seq) return false;
+        var doc = new DOMParser().parseFromString(html, 'text/html'), next = region(doc);
         if (!next || !doc.querySelector('[data-folio-page-scripts]') || !doc.body.classList.contains('theme-folio') || !doc.querySelector('.folio-sidebar')) { location.assign(finalURL.href); return false; }
         if (!!doc.querySelector('[data-folio-account-menu]') !== !!document.querySelector('[data-folio-account-menu]')) { location.assign(finalURL.href); return false; }
+        if (googleSource(document) !== googleSource(doc)) {
+          if (options.pop) location.reload(); else location.assign(finalURL.href);
+          return false;
+        }
         var scripts = await abortable(prepare(doc), controller.signal); if (mine !== seq) return false;
         if (!canLeave()) { if (options.pop) history.replaceState(shownState, '', shown); return false; }
         // 此处之后不再await：原画面只在所有依赖就绪后一次性替换，浏览器不会绘制空白中间态。

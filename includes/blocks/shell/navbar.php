@@ -19,6 +19,9 @@ return [
 		['key'=>'show_mine', 'type'=>'switch', 'label'=>'右侧显示「我的文件」', 'default'=>1],
 		['key'=>'mine_text', 'type'=>'text', 'label'=>'「我的文件」文字', 'default'=>'我的文件'],
 		['key'=>'login_text', 'type'=>'text', 'label'=>'没登录时右侧的文字', 'default'=>'未登录'],
+		['key'=>'sidebar_help_label', 'type'=>'text', 'label'=>'侧栏帮助目录名称（Folio）', 'default'=>'帮助目录'],
+		['key'=>'sidebar_guides_label', 'type'=>'text', 'label'=>'侧栏教程分组标题（Folio）', 'default'=>'使用指南'],
+		['key'=>'sidebar_support_label', 'type'=>'text', 'label'=>'侧栏服务分组标题（Folio）', 'default'=>'服务与支持'],
 		['key'=>'mobile_nav_label', 'type'=>'text', 'label'=>'手机导航说明', 'default'=>'手机导航'],
 		['key'=>'mobile_files_text', 'type'=>'text', 'label'=>'手机文件标签', 'default'=>'文件'],
 		['key'=>'mobile_upload_text', 'type'=>'text', 'label'=>'手机上传标签', 'default'=>'上传'],
@@ -42,6 +45,9 @@ return [
 		//设了网站入口以后 / 显示首页，文件列表要带个参数才进得去
 		$avail['files'] = ['has_class'=>true, 'cls'=>$files_cls, 'href'=>$home !== '' ? './?list=1' : './', 'icon'=>'fa-list', 'label'=>'文件列表'];
 		$avail['upload'] = ['has_class'=>true, 'cls'=>checkIfActive('upload'), 'href'=>'./upload.php', 'icon'=>'fa-upload', 'label'=>'上传文件'];
+		$builtins = nav_menu_builtins();
+		[$label, $icon, $href] = $builtins['help'];
+		$avail['help'] = ['has_class'=>true, 'cls'=>checkIfActive('help'), 'href'=>$href, 'icon'=>$icon, 'label'=>$label];
 		//赞助名单可以在「网站信息设置」里整个关掉；布局型外观用站内的赞助页，其它外观跳原来的独立赞助页
 		if(!isset($conf['sponsor_open']) || $conf['sponsor_open'] == 1){
 			$avail['sponsor'] = $layout
@@ -60,7 +66,7 @@ return [
 		$menu = $menu_json !== '' ? json_decode($menu_json, true) : null;
 		if(!is_array($menu)){
 			$menu = [];
-			foreach(array_keys(nav_menu_builtins()) as $k)$menu[] = ['type'=>'builtin', 'key'=>$k];
+			foreach(array_keys($builtins) as $k)$menu[] = ['type'=>'builtin', 'key'=>$k];
 		}
 		$left = [];
 		$mobile_main = []; $mobile_extra = [];
@@ -97,6 +103,7 @@ return [
 		$data = [
 			'brand_html' => $conf['title'],
 			'nav_left' => $left,
+			'help_nav' => $GLOBALS['_pan_help_nav'] ?? null,
 			'logged_in' => !empty($islogin2),
 			'mine_user_cls' => checkIfActive('user'),
 			'mine_guest_cls' => checkIfActive('mine'),

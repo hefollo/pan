@@ -251,18 +251,18 @@ body.admin-theme-onefour.admin-body .script-ad-table-wrap{border-color:rgba(148,
 	        <div class="col-sm-10"><select class="form-control" id="adsenseEnabled" name="adsense_enabled" aria-describedby="adsenseEnabledHelp">
 	          <option value="0" <?php echo $adsense_values['adsense_enabled'] !== '1'?'selected':null;?>>关闭</option>
 	          <option value="1" <?php echo $adsense_values['adsense_enabled'] === '1'?'selected':null;?>>开启</option>
-	        </select><div class="script-help" id="adsenseEnabledHelp">控制广告脚本和 A 区横幅，默认关闭。填写发布商 ID 后，即使关闭广告也保留网站验证元标记；ID 留空时不输出。登录、注册页始终不加载广告或验证标记。</div></div>
+	        </select><div class="script-help" id="adsenseEnabledHelp">默认关闭。开启后仅在<a href="../help.php" target="_blank" rel="noopener">使用帮助中的原创教程</a>加载 Google 广告。首页和文件列表保留有效的发布商验证标记，登录、注册页不输出该标记。上传、下载和用户文件页面不请求 Google 广告。</div></div>
 	      </div>
 	      <div class="form-group">
 	        <label class="col-sm-2 control-label" for="adsenseClient">发布商 ID</label>
 	        <div class="col-sm-10"><input class="form-control" type="text" id="adsenseClient" name="adsense_client" value="<?php echo mpimg_admin_h($adsense_values['adsense_client']);?>" maxlength="23" pattern="ca-pub-[0-9]{16}" placeholder="ca-pub- 后接 16 位数字" autocomplete="off" spellcheck="false" aria-describedby="adsenseClientHelp"><div class="script-help" id="adsenseClientHelp">填写广告代码中 data-ad-client 的值；不需要粘贴整段脚本。更换此项后，验证标签和所有广告会统一使用新账号。</div></div>
 	      </div>
 	      <div class="form-group">
-	        <label class="col-sm-2 control-label" for="adsenseAEnabled">A 区顶部横幅</label>
+	        <label class="col-sm-2 control-label" for="adsenseAEnabled">A 区教程横幅</label>
 	        <div class="col-sm-10"><select class="form-control" id="adsenseAEnabled" name="adsense_a_enabled" aria-describedby="adsenseAHelp">
 	          <option value="1" <?php echo $adsense_values['adsense_a_enabled'] === '1'?'selected':null;?>>开启</option>
 	          <option value="0" <?php echo $adsense_values['adsense_a_enabled'] !== '1'?'selected':null;?>>关闭</option>
-	        </select><div class="script-help" id="adsenseAHelp">在文件列表上方显示独立横幅。使用 AdSense「展示广告」单元；关闭自动广告中的「页内广告」不会关闭这个手动广告位。</div></div>
+	        </select><div class="script-help" id="adsenseAHelp">在教程正文末尾使用 AdSense「展示广告」单元。关闭 Google 自动页内广告后，这个独立广告位仍由此处控制。</div></div>
 	      </div>
 	      <div class="form-group">
 	        <label class="col-sm-2 control-label" for="adsenseSlotA">A 区广告位 ID</label>

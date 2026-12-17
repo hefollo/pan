@@ -12,8 +12,12 @@ return [
 	'group' => '外壳',
 	'scope' => 'front',
 	'pages' => ['_shell'],
-	'description' => '页脚代码、建站时间在后台「网站信息设置」里改，这里改版权文字和运行时间的说明',
+	'description' => '页脚代码、建站时间在后台「网站信息设置」里改，这里改版权、帮助链接文字和运行时间的说明',
 	'schema' => [
+		['key'=>'help_text', 'type'=>'text', 'label'=>'使用帮助入口', 'default'=>'使用帮助', 'help'=>'清空不显示'],
+		['key'=>'privacy_text', 'type'=>'text', 'label'=>'隐私政策入口', 'default'=>'隐私政策', 'help'=>'清空不显示'],
+		['key'=>'terms_text', 'type'=>'text', 'label'=>'关于与条款入口', 'default'=>'关于与条款', 'help'=>'清空不显示'],
+		['key'=>'contact_text', 'type'=>'text', 'label'=>'举报与联系入口', 'default'=>'举报与联系', 'help'=>'清空不显示'],
 		['key'=>'copyright', 'type'=>'text', 'label'=>'版权文字', 'default'=>'Copyright © {year} {title}', 'help'=>'{year} 是今年，{title} 是带链接的网站名；清空就不显示这一项'],
 		['key'=>'runtime_label', 'type'=>'text', 'label'=>'运行时间前面的文字', 'default'=>'本站已安全运行：', 'help'=>'是否显示运行时间在「网站信息设置」里开关'],
 	],

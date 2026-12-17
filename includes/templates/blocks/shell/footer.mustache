@@ -1,7 +1,12 @@
 <div class="site-footer-gap" id="siteFooterGap" aria-hidden="true"></div>
 <footer class="footer text-center">
       <div class="container">
-        <p class="text-muted site-footer-line">{{#copyright_html}}<span class="site-footer-item">{{{copyright_html}}}</span>{{/copyright_html}}{{#shown}}<span class="site-footer-item">{{{code_html}}}</span>{{/shown}}</p>
+        <p class="text-muted site-footer-line">{{#copyright_html}}<span class="site-footer-item">{{{copyright_html}}}</span>{{/copyright_html}}
+          {{#cfg.help_text}}<span class="site-footer-item"><a href="./help.php">{{cfg.help_text}}</a></span>{{/cfg.help_text}}
+          {{#cfg.privacy_text}}<span class="site-footer-item"><a href="./help.php?topic=privacy">{{cfg.privacy_text}}</a></span>{{/cfg.privacy_text}}
+          {{#cfg.terms_text}}<span class="site-footer-item"><a href="./help.php?topic=terms">{{cfg.terms_text}}</a></span>{{/cfg.terms_text}}
+          {{#cfg.contact_text}}<span class="site-footer-item"><a href="./help.php?topic=report">{{cfg.contact_text}}</a></span>{{/cfg.contact_text}}
+          {{#shown}}<span class="site-footer-item">{{{code_html}}}</span>{{/shown}}</p>
 {{#runtime_open}}
         <p class="text-muted site-runtime">{{cfg.runtime_label}}<span id="site-runtime-time"></span></p>
 {{/runtime_open}}

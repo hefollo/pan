@@ -1,4 +1,6 @@
-﻿<?php
+<?php
+// 文件网址可能包含访问密码。站内请求只需来源域名，无须发送文件路径和查询串。
+header('Referrer-Policy: strict-origin');
 include("./includes/common.php");
 
 $hash = isset($_GET['hash']) && is_string($_GET['hash']) ? $_GET['hash'] : '';

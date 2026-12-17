@@ -39,7 +39,7 @@
   function configureSite(ctx, form) {
     arrange(ctx, form, [
       ['brand', 'basic_brand', ['title', 'subtitle', '#siteIconFile', 'keywords', 'description']],
-      ['public', 'basic_public', ['gg_file', 'violation_open', 'violation_notice', 'sponsor_open']],
+      ['public', 'basic_public', ['public_contact', 'gg_file', 'violation_open', 'violation_notice', 'sponsor_open']],
       ['footer', 'basic_footer', ['footer_codes', 'runtime_open', 'runtime_start']],
       ['access', 'basic_access', ['filesearch', 'blackip_list']]
     ]);

@@ -1,0 +1,28 @@
+<main class="container pan-help" lang="zh-CN">
+  <div class="pan-help-wrap">
+    <header class="pan-help-top">
+      <a href="./help.php"><i class="fa fa-book" aria-hidden="true"></i> 帮助中心</a>
+      <div><a href="./">返回网盘</a><a href="./upload.php">上传文件</a></div>
+    </header>
+    <nav class="pan-help-menu" aria-label="帮助目录">
+      {{#menu}}<a href="{{href}}"{{#current}} aria-current="page"{{/current}}>{{label}}</a>{{/menu}}
+    </nav>
+    <article class="pan-help-article">
+      <h1>{{page.title}}</h1>
+      <p class="pan-help-intro">{{page.description}}</p>
+      {{#topic.guide}}{{>help/guide}}{{/topic.guide}}
+      {{#topic.links}}{{>help/links}}{{/topic.links}}
+      {{#topic.sharing}}{{>help/sharing}}{{/topic.sharing}}
+      {{#topic.privacy}}{{>help/privacy}}{{/topic.privacy}}
+      {{#topic.terms}}{{>help/terms}}{{/topic.terms}}
+      {{#topic.report}}{{>help/report}}{{/topic.report}}
+      {{#topic.missing}}<p><a href="./help.php">回到上传与管理指南</a></p>{{/topic.missing}}
+    </article>
+    {{#page.editorial}}<div data-pan-guide-ad></div>{{/page.editorial}}
+    <nav class="pan-help-bottom" aria-label="常用入口">
+      <a href="./">返回网盘</a>
+      <a href="./?m=mine">我的文件</a>
+      <a href="./upload.php">上传文件 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+    </nav>
+  </div>
+</main>

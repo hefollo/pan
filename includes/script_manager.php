@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 if(!defined('IN_CRONLITE'))exit();
 
 function mpimg_default_add_text(){
@@ -738,7 +738,7 @@ function mpimg_output_script($type, $conf){
 		'type' => $type_name,
 		'textId' => $is_announcement ? 'scrollText' : 'adsNoticeText',
 		'text' => mpimg_conf_value_any($conf, $text_keys, $default_text),
-		'ads' => $is_announcement ? [] : mpimg_get_ads($conf),
+		'ads' => $type === 'notice' ? [] : mpimg_get_ads($conf),
 		'imageWidth' => mpimg_ads_image_width($conf),
 		'imageHeight' => mpimg_ads_image_height($conf),
 		'imageFit' => mpimg_ads_image_fit($conf),

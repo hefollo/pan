@@ -186,6 +186,12 @@ PHP;
     verify(strpos($r['body'],'id="share-main"')!==false && strpos($r['body'],'<!doctype')===false, 'HTTP局部分页片段');
     verify(request_test($path.'&folder=13')['status']===404, 'HTTP越界目录拒绝');
     foreach([209,210,211,212] as $id)verify(request_test($path.'&file='.$id.'&action=down')['status']===404, 'HTTP受限文件拒绝 '.$id);
+    foreach([[], ['X-Pan-Share: 1','X-Test-Folio: 1']] as $headers){
+        $detail=request_test($path.'&file=3',null,$headers);
+        verify(strpos($detail['body'],'href="./help.php?topic=report&amp;file=3" referrerpolicy="no-referrer"')!==false, 'HTTP分享文件举报只携带文件编号');
+        $locked=request_test($path.'&file=4',null,$headers);
+        verify(strpos($locked['body'],'topic=report')===false, 'HTTP未解锁文件不显示举报编号');
+    }
     $r=request_test($path.'&file=3&action=down');
     verify($r['status']===200 && $r['body']===$blob && stripos($r['header'],'private, no-store')!==false && stripos($r['header'],'Location:')===false, 'HTTP私密文件下载完整且不缓存不跳直链');
     $r=request_test($path.'&file=3&action=view',null,['Range: bytes=10-19']);

@@ -2634,7 +2634,7 @@ function admin_setting_keys(){
 		//openlist_cache_token / token_expire 由驱动登录后自己写，不从表单进来
 		'openlist_url', 'openlist_user', 'openlist_pass', 'openlist_token', 'openlist_path',
 		//subtitle：副标题，首页浏览器标签上接在网站标题后面
-		'site_theme', 'theme_gradient', 'storage', 'storage_multi', 'storage_pool', 'storagename', 'title', 'subtitle',
+		'site_theme', 'theme_gradient', 'storage', 'storage_multi', 'storage_pool', 'storagename', 'title', 'subtitle', 'public_contact',
 		//tongji 是老的单条「统计代码」，现在由 footer_codes 列表接替，留着只为兼容没保存过新列表的站点
 		'tongji', 'footer_codes', 'type_audio', 'type_block', 'type_image',
 		//upload_limit / upload_size 已并入会员等级（DEC-20261019-001），不再从设置表单写；库里的旧值留给升级迁移和兜底用

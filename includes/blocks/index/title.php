@@ -9,6 +9,9 @@ return [
 	'scope' => 'front',
 	'pages' => ['index'],
 	'schema' => [
+		['key'=>'help_text', 'type'=>'text', 'label'=>'上传指南入口', 'default'=>'上传指南', 'help'=>'清空不显示'],
+		['key'=>'embed_text', 'type'=>'text', 'label'=>'图片外链入口（Folio）', 'default'=>'图片外链用法', 'help'=>'清空不显示'],
+		['key'=>'sharing_text', 'type'=>'text', 'label'=>'分享与权限入口（Folio）', 'default'=>'分享与权限', 'help'=>'清空不显示'],
 		['key'=>'cta', 'type'=>'text', 'label'=>'上传按钮文字', 'default'=>'', 'help'=>'留空不显示按钮'],
 		['key'=>'mac_toggle', 'type'=>'switch', 'label'=>'网格 / 列表视图切换', 'default'=>0, 'help'=>'macOS 窗口风的访达式切换'],
 	],

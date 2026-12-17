@@ -11,6 +11,15 @@
 
 if(!defined('IN_CRONLITE'))exit('Access Denied');
 
+// 站内图文广告与公告共用脚本。操作页只展示公告，保留文件列表原有的站内广告位。
+function theme_banner_allowed(){
+	if(!empty($GLOBALS['_theme_auth_page']) || http_response_code() >= 400)return false;
+	$script = basename($_SERVER['SCRIPT_NAME'] ?? '');
+	if($script === 'help.php')return !empty($GLOBALS['_pan_editorial_page']);
+	if($script === 'user.php')return ($_GET['tab'] ?? '') === 'files';
+	return !in_array($script, ['upload.php', 'edit.php', 'buy.php', 'login.php'], true);
+}
+
 /* shell.page 卡片输出的占位标记：带 NUL 字符，正常页面内容里不会出现 */
 function theme_shell_marker(){
 	return "\x00pan-shell-page\x00";
@@ -79,8 +88,8 @@ function theme_shell_open($id){
 	global $conf, $title, $is_file;
 	include_once SYSTEM_ROOT.'adsense.php';
 	$adsense = pan_adsense_config($conf);
-	// 布局编辑器只预览内容，不向 Google 请求真实广告。
-	if(layout_preview_active()){
+	// 只有服务端选定的原创教程允许投放。文件列表、分享和操作页仍可验证站点归属。
+	if(($GLOBALS['_pan_editorial_page'] ?? false) !== true || http_response_code() >= 400 || layout_preview_active()){
 		$adsense['enabled'] = false;
 		$adsense['a_enabled'] = false;
 	}

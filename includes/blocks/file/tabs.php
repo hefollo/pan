@@ -12,6 +12,7 @@ return [
 	'pages' => ['file'],
 	'description' => '「管理」页签只有上传者自己看得到',
 	'schema' => [
+		['key'=>'report_text', 'type'=>'text', 'label'=>'举报入口文字', 'default'=>'举报此文件', 'help'=>'清空不显示'],
 		['key'=>'tab_link', 'type'=>'text', 'label'=>'外链页签', 'default'=>'文件外链'],
 		['key'=>'show_code', 'type'=>'switch', 'label'=>'显示「代码调用」页签', 'default'=>1],
 		['key'=>'tab_code', 'type'=>'text', 'label'=>'代码调用页签', 'default'=>'代码调用'],
